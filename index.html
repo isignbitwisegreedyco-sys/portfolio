@@ -1,225 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Ankush Kushwaha is an SDE and Front-End Developer (React.js, TypeScript, JS ES6+, C/C++) building thoughtful, responsive web experiences.">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .container { max-width: 1020px; margin: 0 auto; padding: 48px 20px 72px; }
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px;
-      margin-bottom: 32px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .subtitle { color: var(--accent); font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; }
-    .bio { color: var(--muted); max-width: 760px; margin-bottom: 22px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--surface);
-      transition: border-color 0.2s, transform 0.15s;
-    }
-    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-    section { margin-bottom: 36px; }
-    h2 {
-      font-size: 1.35rem;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card h3 { font-size: 1.12rem; margin-bottom: 8px; color: #fff; }
-    .stack { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; }
-    .card-links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .card-links a {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-    }
-    .card-links a:hover { text-decoration: underline; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-    .list-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 24px;
-    }
-    .list-card ul { list-style: none; display: grid; gap: 10px; }
-    .list-card li { color: var(--muted); font-size: 0.94rem; }
-    .list-card strong { color: var(--text); }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
+    :root{--ink:#142522;--muted:#61716c;--paper:#f7f8f5;--white:#fff;--line:#dde4df;--green:#176b58;--lime:#d6f36a;--soft:#eaf1ec;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #7baf29;outline-offset:4px;border-radius:4px}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center;font-weight:750;letter-spacing:-.03em}.monogram{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--ink);color:var(--lime);font-size:14px}.nav{display:flex;gap:26px;align-items:center;font-size:14px;color:var(--muted)}.nav a:hover,.text-link:hover{color:var(--green)}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:650;transition:transform .15s ease}.nav-cta:hover,.button:hover{transform:translateY(-1px)}.nav-cta,.button.primary{background:var(--ink);color:white}.button.secondary{border:1px solid var(--line);background:var(--white)}.hero{padding:88px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;font-size:12px;letter-spacing:.15em;color:var(--green);font-weight:750}.dot{width:8px;height:8px;border-radius:50%;background:#79a634;box-shadow:0 0 0 5px #e4edda}.hero h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.065em;line-height:1.02;margin:22px 0 18px}.hero h1 span{color:var(--green)}.lead{font-size:18px;line-height:1.65;color:#53645e;max-width:620px;margin:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.intro-card{background:var(--ink);color:white;border-radius:26px;padding:29px;position:relative;overflow:hidden;min-height:290px;display:flex;flex-direction:column;justify-content:space-between}.intro-card:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(214,243,106,.25);border-radius:50%;right:-85px;top:-80px;box-shadow:0 0 0 25px rgba(214,243,106,.04),0 0 0 53px rgba(214,243,106,.035)}.card-label{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#b3c2ba}.intro-quote{font-size:25px;line-height:1.35;letter-spacing:-.03em;max-width:310px;position:relative;z-index:1}.intro-quote em{color:var(--lime);font-style:normal}.mini-meta{display:flex;justify-content:space-between;align-items:center;color:#b3c2ba;font-size:13px}.section{padding:64px 0;border-top:1px solid var(--line)}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:27px}.kicker{font-size:12px;color:var(--green);letter-spacing:.15em;text-transform:uppercase;font-weight:750}.section h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.045em;line-height:1.12;margin:8px 0 0}.section-note{color:var(--muted);font-size:14px;max-width:360px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:23px;display:flex;flex-direction:column;min-height:360px}.project-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.project-num{font-size:12px;letter-spacing:.1em;color:var(--muted)}.project-icon{width:40px;height:40px;border-radius:13px;background:var(--soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:18px}.project h3{font-size:21px;letter-spacing:-.03em;margin:0 0 9px}.project p{color:var(--muted);font-size:14px;margin:0 0 12px}.logic-box{background:#f7faf8;border:1px solid #e4ece7;border-radius:12px;padding:11px 13px;font-size:13px;color:#41524c;margin-bottom:14px}.logic-box strong{color:var(--green)}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding:0 0 18px}.tag{font-size:11px;font-weight:650;color:#42564e;background:#eff3ef;border-radius:99px;padding:5px 9px}.project-link{font-size:13px;font-weight:700;color:var(--green);display:flex;gap:16px;flex-wrap:wrap}.project-link a:hover{text-decoration:underline}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:25px}.panel h3{margin:0 0 20px;font-size:20px;letter-spacing:-.03em}.timeline{border-left:1px solid #cbd8d0;margin-left:7px;padding-left:20px}.item{position:relative;padding:0 0 22px}.item:last-child{padding-bottom:0}.item:before{content:"";width:9px;height:9px;border:2px solid var(--green);background:white;border-radius:50%;position:absolute;left:-26px;top:7px}.item h4{font-size:15px;margin:0 0 2px}.item .sub{font-size:13px;color:var(--green);font-weight:650}.item .date{font-size:12px;color:#829089}.item p{font-size:13px;color:var(--muted);margin:7px 0 0}.skills{display:flex;gap:9px;flex-wrap:wrap}.skill{background:#eef3ef;border:1px solid #e0e8e2;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}.skill.secondary{background:#fff}.credential-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.credential{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;background:#fff}.credential:before{content:"✓";color:var(--green);margin-right:9px;font-weight:700}.edu{margin-top:21px}.contact{background:var(--ink);color:white;border-radius:24px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:30px}.contact h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.1;margin:6px 0 10px}.contact p{color:#c0cec6;margin:0}.contact-actions{display:flex;gap:12px;flex-wrap:wrap}.contact .button.primary{background:var(--lime);color:var(--ink);white-space:nowrap}.contact .button.ghost{border:1px solid rgba(255,255,255,.22);color:#fff;white-space:nowrap}.footer{padding:24px 0 36px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.text-link{color:var(--green);font-weight:650}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding:64px 0 55px}.intro-card{min-height:230px}.grid{grid-template-columns:1fr}.project{min-height:auto}.two-col{grid-template-columns:1fr}.section{padding:52px 0}.section-heading{align-items:start;flex-direction:column}.section-note{max-width:none}}
+    @media(max-width:560px){.wrap{width:min(100% - 32px,var(--max))}.topbar{height:66px}.nav{gap:14px}.nav a:not(.nav-cta){display:none}.hero h1{font-size:48px}.lead{font-size:17px}.contact{padding:27px;align-items:flex-start;flex-direction:column}.credential-grid{grid-template-columns:1fr}.footer{flex-direction:column}.actions .button{flex:1}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">Open to SDE &amp; React / Front-End Roles</span>
-      <h1>Ankush Kushwaha</h1>
-      <p class="subtitle">SDE &amp; Front-End Developer | React.js • TypeScript • JavaScript (ES6+) • HTML5 • CSS3 • C/C++</p>
-      <p class="bio">
-        MCA student at Uttaranchal University based in Noida, India. I build fast, responsive, component-driven web applications with clean UI architecture and zero-latency client-side logic.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/ankush-kushwaha-dev-873608454/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn" href="mailto:isignbitwisegreedy.co@gmail.com">Email Me</a>
-      </div>
-    </header>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Ankush Kushwaha home">
+      <span class="monogram">AK</span>
+      <span>Ankush Kushwaha</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#background">Skills &amp; education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-cta" href="https://www.linkedin.com/in/ankush-kushwaha-dev-873608454/" target="_blank" rel="noopener noreferrer">Let's connect ↗</a>
+    </nav>
+  </header>
 
-    <section>
-      <h2>Featured Projects — Tech Stack &amp; Logic</h2>
-      <div class="grid">
-        <article class="card">
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> SDE &amp; Front-End Developer • React • TypeScript</div>
+        <h1>Hi, I'm Ankush<span>.</span><br>I build for the web.</h1>
+        <p class="lead">
+          I'm an MCA student and Front-End / SDE developer focused on fast, responsive interfaces and zero-latency client-side logic. I build with React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, and C/C++.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore my work ↓</a>
+          <a class="button secondary" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+          <a class="button secondary" href="https://docs.google.com/document/d/10re3zPsza1hMtb5FJXPgieplnU2PYqyL3_qhXuDmlq4/edit" target="_blank" rel="noopener noreferrer">View my résumé ↗</a>
+        </div>
+      </div>
+
+      <aside class="intro-card" aria-label="A little about my approach">
+        <div class="card-label">My approach</div>
+        <div class="intro-quote">Clear interfaces.<br><em>Practical logic.</em><br>Thoughtful details.</div>
+        <div class="mini-meta">
+          <span>Noida, India</span>
+          <span>Building • Learning • Shipping</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-heading">
           <div>
+            <div class="kicker">Selected work</div>
+            <h2>Useful ideas, made interactive.</h2>
+          </div>
+          <p class="section-note">Explore the live demos, inspect the GitHub repositories, and review the tech stack and client-side logic behind each build.</p>
+        </div>
+
+        <div class="grid">
+          <article class="project">
+            <div class="project-top">
+              <span class="project-num">01 / MUSIC</span>
+              <span class="project-icon">♫</span>
+            </div>
             <h3>Cloud Sound Studio</h3>
-            <div class="stack">React.js • TypeScript • Web Audio APIs • HTML5 • CSS3</div>
-            <p>
-              <strong>Logic:</strong> Component-driven state management powers real-time search, custom playlists, favorites, and queue controls. Synthesizes stereo WAV demo tracks directly in the browser via Web Audio APIs and PCM buffer generation for zero-latency offline playback.
-            </p>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-            <a href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">Live Demo</a>
-          </div>
-        </article>
+            <p>A React and TypeScript browser music player with search, custom playlists, favorites, and queue controls.</p>
+            <div class="logic-box">
+              <strong>Logic &amp; Tech:</strong> Component-driven state management pairs with Web Audio APIs and PCM buffer synthesis to generate stereo WAV demo tracks for zero-latency offline playback.
+            </div>
+            <div class="tags">
+              <span class="tag">React.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Web Audio API</span>
+              <span class="tag">Vite</span>
+            </div>
+            <div class="project-link">
+              <a href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            </div>
+          </article>
 
-        <article class="card">
-          <div>
+          <article class="project">
+            <div class="project-top">
+              <span class="project-num">02 / TOOLKIT</span>
+              <span class="project-icon">Σ</span>
+            </div>
             <h3>Numerica Calc</h3>
-            <div class="stack">JavaScript (ES6+) • HTML5 • CSS3 • Responsive Design</div>
-            <p>
-              <strong>Logic:</strong> Modular single-file, 35-tool precision workbench routing live input events through dedicated calculation engines—including <code>BigInt</code> binary/bitwise arithmetic, currency &amp; metal estimators, BMI/health formulas, and instant keyword tool filtering.
-            </p>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-            <a href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener noreferrer">Live Demo</a>
-          </div>
-        </article>
+            <p>A responsive, searchable 35-tool browser workbench combining unit converters, currency/metal calculators, and health estimators.</p>
+            <div class="logic-box">
+              <strong>Logic &amp; Tech:</strong> Routes live input events through modular calculation engines—including <code>BigInt</code> arbitrary-precision binary arithmetic and instant keyword filtering in vanilla ES6+.
+            </div>
+            <div class="tags">
+              <span class="tag">JavaScript (ES6+)</span>
+              <span class="tag">BigInt</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+            </div>
+            <div class="project-link">
+              <a href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            </div>
+          </article>
 
-        <article class="card">
-          <div>
+          <article class="project">
+            <div class="project-top">
+              <span class="project-num">03 / USER JOURNEY</span>
+              <span class="project-icon">↗</span>
+            </div>
             <h3>Medicare Health Insurance UAE</h3>
-            <div class="stack">HTML5 • CSS3 • JavaScript (ES6+) • Responsive Design</div>
-            <p>
-              <strong>Logic:</strong> Self-contained UAE health insurance comparison, underwriting, and checkout prototype applying rule-based eligibility filtering for DHA, DoH, and MOHRE compliance, nationality-based actuarial logic, and dynamic plan quote calculation.
-            </p>
+            <p>A self-contained UAE health insurance comparison, underwriting, and checkout prototype shaped by domain experience.</p>
+            <div class="logic-box">
+              <strong>Logic &amp; Tech:</strong> Applies rule-based eligibility filtering for DHA, DoH, and MOHRE compliance, nationality-based actuarial logic, and dynamic plan quote calculation.
+            </div>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Responsive UI</span>
+            </div>
+            <div class="project-link">
+              <a href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap two-col">
+        <div class="panel">
+          <h3>Experience</h3>
+          <div class="timeline">
+            <div class="item">
+              <h4>Associate Consultant</h4>
+              <div class="sub">Policybazaar.ae • Gurugram</div>
+              <div class="date">Mar 2026 – Oct 2026</div>
+              <p>Advised UAE residents on health insurance plans, handled 50+ qualified leads daily with a 60% conversion rate, and consistently achieved 90%+ of monthly targets.</p>
+            </div>
           </div>
-          <div class="card-links">
-            <a href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-            <a href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        </div>
+
+        <div class="panel" id="background">
+          <h3>Skills &amp; education</h3>
+          <div class="skills">
+            <span class="skill">React.js</span>
+            <span class="skill">TypeScript</span>
+            <span class="skill">JavaScript (ES6+)</span>
+            <span class="skill">HTML5</span>
+            <span class="skill">CSS3</span>
+            <span class="skill">Responsive Web Design</span>
+            <span class="skill secondary">C / C++</span>
+            <span class="skill secondary">Data Structures</span>
+            <span class="skill secondary">TCP/IP &amp; Networking</span>
+            <span class="skill secondary">Git &amp; GitHub</span>
           </div>
-        </article>
+          <div class="timeline edu">
+            <div class="item">
+              <h4>Master of Computer Applications (MCA)</h4>
+              <div class="sub">Uttaranchal University</div>
+              <div class="date">Oct 2024 – Nov 2026</div>
+              <p>Focus: Full-Stack Development, React.js, TypeScript, JavaScript, Data Structures, and C/C++.</p>
+            </div>
+            <div class="item">
+              <h4>Bachelor of Science (B.Sc.)</h4>
+              <div class="sub">CSJMU, Kanpur</div>
+              <div class="date">Aug 2020 – Jun 2023</div>
+              <p>Computer Programming &amp; core computing foundations.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="pill-row">
-        <span class="pill">React.js</span>
-        <span class="pill">TypeScript</span>
-        <span class="pill">JavaScript (ES6+)</span>
-        <span class="pill">HTML5</span>
-        <span class="pill">CSS3</span>
-        <span class="pill">Responsive Web Design</span>
-        <span class="pill">Web Audio APIs</span>
-        <span class="pill">C / C++</span>
-        <span class="pill">Data Structures</span>
-        <span class="pill">TCP/IP &amp; Networking</span>
-        <span class="pill">Git &amp; GitHub</span>
+    <section class="section" id="certifications">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="kicker">Credentials</div>
+            <h2>Verified certifications.</h2>
+          </div>
+          <p class="section-note">Course-matched technical credentials across C/C++, networking, cloud administration, and data privacy.</p>
+        </div>
+
+        <div class="credential-grid">
+          <div class="credential"><strong>Coding for Everyone: C and C++ Specialization</strong> — UC Santa Cruz</div>
+          <div class="credential"><strong>Introduction to TCP/IP</strong> — Yonsei University</div>
+          <div class="credential"><strong>Introduction to Google Workspace Administration</strong> — Google Cloud</div>
+          <div class="credential"><strong>What is Data Science?</strong> — IBM</div>
+          <div class="credential"><strong>Data Science Ethics</strong> — University of Michigan</div>
+          <div class="credential"><strong>Data Privacy Fundamentals</strong> — Northeastern University London</div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Experience, Education &amp; Certifications</h2>
-      <div class="list-card">
-        <ul>
-          <li><strong>Associate Consultant — Policybazaar.ae</strong> (Mar 2026 – Oct 2026, Gurugram): Advised UAE residents on health insurance plans; managed 50+ qualified leads daily with a 60% conversion rate and 90%+ monthly target attainment.</li>
-          <li><strong>MCA (Computer Software Engineering)</strong> — Uttaranchal University (2024 – 2026)</li>
-          <li><strong>B.Sc. (Computer Programming)</strong> — Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur (2020 – 2023)</li>
-          <li><strong>Certifications:</strong> C &amp; C++ Specialization (UC Santa Cruz) • Introduction to TCP/IP (Yonsei University) • Google Workspace Administration (Google Cloud) • What is Data Science? (IBM) • Data Science Ethics (U-Mich) • Data Privacy Fundamentals (Northeastern)</li>
-        </ul>
+    <section class="section">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="kicker" style="color:var(--lime)">Open to SDE &amp; React Roles</div>
+            <h2>Let's build something reliable together.</h2>
+            <p>Reach out on LinkedIn, explore my code on GitHub, or send an email directly.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button primary" href="https://www.linkedin.com/in/ankush-kushwaha-dev-873608454/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="button ghost" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="button ghost" href="mailto:isignbitwisegreedy.co@gmail.com">Email Me</a>
+          </div>
+        </div>
       </div>
     </section>
+  </main>
 
-    <footer>
-      <p>
-        Built by Ankush Kushwaha •
-        <a href="https://www.linkedin.com/in/ankush-kushwaha-dev-873608454/" target="_blank" rel="noopener noreferrer">LinkedIn</a> •
-        <a href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub</a> •
-        <a href="mailto:isignbitwisegreedy.co@gmail.com">isignbitwisegreedy.co@gmail.com</a>
-      </p>
-    </footer>
-  </div>
+  <footer class="wrap footer">
+    <span>© 2026 Ankush Kushwaha • Noida, India</span>
+    <span>
+      <a class="text-link" href="https://www.linkedin.com/in/ankush-kushwaha-dev-873608454/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+      <a class="text-link" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a class="text-link" href="mailto:isignbitwisegreedy.co@gmail.com">isignbitwisegreedy.co@gmail.com</a>
+    </span>
+  </footer>
 </body>
 </html>
