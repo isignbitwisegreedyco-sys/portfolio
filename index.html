@@ -9,24 +9,25 @@
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
     :root {
-      --ink: #0f241b;
-      --muted: #466155;
-      --paper: #f3f9f5;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-alt: rgba(235, 245, 239, 0.92);
-      --about-bg: linear-gradient(145deg, rgba(235, 247, 240, 0.94) 0%, rgba(248, 252, 249, 0.92) 100%);
-      --about-border: rgba(23, 107, 88, 0.32);
-      --line: rgba(23, 107, 88, 0.2);
+      --ink: #0a2417;
+      --muted: #2d5943;
+      --paper: #eaf6ee;
+      --surface: rgba(246, 253, 248, 0.9);
+      --surface-alt: rgba(223, 244, 230, 0.92);
+      --about-bg: linear-gradient(145deg, rgba(226, 247, 233, 0.95) 0%, rgba(244, 253, 247, 0.94) 100%);
+      --about-border: rgba(21, 128, 61, 0.35);
+      --line: rgba(21, 128, 61, 0.22);
       --accent: #15803d;
       --lime: #d6f36a;
-      --soft: rgba(22, 163, 74, 0.12);
-      --pill-bg: #142522;
-      --pill-ink: #d6f36a;
-      --pill-border: #142522;
-      --sheen: rgba(22, 163, 74, 0.2);
-      --nav-bg: rgba(243, 249, 245, 0.86);
-      --card-shadow: 0 10px 28px rgba(15, 36, 27, 0.06);
+      --soft: rgba(21, 128, 61, 0.12);
+      --pill-bg: #0c2619;
+      --pill-ink: #a7f3d0;
+      --pill-border: #14532d;
+      --sheen: rgba(21, 128, 61, 0.18);
+      --nav-bg: rgba(234, 246, 238, 0.88);
+      --card-shadow: 0 10px 28px rgba(10, 36, 23, 0.08);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --script: "Brush Script MT", "Segoe Script", "Snell Roundhand", "Apple Chancery", cursive;
       --max: 1120px;
     }
     [data-theme="dark"] {
@@ -68,7 +69,7 @@
       pointer-events: none;
       opacity: 0.42;
     }
-    [data-theme="light"] #matrix-canvas { opacity: 0.14; }
+    [data-theme="light"] #matrix-canvas { opacity: 0.18; }
     #cursor-glow {
       position: fixed;
       width: 460px;
@@ -122,7 +123,7 @@
     .pointer-bar > * { position: relative; z-index: 1; }
     header.pointer-bar { border-top: 1px solid var(--line); }
     .topbar {
-      min-height: 76px;
+      min-height: 78px;
       padding: 12px 0;
       display: flex;
       align-items: center;
@@ -132,20 +133,18 @@
     }
     .brand {
       display: flex;
-      gap: 11px;
+      gap: 12px;
       align-items: center;
-      font-weight: 750;
-      letter-spacing: -0.03em;
       color: var(--ink);
       text-decoration: none;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .brand:hover { transform: translateX(3px); }
     .brand-app-logo {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: linear-gradient(145deg, #0c2419 0%, #15402c 100%);
+      background: linear-gradient(145deg, #0b2418 0%, #15402c 100%);
       border: 1px solid var(--accent);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(214, 243, 106, 0.22);
       display: grid;
@@ -157,33 +156,32 @@
       transform: rotate(-6deg) scale(1.06);
       box-shadow: 0 0 18px var(--soft);
     }
-    .top-center {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
+    .brand-sign {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+    .sign-script {
+      font-family: var(--script);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .sign-code {
       font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      font-size: 10.5px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
     }
-    .top-center:hover {
-      transform: translateY(-2px) scale(1.03);
-      border-color: var(--accent);
-      box-shadow: 0 0 18px var(--soft);
-    }
-    .top-center strong { color: var(--accent); }
     .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .nav-cta, .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       border-radius: 999px;
-      padding: 9px 15px;
+      padding: 7px 14px 7px 8px;
       font-size: 13.5px;
       font-weight: 650;
       cursor: pointer;
@@ -191,6 +189,7 @@
       text-decoration: none;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .nav-cta.plain, .button.plain { padding: 9px 16px; }
     .nav-cta:hover, .button:hover {
       transform: translateY(-3px) scale(1.03);
       box-shadow: 0 8px 20px var(--soft);
@@ -201,15 +200,24 @@
       background: var(--surface);
       color: var(--ink);
     }
-    /* Sliding Theme Switch */
+    /* Sliding Theme Switch with Turn On / Turn Off label */
+    .theme-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
     .theme-switch {
       position: relative;
-      width: 68px;
-      height: 34px;
+      width: 58px;
+      height: 28px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface-alt);
-      padding: 0 7px;
+      padding: 0 6px;
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
@@ -218,21 +226,29 @@
     }
     .theme-switch:hover {
       border-color: var(--accent);
-      box-shadow: 0 0 14px var(--soft);
+      box-shadow: 0 0 12px var(--soft);
     }
-    .theme-switch .sw-ico { font-size: 13px; line-height: 1; z-index: 1; user-select: none; }
+    .theme-switch .sw-ico { font-size: 11px; line-height: 1; z-index: 1; user-select: none; }
     .theme-switch .sw-knob {
       position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 26px;
-      height: 26px;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    [data-theme="dark"] .theme-switch .sw-knob { transform: translateX(34px); }
+    [data-theme="dark"] .theme-switch .sw-knob { transform: translateX(30px); }
+    .theme-state {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 54px;
+      text-align: center;
+    }
     .catbar-wrap { position: sticky; top: 5px; z-index: 50; }
     .catbar {
       display: flex;
@@ -304,8 +320,8 @@
     .hero {
       padding: 58px 0 54px;
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 40px;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 44px;
       align-items: center;
     }
     .eyebrow {
@@ -349,8 +365,8 @@
     }
     /* App-Icon Style Badges */
     .app-ico {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 7px;
       display: grid;
       place-items: center;
@@ -375,7 +391,10 @@
     .ic-ds { background: linear-gradient(145deg, #065f46, #10b981); }
     .ic-net { background: linear-gradient(145deg, #0f766e, #14b8a6); }
     .ic-vsc { background: linear-gradient(145deg, #0284c7, #0ea5e9); }
-    .ic-git { background: linear-gradient(145deg, #18181b, #3f3f46); }
+    .ic-git { background: linear-gradient(145deg, #18181b, #3f3f46); color: #fff; }
+    .ic-li { background: linear-gradient(145deg, #0a66c2, #0284c7); color: #fff; }
+    .ic-mail { background: linear-gradient(145deg, #059669, #16a34a); color: #fff; }
+    .ic-dl { background: linear-gradient(145deg, #14532d, #15803d); color: #d6f36a; }
     .ic-vite { background: linear-gradient(145deg, #6d28d9, #a855f7); }
     .ic-dev { background: linear-gradient(145deg, #047857, #22c55e); }
     .ic-audio { background: linear-gradient(145deg, #14532d, #16a34a); color: #d6f36a; }
@@ -515,7 +534,7 @@
       font-weight: 700;
       margin-bottom: 4px;
     }
-    .about-text { color: var(--ink); font-size: 15px; margin: 0; }
+    .about-text { color: var(--ink); font-size: 14.8px; margin: 0; }
     .highlight-strip { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 4px; }
     .hi-pill {
       padding: 5px 11px;
@@ -599,7 +618,7 @@
     .project-links a, .preview-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 13px;
       font-weight: 700;
       color: var(--accent);
@@ -639,6 +658,7 @@
       font-weight: 650;
       cursor: pointer;
       transition: all 0.18s ease;
+      text-decoration: none;
     }
     .demo-tab:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-2px); }
     .demo-tab.is-active { background: var(--accent); color: #040907; border-color: var(--accent); }
@@ -756,7 +776,7 @@
     .li-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       margin-top: 10px;
       font-size: 12.5px;
       font-weight: 700;
@@ -828,7 +848,6 @@
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
       .hero, .bento, .grid, .form-grid { grid-template-columns: 1fr; }
-      .top-center { display: none; }
     }
   </style>
 </head>
@@ -842,37 +861,44 @@
 
   <header class="pointer-bar">
     <div class="wrap topbar">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" aria-label="Ankush Kushwaha Home">
         <span class="brand-app-logo" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
             <path d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z" stroke="#34d399" stroke-width="2.2"/>
-            <path d="M11 21L16 10L21 21M13 17.5H19" stroke="#d6f36a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 13L7 16L10 19M22 13L25 16L22 19M14.5 21L17.5 11" stroke="#d6f36a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span>Ankush Kushwaha</span>
+        <span class="brand-sign">
+          <span class="sign-script">ankushkushwaha-binarylab</span>
+          <span class="sign-code">&lt;developer /&gt; &bull; SDE &amp; React.js</span>
+        </span>
       </a>
-      <div class="top-center">
-        <span class="dot"></span>
-        <span><strong>Open to SDE &amp; React</strong> &bull; Noida, IN &bull; React / TS / C++</span>
-      </div>
+
       <div class="top-actions">
         <a class="nav-cta secondary" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="app-ico ic-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
           Download Resume
         </a>
+        <a class="nav-cta secondary" href="mailto:isignbitwisegreedy.co@gmail.com">
+          <span class="app-ico ic-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
+          Mail
+        </a>
         <a class="nav-cta secondary" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          <span class="app-ico ic-git"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg></span>
           GitHub
         </a>
         <a class="nav-cta primary" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span class="app-ico ic-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
           LinkedIn ↗
         </a>
-        <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle dark and light mode">
-          <span class="sw-ico">☀️</span>
-          <span class="sw-ico">🌙</span>
-          <span class="sw-knob"></span>
-        </button>
+        <div class="theme-wrap">
+          <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Turn dark mode on or off">
+            <span class="sw-ico">☀️</span>
+            <span class="sw-ico">🌙</span>
+            <span class="sw-knob"></span>
+          </button>
+          <span class="theme-state" id="theme-state">Turn Off</span>
+        </div>
       </div>
     </div>
   </header>
@@ -904,9 +930,9 @@
           <span class="logo-chip"><span class="app-ico ic-cpp">C++</span>C / C++</span>
         </div>
         <div class="actions">
-          <a class="button primary" href="#projects">Explore my work ↓</a>
+          <a class="button plain primary" href="#projects">Explore my work ↓</a>
           <a class="button secondary" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="app-ico ic-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
             View Resume ↗
           </a>
         </div>
@@ -952,21 +978,21 @@ playOfflineBuffer(queue, sampleRate);</pre>
         <div class="section-heading">
           <div>
             <div class="kicker">Bento Engineering Grid</div>
-            <h2>Who I am &amp; how I build.</h2>
+            <h2>Who I am, my tools &amp; what I build.</h2>
           </div>
-          <p class="section-note">Tailored for SDE, React Developer, and Front-End Developer openings.</p>
+          <p class="section-note">Tailored for SDE, React.js Developer, and Front-End Developer openings.</p>
         </div>
 
         <div class="bento">
           <article class="panel about-panel reflect-card">
             <div class="panel-head">
               <span class="panel-icon">⌘</span>
-              <h3>About Myself — Aim, Determination &amp; Potential</h3>
+              <h3>About Myself — Skills, Tools, Projects &amp; Aim</h3>
             </div>
             <div class="about-block">
-              <span class="about-label">Who I Am</span>
+              <span class="about-label">Who I Am &amp; Focused Roles</span>
               <p class="about-text">
-                Hi, I'm Ankush. I finished my B.Sc. in Computer Programming at CSJMU, Kanpur, and I'm currently completing my MCA in Computer Software Engineering at Uttaranchal University. I enjoy turning ideas into clean, fast, and easy-to-use websites.
+                Hi, I'm Ankush Kushwaha, a software developer in Noida, India. After completing my B.Sc. in Computer Programming at CSJMU, Kanpur, I'm now finishing my MCA in Computer Software Engineering at Uttaranchal University. I'm focused on <strong>Software Development Engineer (SDE)</strong>, <strong>React.js Developer</strong>, and <strong>Front-End Developer</strong> roles where I can build fast, clean, and reliable web applications.
               </p>
               <div class="highlight-strip">
                 <span class="hi-pill">React.js &amp; Hooks</span>
@@ -975,18 +1001,25 @@ playOfflineBuffer(queue, sampleRate);</pre>
                 <span class="hi-pill">C / C++</span>
                 <span class="hi-pill">VS Code &amp; Git</span>
                 <span class="hi-pill">Web Audio API</span>
+                <span class="hi-pill">BigInt Precision</span>
               </div>
             </div>
             <div class="about-block">
-              <span class="about-label">My Skills &amp; Coding Tools</span>
+              <span class="about-label">Languages &amp; Software Tools I Use</span>
               <p class="about-text">
-                I build user interfaces with <strong>React.js, TypeScript, JavaScript, HTML, and CSS</strong>, and use <strong>C / C++</strong> for core programming. Day to day, I write and test code using <strong>VS Code, Git &amp; GitHub, Vite, and Chrome DevTools</strong>.
+                I build responsive interfaces using <strong>React.js, TypeScript, JavaScript (ES6+), HTML5, and CSS3</strong>, backed by <strong>C, C++, Data Structures, and TCP/IP networking</strong>. Day to day, I write, test, and ship code using <strong>VS Code, Git &amp; GitHub, Vite, Chrome DevTools, Web Audio APIs, and Google Workspace</strong>.
+              </p>
+            </div>
+            <div class="about-block">
+              <span class="about-label">Projects I Built</span>
+              <p class="about-text">
+                Every project solves a real browser engineering problem: <strong>Cloud Sound Studio</strong> is a React &amp; TypeScript music player using the Web Audio API for smooth playback; <strong>Numerica Calc</strong> organizes 35+ everyday unit and currency converters powered by <code>BigInt</code> precision; and <strong>Medicare Health Insurance UAE</strong> turns DHA, DoH, and MOHRE health insurance rules into a guided plan comparison tool.
               </p>
             </div>
             <div class="about-block">
               <span class="about-label">Aim, Determination &amp; Potential</span>
               <p class="about-text">
-                I'm looking for <strong>SDE</strong>, <strong>React.js</strong>, or <strong>Front-End</strong> roles where I can write reliable code, keep learning, and build useful products from day one.
+                As a self-driven developer who built every project from scratch, I bring strong determination to learn quickly, write maintainable code, and contribute meaningful work to an engineering team from day one.
               </p>
             </div>
           </article>
@@ -1031,6 +1064,10 @@ playOfflineBuffer(queue, sampleRate);</pre>
                   <strong>React.js / Front-End Developer</strong>
                   Component state, responsive CSS3, Web Audio APIs, and Vite workflows.
                 </li>
+                <li>
+                  <strong>FinTech / Product Engineering</strong>
+                  Rule-driven workflows, plan comparison, and clean user experiences.
+                </li>
               </ul>
             </aside>
           </div>
@@ -1072,7 +1109,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
               </button>
               <a href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">Open ↗</a>
               <a href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener noreferrer">
-                <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                <span class="app-ico ic-git"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg></span>
                 GitHub ↗
               </a>
             </div>
@@ -1101,7 +1138,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
               </button>
               <a href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener noreferrer">Open ↗</a>
               <a href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener noreferrer">
-                <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                <span class="app-ico ic-git"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg></span>
                 GitHub ↗
               </a>
             </div>
@@ -1130,7 +1167,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
               </button>
               <a href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener noreferrer">Open ↗</a>
               <a href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener noreferrer">
-                <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                <span class="app-ico ic-git"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg></span>
                 GitHub ↗
               </a>
             </div>
@@ -1229,7 +1266,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
                 <div class="issuer">Uttaranchal University &bull; Computer Software Engineering</div>
                 <div class="cskills"><strong>Skills:</strong> React.js, TypeScript, JavaScript, Data Structures, C/C++</div>
                 <a class="li-link" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/education/" target="_blank" rel="noopener noreferrer">
-                  <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  <span class="app-ico ic-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
                   Verify on LinkedIn ↗
                 </a>
               </div>
@@ -1243,7 +1280,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
                 <div class="issuer">Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur</div>
                 <div class="cskills"><strong>Skills:</strong> Computer Programming &amp; Core Computing Foundations</div>
                 <a class="li-link" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/education/" target="_blank" rel="noopener noreferrer">
-                  <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  <span class="app-ico ic-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
                   Verify on LinkedIn ↗
                 </a>
               </div>
@@ -1304,7 +1341,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
             </table>
           </div>
           <a class="li-link" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener noreferrer">
-            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span class="app-ico ic-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
             View All Credentials on LinkedIn ↗
           </a>
         </div>
@@ -1319,7 +1356,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
               <div class="issuer">Policybazaar.ae &bull; Gurugram, Haryana, India</div>
               <div class="cskills">Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE regulatory rules into clear eligibility workflows.</div>
               <a class="li-link" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/experience/" target="_blank" rel="noopener noreferrer">
-                <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span class="app-ico ic-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
                 Verify on LinkedIn ↗
               </a>
             </div>
@@ -1369,13 +1406,10 @@ playOfflineBuffer(queue, sampleRate);</pre>
           </div>
           <div class="form-actions">
             <button class="button primary" type="submit">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="app-ico ic-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
               Send Feedback via Email ↗
             </button>
-            <button class="button secondary" type="button" id="copy-feedback">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copy Feedback
-            </button>
+            <button class="button plain secondary" type="button" id="copy-feedback">Copy Feedback</button>
           </div>
           <div class="status-msg" id="feedback-status"></div>
         </form>
@@ -1392,19 +1426,19 @@ playOfflineBuffer(queue, sampleRate);</pre>
           </div>
           <div class="contact-actions">
             <a class="button primary" style="background:var(--lime);color:#142522" href="mailto:isignbitwisegreedy.co@gmail.com">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="app-ico ic-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
               Email Me
             </a>
             <a class="button ghost" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">
-              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span class="app-ico ic-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
               LinkedIn ↗
             </a>
             <a class="button ghost" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">
-              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+              <span class="app-ico ic-git"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg></span>
               GitHub ↗
             </a>
             <a class="button ghost" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="app-ico ic-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
               Download Resume ↓
             </a>
           </div>
@@ -1421,11 +1455,13 @@ playOfflineBuffer(queue, sampleRate);</pre>
     (function () {
       const root = document.documentElement;
       const themeBtn = document.getElementById('theme-toggle');
+      const themeState = document.getElementById('theme-state');
 
       function applyTheme(t) {
         root.setAttribute('data-theme', t);
         localStorage.setItem('ak-theme', t);
         themeBtn.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false');
+        themeState.textContent = t === 'dark' ? 'Turn Off' : 'Turn On';
       }
       applyTheme(localStorage.getItem('ak-theme') || 'dark');
       themeBtn.addEventListener('click', function () {
@@ -1450,9 +1486,9 @@ playOfflineBuffer(queue, sampleRate);</pre>
 
       function drawMatrix() {
         const isDark = root.getAttribute('data-theme') === 'dark';
-        ctx.fillStyle = isDark ? 'rgba(4, 9, 7, 0.1)' : 'rgba(243, 249, 245, 0.14)';
+        ctx.fillStyle = isDark ? 'rgba(4, 9, 7, 0.1)' : 'rgba(234, 246, 238, 0.14)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = isDark ? '#0f5132' : '#0b3b24';
+        ctx.fillStyle = isDark ? '#0f5132' : '#14532d';
         ctx.font = fontSize + 'px monospace';
         for (let i = 0; i < drops.length; i++) {
           const text = chars[Math.floor(Math.random() * chars.length)];
