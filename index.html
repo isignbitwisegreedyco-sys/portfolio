@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040907">
-  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Green Matrix portfolio with live project previews, app-icon skill badges, and credential slider.">
+  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Green Matrix portfolio with live project previews, original tool/university/certification logos, and credential slider.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c2117'/%3E%3Cpath d='M32 12L50 22V42L32 52L14 42V22Z' fill='none' stroke='%2334d399' stroke-width='3'/%3E%3Cpath d='M23 40L32 20L41 40M26 34H38' fill='none' stroke='%23d6f36a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
@@ -103,6 +103,61 @@
     }
     .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
     .ico { width: 15px; height: 15px; flex-shrink: 0; }
+    /* Dark Mode Slider pinned at Right Corner Edge */
+    .theme-corner {
+      position: fixed;
+      top: 22px;
+      right: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--card-shadow);
+    }
+    .theme-switch {
+      position: relative;
+      width: 56px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-switch:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--soft);
+    }
+    .theme-switch .sw-ico { font-size: 11px; line-height: 1; z-index: 1; user-select: none; }
+    .theme-switch .sw-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="dark"] .theme-switch .sw-knob { transform: translateX(28px); }
+    .theme-state {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 54px;
+      text-align: center;
+    }
     .pointer-bar {
       position: relative;
       overflow: hidden;
@@ -124,7 +179,7 @@
     header.pointer-bar { border-top: 1px solid var(--line); }
     .topbar {
       min-height: 78px;
-      padding: 12px 0;
+      padding: 12px 155px 12px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -156,11 +211,7 @@
       transform: rotate(-6deg) scale(1.06);
       box-shadow: 0 0 18px var(--soft);
     }
-    .brand-sign {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.08;
-    }
+    .brand-sign { display: flex; flex-direction: column; line-height: 1.08; }
     .sign-script {
       font-family: var(--script);
       font-size: 22px;
@@ -199,55 +250,6 @@
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-    }
-    /* Sliding Theme Switch with Turn On / Turn Off label */
-    .theme-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px 4px 6px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .theme-switch {
-      position: relative;
-      width: 58px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface-alt);
-      padding: 0 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .theme-switch:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 12px var(--soft);
-    }
-    .theme-switch .sw-ico { font-size: 11px; line-height: 1; z-index: 1; user-select: none; }
-    .theme-switch .sw-knob {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    [data-theme="dark"] .theme-switch .sw-knob { transform: translateX(30px); }
-    .theme-state {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      min-width: 54px;
-      text-align: center;
     }
     .catbar-wrap { position: sticky; top: 5px; z-index: 50; }
     .catbar {
@@ -377,37 +379,37 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(0, 0, 0, 0.25);
       flex-shrink: 0;
     }
-    .app-ico svg { width: 13px; height: 13px; }
-    .app-ico.lg { width: 44px; height: 44px; border-radius: 13px; font-size: 12px; }
-    .app-ico.lg svg { width: 22px; height: 22px; }
-    .app-ico.sm { width: 34px; height: 34px; border-radius: 10px; font-size: 11px; }
-    .app-ico.sm svg { width: 18px; height: 18px; }
+    .app-ico svg { width: 15px; height: 15px; }
+    .app-ico.lg { width: 46px; height: 46px; border-radius: 13px; }
+    .app-ico.lg svg { width: 26px; height: 26px; }
+    .app-ico.sm { width: 34px; height: 34px; border-radius: 10px; }
+    .app-ico.sm svg { width: 20px; height: 20px; }
     .ic-react { background: linear-gradient(145deg, #0b2430, #164e63); color: #38bdf8; }
-    .ic-ts { background: linear-gradient(145deg, #1d4ed8, #2563eb); }
-    .ic-js { background: linear-gradient(145deg, #ca8a04, #eab308); color: #111; }
-    .ic-html { background: linear-gradient(145deg, #c2410c, #ea580c); }
-    .ic-css { background: linear-gradient(145deg, #0369a1, #0284c7); }
-    .ic-cpp { background: linear-gradient(145deg, #1e3a8a, #3b82f6); }
-    .ic-ds { background: linear-gradient(145deg, #065f46, #10b981); }
-    .ic-net { background: linear-gradient(145deg, #0f766e, #14b8a6); }
-    .ic-vsc { background: linear-gradient(145deg, #0284c7, #0ea5e9); }
-    .ic-git { background: linear-gradient(145deg, #18181b, #3f3f46); color: #fff; }
-    .ic-li { background: linear-gradient(145deg, #0a66c2, #0284c7); color: #fff; }
+    .ic-ts { background: #3178c6; color: #fff; }
+    .ic-js { background: #f7df1e; color: #111; }
+    .ic-html { background: #e34f26; color: #fff; }
+    .ic-css { background: #1572b6; color: #fff; }
+    .ic-cpp { background: linear-gradient(145deg, #004482, #00599c); color: #fff; }
+    .ic-ds { background: linear-gradient(145deg, #065f46, #10b981); color: #fff; }
+    .ic-net { background: linear-gradient(145deg, #0f766e, #14b8a6); color: #fff; }
+    .ic-vsc { background: #0f172a; color: #007acc; }
+    .ic-git { background: #18181b; color: #fff; }
+    .ic-li { background: #0a66c2; color: #fff; }
     .ic-mail { background: linear-gradient(145deg, #059669, #16a34a); color: #fff; }
     .ic-dl { background: linear-gradient(145deg, #14532d, #15803d); color: #d6f36a; }
-    .ic-vite { background: linear-gradient(145deg, #6d28d9, #a855f7); }
-    .ic-dev { background: linear-gradient(145deg, #047857, #22c55e); }
+    .ic-vite { background: linear-gradient(145deg, #2e1065, #4c1d95); }
+    .ic-dev { background: #1e293b; color: #38bdf8; }
     .ic-audio { background: linear-gradient(145deg, #14532d, #16a34a); color: #d6f36a; }
-    .ic-gw { background: linear-gradient(145deg, #1e40af, #3b82f6); }
+    .ic-gw { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.12); }
     .ic-sec { background: linear-gradient(145deg, #111827, #374151); color: #34d399; }
-    .ic-pb { background: linear-gradient(145deg, #064e3b, #059669); color: #d6f36a; }
-    .ic-uu { background: linear-gradient(145deg, #14532d, #166534); color: #d6f36a; }
-    .ic-csjmu { background: linear-gradient(145deg, #1e293b, #334155); color: #a7f3d0; }
-    .ic-nu { background: linear-gradient(145deg, #7f1d1d, #b91c1c); }
-    .ic-uc { background: linear-gradient(145deg, #1e3a8a, #1d4ed8); color: #fde047; }
-    .ic-yu { background: linear-gradient(145deg, #1e1b4b, #312e81); }
-    .ic-um { background: linear-gradient(145deg, #0f172a, #1e293b); color: #facc15; }
-    .ic-ibm { background: linear-gradient(145deg, #0c4a6e, #0284c7); }
+    .ic-pb { background: linear-gradient(145deg, #0065ff, #0052cc); color: #fff; }
+    .ic-uu { background: linear-gradient(145deg, #14532d, #166534); color: #fde047; }
+    .ic-csjmu { background: linear-gradient(145deg, #7c2d12, #9a3412); color: #fef08a; }
+    .ic-nu { background: #b91c1c; color: #fff; }
+    .ic-uc { background: #003262; color: #fdb515; }
+    .ic-yu { background: #003876; color: #fff; }
+    .ic-um { background: #00274c; color: #ffcb05; }
+    .ic-ibm { background: #052f5f; color: #fff; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
     .ide-card {
       background: rgba(11, 28, 20, 0.92);
@@ -847,6 +849,8 @@
     .button.ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
+      .topbar { padding-right: 0; padding-top: 46px; }
+      .theme-corner { top: 10px; right: 10px; }
       .hero, .bento, .grid, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -857,6 +861,16 @@
 
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Dark Mode Slider at Right Corner Edge -->
+  <div class="theme-corner">
+    <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Turn dark mode on or off">
+      <span class="sw-ico">☀️</span>
+      <span class="sw-ico">🌙</span>
+      <span class="sw-knob"></span>
+    </button>
+    <span class="theme-state" id="theme-state">Turn Off</span>
   </div>
 
   <header class="pointer-bar">
@@ -891,14 +905,6 @@
           <span class="app-ico ic-li"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
           LinkedIn ↗
         </a>
-        <div class="theme-wrap">
-          <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Turn dark mode on or off">
-            <span class="sw-ico">☀️</span>
-            <span class="sw-ico">🌙</span>
-            <span class="sw-knob"></span>
-          </button>
-          <span class="theme-state" id="theme-state">Turn Off</span>
-        </div>
       </div>
     </div>
   </header>
@@ -926,8 +932,8 @@
           <span class="logo-chip"><span class="app-ico ic-react"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>React.js</span>
           <span class="logo-chip"><span class="app-ico ic-ts">TS</span>TypeScript</span>
           <span class="logo-chip"><span class="app-ico ic-js">JS</span>JavaScript (ES6+)</span>
-          <span class="logo-chip"><span class="app-ico ic-html">&lt;/&gt;</span>HTML5 &amp; CSS3</span>
-          <span class="logo-chip"><span class="app-ico ic-cpp">C++</span>C / C++</span>
+          <span class="logo-chip"><span class="app-ico ic-html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l1.5 16.2L12 21l6.5-1.8L20 3H4zm12.8 5.2H9.3l.2 2.2h7.1l-.6 6.1-4 1.1-4-1.1-.3-3h2.1l.1 1.4 2.1.6 2.1-.6.2-2.4H7.5L7 6.1h10l-.2 2.1z"/></svg></span>HTML5 &amp; CSS3</span>
+          <span class="logo-chip"><span class="app-ico ic-cpp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><path d="M11.5 9.5a3 3 0 1 0 0 5M14.5 12h3M16 10.5v3" stroke-linecap="round"/></svg></span>C / C++</span>
         </div>
         <div class="actions">
           <a class="button plain primary" href="#projects">Explore my work ↓</a>
@@ -992,7 +998,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
             <div class="about-block">
               <span class="about-label">Who I Am &amp; Focused Roles</span>
               <p class="about-text">
-                Hi, I'm Ankush Kushwaha, a software developer in Noida, India. After completing my B.Sc. in Computer Programming at CSJMU, Kanpur, I'm now finishing my MCA in Computer Software Engineering at Uttaranchal University. I'm focused on <strong>Software Development Engineer (SDE)</strong>, <strong>React.js Developer</strong>, and <strong>Front-End Developer</strong> roles where I can build fast, clean, and reliable web applications.
+                Hi, I'm Ankush Kushwaha, a software developer in Noida, India. After completing my B.Sc. in Computer Programming at CSJMU, Kanpur, I'm now finishing my MCA in Computer Software Engineering at Uttaranchal University. I'm focused on Software Development Engineer (SDE), React.js Developer, and Front-End Developer roles where I can build fast, clean, and reliable web applications.
               </p>
               <div class="highlight-strip">
                 <span class="hi-pill">React.js &amp; Hooks</span>
@@ -1007,13 +1013,13 @@ playOfflineBuffer(queue, sampleRate);</pre>
             <div class="about-block">
               <span class="about-label">Languages &amp; Software Tools I Use</span>
               <p class="about-text">
-                I build responsive interfaces using <strong>React.js, TypeScript, JavaScript (ES6+), HTML5, and CSS3</strong>, backed by <strong>C, C++, Data Structures, and TCP/IP networking</strong>. Day to day, I write, test, and ship code using <strong>VS Code, Git &amp; GitHub, Vite, Chrome DevTools, Web Audio APIs, and Google Workspace</strong>.
+                I build responsive interfaces using React.js, TypeScript, JavaScript (ES6+), HTML5, and CSS3, backed by C, C++, Data Structures, and TCP/IP networking. Day to day, I write, test, and ship code using VS Code, Git &amp; GitHub, Vite, Chrome DevTools, Web Audio APIs, and Google Workspace.
               </p>
             </div>
             <div class="about-block">
               <span class="about-label">Projects I Built</span>
               <p class="about-text">
-                Every project solves a real browser engineering problem: <strong>Cloud Sound Studio</strong> is a React &amp; TypeScript music player using the Web Audio API for smooth playback; <strong>Numerica Calc</strong> organizes 35+ everyday unit and currency converters powered by <code>BigInt</code> precision; and <strong>Medicare Health Insurance UAE</strong> turns DHA, DoH, and MOHRE health insurance rules into a guided plan comparison tool.
+                Every project solves a real browser engineering problem: Cloud Sound Studio is a React &amp; TypeScript music player using the Web Audio API for smooth playback; Numerica Calc organizes 35 everyday unit and currency converters powered by BigInt precision; and Medicare Health Insurance UAE turns DHA, DoH, and MOHRE health insurance rules into a guided plan comparison tool.
               </p>
             </div>
             <div class="about-block">
@@ -1098,8 +1104,8 @@ playOfflineBuffer(queue, sampleRate);</pre>
               <div class="skills">
                 <span class="skill"><span class="app-ico ic-react"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>React.js</span>
                 <span class="skill"><span class="app-ico ic-ts">TS</span>TypeScript</span>
-                <span class="skill"><span class="app-ico ic-audio">♫</span>Web Audio</span>
-                <span class="skill"><span class="app-ico ic-vite">⚡</span>Vite</span>
+                <span class="skill"><span class="app-ico ic-audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Web Audio</span>
+                <span class="skill"><span class="app-ico ic-vite"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#fbbf24"/></svg></span>Vite</span>
               </div>
             </div>
             <div class="project-links">
@@ -1127,8 +1133,8 @@ playOfflineBuffer(queue, sampleRate);</pre>
               <div class="skills">
                 <span class="skill"><span class="app-ico ic-js">JS</span>ES6+</span>
                 <span class="skill"><span class="app-ico ic-ds">0x</span>BigInt</span>
-                <span class="skill"><span class="app-ico ic-html">&lt;&gt;</span>HTML5</span>
-                <span class="skill"><span class="app-ico ic-css">#</span>CSS3</span>
+                <span class="skill"><span class="app-ico ic-html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l1.5 16.2L12 21l6.5-1.8L20 3H4zm12.8 5.2H9.3l.2 2.2h7.1l-.6 6.1-4 1.1-4-1.1-.3-3h2.1l.1 1.4 2.1.6 2.1-.6.2-2.4H7.5L7 6.1h10l-.2 2.1z"/></svg></span>HTML5</span>
+                <span class="skill"><span class="app-ico ic-css"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l1.5 16.2L12 21l6.5-1.8L20 3H4zm12.8 5.2l-.3 2.2h-4.5v2h4.3l-.5 4.9-3.8 1-3.8-1-.3-2.6h2.1l.1 1.1 1.9.5 1.9-.5.2-2.2H8.4l-.2-2h6.3l.2-1.4H7.9L7.7 6h9.3l-.2 2.2z"/></svg></span>CSS3</span>
               </div>
             </div>
             <div class="project-links">
@@ -1154,10 +1160,10 @@ playOfflineBuffer(queue, sampleRate);</pre>
               <p><strong>Aim:</strong> Prototype a guided UAE health insurance comparison, underwriting, and checkout flow shaped by industry domain rules.</p>
               <div class="logic-box"><strong>Logic &amp; Tech:</strong> Applies rule-based eligibility filtering for DHA, DoH, and MOHRE compliance, nationality-based actuarial logic, and dynamic quote calculation.</div>
               <div class="skills">
-                <span class="skill"><span class="app-ico ic-html">&lt;&gt;</span>HTML5</span>
-                <span class="skill"><span class="app-ico ic-css">#</span>CSS3</span>
+                <span class="skill"><span class="app-ico ic-html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l1.5 16.2L12 21l6.5-1.8L20 3H4zm12.8 5.2H9.3l.2 2.2h7.1l-.6 6.1-4 1.1-4-1.1-.3-3h2.1l.1 1.4 2.1.6 2.1-.6.2-2.4H7.5L7 6.1h10l-.2 2.1z"/></svg></span>HTML5</span>
+                <span class="skill"><span class="app-ico ic-css"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l1.5 16.2L12 21l6.5-1.8L20 3H4zm12.8 5.2l-.3 2.2h-4.5v2h4.3l-.5 4.9-3.8 1-3.8-1-.3-2.6h2.1l.1 1.1 1.9.5 1.9-.5.2-2.2H8.4l-.2-2h6.3l.2-1.4H7.9L7.7 6h9.3l-.2 2.2z"/></svg></span>CSS3</span>
                 <span class="skill"><span class="app-ico ic-js">JS</span>JavaScript</span>
-                <span class="skill"><span class="app-ico ic-dev">UI</span>Responsive</span>
+                <span class="skill"><span class="app-ico ic-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg></span>Responsive</span>
               </div>
             </div>
             <div class="project-links">
@@ -1199,40 +1205,40 @@ playOfflineBuffer(queue, sampleRate);</pre>
             <div class="kicker">Categorized Stack</div>
             <h2>Technical skills &amp; coding tools.</h2>
           </div>
-          <p class="section-note">App-icon badges for every language, framework, and development tool.</p>
+          <p class="section-note">Original brand &amp; tool logos for every language, framework, and workflow.</p>
         </div>
         <div class="grid">
           <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">◫</span><h3>Frontend &amp; UI</h3></div>
             <div class="skills">
-              <span class="skill"><span class="app-ico ic-react"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>React.js</span>
+              <span class="skill"><span class="app-ico ic-react"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>React.js</span>
               <span class="skill"><span class="app-ico ic-ts">TS</span>TypeScript</span>
               <span class="skill"><span class="app-ico ic-js">JS</span>JavaScript ES6+</span>
-              <span class="skill"><span class="app-ico ic-html">&lt;&gt;</span>HTML5</span>
-              <span class="skill"><span class="app-ico ic-css">#</span>CSS3</span>
-              <span class="skill"><span class="app-ico ic-dev">UI</span>Responsive UI</span>
+              <span class="skill"><span class="app-ico ic-html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l1.5 16.2L12 21l6.5-1.8L20 3H4zm12.8 5.2H9.3l.2 2.2h7.1l-.6 6.1-4 1.1-4-1.1-.3-3h2.1l.1 1.4 2.1.6 2.1-.6.2-2.4H7.5L7 6.1h10l-.2 2.1z"/></svg></span>HTML5</span>
+              <span class="skill"><span class="app-ico ic-css"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l1.5 16.2L12 21l6.5-1.8L20 3H4zm12.8 5.2l-.3 2.2h-4.5v2h4.3l-.5 4.9-3.8 1-3.8-1-.3-2.6h2.1l.1 1.1 1.9.5 1.9-.5.2-2.2H8.4l-.2-2h6.3l.2-1.4H7.9L7.7 6h9.3l-.2 2.2z"/></svg></span>CSS3</span>
+              <span class="skill"><span class="app-ico ic-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg></span>Responsive UI</span>
             </div>
           </div>
           <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">‹›</span><h3>Languages &amp; Core CS</h3></div>
             <div class="skills">
-              <span class="skill"><span class="app-ico ic-cpp">C</span>C</span>
-              <span class="skill"><span class="app-ico ic-cpp">C++</span>C++</span>
-              <span class="skill"><span class="app-ico ic-ds">DS</span>Data Structures</span>
-              <span class="skill"><span class="app-ico ic-net">IP</span>TCP/IP</span>
-              <span class="skill"><span class="app-ico ic-net">NET</span>Networking</span>
+              <span class="skill"><span class="app-ico ic-cpp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><path d="M14.5 9.5a3.2 3.2 0 1 0 0 5" stroke-linecap="round"/></svg></span>C</span>
+              <span class="skill"><span class="app-ico ic-cpp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><path d="M11.5 9.5a3 3 0 1 0 0 5M14.5 12h3M16 10.5v3" stroke-linecap="round"/></svg></span>C++</span>
+              <span class="skill"><span class="app-ico ic-ds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M10.8 6.9L7.1 16M13.2 6.9L16.9 16"/></svg></span>Data Structures</span>
+              <span class="skill"><span class="app-ico ic-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>TCP/IP</span>
+              <span class="skill"><span class="app-ico ic-net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v3h12V9M12 12v3"/></svg></span>Networking</span>
             </div>
           </div>
           <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">⚙</span><h3>Software Tools &amp; Cloud</h3></div>
             <div class="skills">
-              <span class="skill"><span class="app-ico ic-vsc">VS</span>VS Code</span>
-              <span class="skill"><span class="app-ico ic-git">Git</span>Git &amp; GitHub</span>
-              <span class="skill"><span class="app-ico ic-vite">⚡</span>Vite</span>
-              <span class="skill"><span class="app-ico ic-dev">{}</span>DevTools</span>
-              <span class="skill"><span class="app-ico ic-audio">♫</span>Web Audio API</span>
-              <span class="skill"><span class="app-ico ic-gw">GW</span>Workspace</span>
-              <span class="skill"><span class="app-ico ic-sec">🔒</span>Data Privacy</span>
+              <span class="skill"><span class="app-ico ic-vsc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 2L8 10.7 3.8 7.5 2 8.7l4.3 3.3L2 15.3l1.8 1.2L8 13.3l9.5 8.7L22 19.8V4.2L17.5 2zm0 4.6v10.8L11.2 12l6.3-5.4z"/></svg></span>VS Code</span>
+              <span class="skill"><span class="app-ico ic-git"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg></span>Git &amp; GitHub</span>
+              <span class="skill"><span class="app-ico ic-vite"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#fbbf24"/></svg></span>Vite</span>
+              <span class="skill"><span class="app-ico ic-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M4.2 16.5l4.8-2.8M19.8 16.5L15 13.7"/></svg></span>Chrome DevTools</span>
+              <span class="skill"><span class="app-ico ic-audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Web Audio API</span>
+              <span class="skill"><span class="app-ico ic-gw"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.2H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9A6 6 0 0 1 6.1 12c0-.7.1-1.3.3-1.9V7.5H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.5l3.3-2.6z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8C17 3 14.7 2 12 2A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"/></svg></span>Google Workspace</span>
+              <span class="skill"><span class="app-ico ic-sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Data Privacy</span>
             </div>
           </div>
         </div>
@@ -1259,7 +1265,9 @@ playOfflineBuffer(queue, sampleRate);</pre>
         <div class="cred-panel is-active" data-cpanel="0">
           <div class="edu-journey">
             <article class="edu-step reflect-card">
-              <span class="app-ico lg ic-uu" title="Uttaranchal University">UU</span>
+              <span class="app-ico lg ic-uu" title="Uttaranchal University">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3.5V12c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6.5L12 3z"/><path d="M9 10v4a3 3 0 0 0 6 0v-4" stroke-linecap="round"/></svg>
+              </span>
               <div>
                 <div class="cred-date">Oct 2024 – Nov 2026</div>
                 <h4>Master of Computer Applications (MCA)</h4>
@@ -1273,7 +1281,9 @@ playOfflineBuffer(queue, sampleRate);</pre>
             </article>
 
             <article class="edu-step reflect-card">
-              <span class="app-ico lg ic-csjmu" title="CSJMU Kanpur">CSJ</span>
+              <span class="app-ico lg ic-csjmu" title="CSJMU Kanpur">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8-7 9.5C8 19 5 15.5 5 11V6l7-3z"/><circle cx="12" cy="11" r="3"/><path d="M12 6v2M12 14v2M7 11h2M15 11h2"/></svg>
+              </span>
               <div>
                 <div class="cred-date">Aug 2020 – Jun 2023</div>
                 <h4>Bachelor of Science (B.Sc.)</h4>
@@ -1302,37 +1312,37 @@ playOfflineBuffer(queue, sampleRate);</pre>
               </thead>
               <tbody>
                 <tr>
-                  <td><div class="cert-org"><span class="app-ico sm ic-nu">NU</span>Northeastern University London</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-nu"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19V5h3l6 9V5h3v14h-3l-6-9v9H6z"/></svg></span>Northeastern University London</div></td>
                   <td>Data Privacy Fundamentals</td>
                   <td class="cred-date">Aug 2022</td>
                   <td>Data Privacy, Information Security</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="app-ico sm ic-uc">UC</span>UC Santa Cruz</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-uc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9.5C7.4 20 4 16.5 4 12V6l8-3z"/><path d="M9 10v3a3 3 0 0 0 6 0v-3"/></svg></span>UC Santa Cruz</div></td>
                   <td>Coding for Everyone: C and C++ Specialization</td>
                   <td class="cred-date">Dec 2021</td>
                   <td>C++, C (Programming Language)</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="app-ico sm ic-yu">YU</span>Yonsei University</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-yu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6l7-3z"/><circle cx="12" cy="11.5" r="2.8"/></svg></span>Yonsei University</div></td>
                   <td>Introduction to TCP/IP</td>
                   <td class="cred-date">Aug 2021</td>
                   <td>TCP/IP, Computer Networking</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="app-ico sm ic-um">UM</span>University of Michigan</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-um"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 19V5h4l4 6 4-6h4v14h-3.5V10.5L12 17l-4.5-6.5V19H4z"/></svg></span>University of Michigan</div></td>
                   <td>Data Science Ethics</td>
                   <td class="cred-date">Aug 2021</td>
                   <td>Data Science</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="app-ico sm ic-gc">GC</span>Google Cloud Skills Boost</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-gw"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.2H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9A6 6 0 0 1 6.1 12c0-.7.1-1.3.3-1.9V7.5H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.5l3.3-2.6z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8C17 3 14.7 2 12 2A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"/></svg></span>Google Cloud Skills Boost</div></td>
                   <td>Introduction to Google Workspace Administration</td>
                   <td class="cred-date">Jul 2021</td>
                   <td>Google Workspace, Cloud Admin</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="app-ico sm ic-ibm">IBM</span>IBM (Coursera)</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-ibm"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="2"/><rect x="3" y="11" width="18" height="2"/><rect x="3" y="16" width="18" height="2"/></svg></span>IBM (Coursera)</div></td>
                   <td>What is Data Science?</td>
                   <td class="cred-date">Coursera</td>
                   <td>Data Science, Machine Learning</td>
@@ -1349,7 +1359,9 @@ playOfflineBuffer(queue, sampleRate);</pre>
         <!-- Slide 2: Experience -->
         <div class="cred-panel" data-cpanel="2">
           <article class="edu-step reflect-card" style="padding-left:20px;">
-            <span class="app-ico lg ic-pb" title="Policybazaar.ae">PB</span>
+            <span class="app-ico lg ic-pb" title="Policybazaar.ae">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
             <div>
               <div class="cred-date">Mar 2026 – Oct 2026</div>
               <h4>Associate Consultant</h4>
