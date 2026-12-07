@@ -3,55 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Synth & Silicon portfolio with live project previews, interactive inspector, Bento grid, and categorized credentials.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111116'/%3E%3Cpath d='M20 44L32 18L44 44M24 36H40' fill='none' stroke='%23a78bfa' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#040907">
+  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Green Matrix portfolio with live project previews, app-icon skill badges, and credential slider.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c2117'/%3E%3Cpath d='M32 12L50 22V42L32 52L14 42V22Z' fill='none' stroke='%2334d399' stroke-width='3'/%3E%3Cpath d='M23 40L32 20L41 40M26 34H38' fill='none' stroke='%23d6f36a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
     :root {
-      --ink: #111116;
-      --muted: #4b4e5c;
-      --paper: #f6f6f9;
+      --ink: #0f241b;
+      --muted: #466155;
+      --paper: #f3f9f5;
       --surface: rgba(255, 255, 255, 0.88);
-      --surface-alt: rgba(239, 239, 245, 0.92);
-      --about-bg: linear-gradient(145deg, rgba(243, 241, 252, 0.94) 0%, rgba(249, 249, 252, 0.92) 100%);
-      --about-border: rgba(109, 40, 217, 0.28);
-      --line: rgba(109, 40, 217, 0.16);
-      --accent: #6d28d9;
-      --mint: #059669;
-      --soft: rgba(109, 40, 217, 0.1);
-      --pill-bg: #18181f;
-      --pill-ink: #c4b5fd;
-      --pill-border: #18181f;
-      --sheen: rgba(109, 40, 217, 0.18);
-      --nav-bg: rgba(246, 246, 249, 0.86);
-      --card-shadow: 0 12px 30px rgba(17, 17, 22, 0.06);
+      --surface-alt: rgba(235, 245, 239, 0.92);
+      --about-bg: linear-gradient(145deg, rgba(235, 247, 240, 0.94) 0%, rgba(248, 252, 249, 0.92) 100%);
+      --about-border: rgba(23, 107, 88, 0.32);
+      --line: rgba(23, 107, 88, 0.2);
+      --accent: #15803d;
+      --lime: #d6f36a;
+      --soft: rgba(22, 163, 74, 0.12);
+      --pill-bg: #142522;
+      --pill-ink: #d6f36a;
+      --pill-border: #142522;
+      --sheen: rgba(22, 163, 74, 0.2);
+      --nav-bg: rgba(243, 249, 245, 0.86);
+      --card-shadow: 0 10px 28px rgba(15, 36, 27, 0.06);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --max: 1120px;
     }
     [data-theme="dark"] {
-      --ink: #f4f4f8;
-      --muted: #c4c7d4;
-      --paper: #09090d;
-      --surface: rgba(18, 18, 26, 0.84);
-      --surface-alt: rgba(25, 25, 36, 0.9);
-      --about-bg: linear-gradient(145deg, rgba(23, 21, 38, 0.92) 0%, rgba(17, 17, 25, 0.92) 100%);
-      --about-border: rgba(167, 139, 250, 0.34);
-      --line: rgba(167, 139, 250, 0.18);
-      --accent: #a78bfa;
-      --mint: #34d399;
-      --soft: rgba(167, 139, 250, 0.14);
-      --pill-bg: #231e3d;
-      --pill-ink: #ddd6fe;
-      --pill-border: #433875;
-      --sheen: rgba(167, 139, 250, 0.24);
-      --nav-bg: rgba(9, 9, 13, 0.84);
-      --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      --ink: #ecfdf5;
+      --muted: #b7e0cc;
+      --paper: #040907;
+      --surface: rgba(10, 22, 17, 0.84);
+      --surface-alt: rgba(15, 33, 25, 0.9);
+      --about-bg: linear-gradient(145deg, rgba(13, 33, 24, 0.92) 0%, rgba(8, 20, 15, 0.92) 100%);
+      --about-border: rgba(52, 211, 153, 0.36);
+      --line: rgba(52, 211, 153, 0.22);
+      --accent: #34d399;
+      --lime: #d6f36a;
+      --soft: rgba(52, 211, 153, 0.14);
+      --pill-bg: #113022;
+      --pill-ink: #d6f36a;
+      --pill-border: #2b6e4f;
+      --sheen: rgba(74, 222, 128, 0.25);
+      --nav-bg: rgba(4, 9, 7, 0.84);
+      --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 136px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 148px; }
     body {
       margin: 0;
+      padding-top: 14px;
       background: var(--paper);
       color: var(--ink);
       font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -87,14 +88,15 @@
       left: 0;
       width: 100%;
       height: 5px;
-      background: rgba(109, 40, 217, 0.14);
+      background: rgba(23, 107, 88, 0.14);
       z-index: 100;
       pointer-events: none;
     }
     .scroll-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #6d28d9 0%, #a78bfa 55%, #34d399 100%);
+      background: linear-gradient(90deg, #176b58 0%, #22c55e 52%, #d6f36a 100%);
+      box-shadow: 0 2px 14px rgba(23, 107, 88, 0.55), 0 0 10px rgba(214, 243, 106, 0.6);
       border-radius: 0 6px 6px 0;
       transition: width 0.06s linear;
     }
@@ -118,9 +120,10 @@
     }
     .pointer-bar:hover::before { opacity: 1; }
     .pointer-bar > * { position: relative; z-index: 1; }
+    header.pointer-bar { border-top: 1px solid var(--line); }
     .topbar {
-      min-height: 74px;
-      padding: 10px 0;
+      min-height: 76px;
+      padding: 12px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -138,21 +141,19 @@
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .brand:hover { transform: translateX(3px); }
-    .monogram {
+    .brand-app-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #0c2419 0%, #15402c 100%);
+      border: 1px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(214, 243, 106, 0.22);
       display: grid;
       place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #18181f 0%, #2e1f5e 100%);
-      border: 1px solid var(--accent);
-      color: #c4b5fd;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
+      flex-shrink: 0;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .brand:hover .monogram {
+    .brand:hover .brand-app-logo {
       transform: rotate(-6deg) scale(1.06);
       box-shadow: 0 0 18px var(--soft);
     }
@@ -174,14 +175,14 @@
       border-color: var(--accent);
       box-shadow: 0 0 18px var(--soft);
     }
-    .top-center strong { color: var(--mint); }
+    .top-center strong { color: var(--accent); }
     .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .nav-cta, .button, .theme-btn {
+    .nav-cta, .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      border-radius: 12px;
+      border-radius: 999px;
       padding: 9px 15px;
       font-size: 13.5px;
       font-weight: 650;
@@ -190,16 +191,48 @@
       text-decoration: none;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .nav-cta:hover, .button:hover, .theme-btn:hover {
+    .nav-cta:hover, .button:hover {
       transform: translateY(-3px) scale(1.03);
       box-shadow: 0 8px 20px var(--soft);
     }
     .button.primary, .nav-cta.primary { background: var(--ink); color: var(--paper); }
-    .button.secondary, .nav-cta.secondary, .theme-btn {
+    .button.secondary, .nav-cta.secondary {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
     }
+    /* Sliding Theme Switch */
+    .theme-switch {
+      position: relative;
+      width: 68px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-switch:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--soft);
+    }
+    .theme-switch .sw-ico { font-size: 13px; line-height: 1; z-index: 1; user-select: none; }
+    .theme-switch .sw-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="dark"] .theme-switch .sw-knob { transform: translateX(34px); }
     .catbar-wrap { position: sticky; top: 5px; z-index: 50; }
     .catbar {
       display: flex;
@@ -215,7 +248,7 @@
       align-items: center;
       gap: 7px;
       padding: 7px 14px;
-      border-radius: 11px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 650;
       color: var(--muted);
@@ -232,11 +265,10 @@
       box-shadow: 0 8px 20px var(--soft);
     }
     .cat-pill.is-active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
     }
-    [data-theme="dark"] .cat-pill.is-active { color: #09090d; }
     .cat-pill.is-popping, .tab-pop.is-popping {
       animation: pillPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -291,8 +323,8 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.2);
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.2);
     }
     .hero h1 {
       font-size: clamp(38px, 5.4vw, 62px);
@@ -300,30 +332,73 @@
       line-height: 1.04;
       margin: 16px 0 14px;
     }
-    .hero h1 span { color: var(--mint); }
+    .hero h1 span { color: var(--accent); }
     .lead { font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 600px; margin: 0; }
     .hero-points { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .logo-chip {
       display: inline-flex;
       align-items: center;
+      gap: 7px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 5px 12px 5px 6px;
       font-size: 12.5px;
       font-weight: 650;
       color: var(--ink);
     }
+    /* App-Icon Style Badges */
+    .app-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .app-ico svg { width: 13px; height: 13px; }
+    .app-ico.lg { width: 44px; height: 44px; border-radius: 13px; font-size: 12px; }
+    .app-ico.lg svg { width: 22px; height: 22px; }
+    .app-ico.sm { width: 34px; height: 34px; border-radius: 10px; font-size: 11px; }
+    .app-ico.sm svg { width: 18px; height: 18px; }
+    .ic-react { background: linear-gradient(145deg, #0b2430, #164e63); color: #38bdf8; }
+    .ic-ts { background: linear-gradient(145deg, #1d4ed8, #2563eb); }
+    .ic-js { background: linear-gradient(145deg, #ca8a04, #eab308); color: #111; }
+    .ic-html { background: linear-gradient(145deg, #c2410c, #ea580c); }
+    .ic-css { background: linear-gradient(145deg, #0369a1, #0284c7); }
+    .ic-cpp { background: linear-gradient(145deg, #1e3a8a, #3b82f6); }
+    .ic-ds { background: linear-gradient(145deg, #065f46, #10b981); }
+    .ic-net { background: linear-gradient(145deg, #0f766e, #14b8a6); }
+    .ic-vsc { background: linear-gradient(145deg, #0284c7, #0ea5e9); }
+    .ic-git { background: linear-gradient(145deg, #18181b, #3f3f46); }
+    .ic-vite { background: linear-gradient(145deg, #6d28d9, #a855f7); }
+    .ic-dev { background: linear-gradient(145deg, #047857, #22c55e); }
+    .ic-audio { background: linear-gradient(145deg, #14532d, #16a34a); color: #d6f36a; }
+    .ic-gw { background: linear-gradient(145deg, #1e40af, #3b82f6); }
+    .ic-sec { background: linear-gradient(145deg, #111827, #374151); color: #34d399; }
+    .ic-pb { background: linear-gradient(145deg, #064e3b, #059669); color: #d6f36a; }
+    .ic-uu { background: linear-gradient(145deg, #14532d, #166534); color: #d6f36a; }
+    .ic-csjmu { background: linear-gradient(145deg, #1e293b, #334155); color: #a7f3d0; }
+    .ic-nu { background: linear-gradient(145deg, #7f1d1d, #b91c1c); }
+    .ic-uc { background: linear-gradient(145deg, #1e3a8a, #1d4ed8); color: #fde047; }
+    .ic-yu { background: linear-gradient(145deg, #1e1b4b, #312e81); }
+    .ic-um { background: linear-gradient(145deg, #0f172a, #1e293b); color: #facc15; }
+    .ic-ibm { background: linear-gradient(145deg, #0c4a6e, #0284c7); }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
     .ide-card {
-      background: rgba(15, 15, 22, 0.94);
-      color: #f4f4f8;
+      background: rgba(11, 28, 20, 0.92);
+      color: #fff;
       border-radius: 22px;
       min-height: 300px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid rgba(167, 139, 250, 0.32);
+      border: 1px solid rgba(214, 243, 106, 0.28);
       box-shadow: var(--card-shadow);
     }
     .ide-bar {
@@ -331,20 +406,20 @@
       align-items: center;
       justify-content: space-between;
       padding: 11px 16px;
-      background: rgba(24, 24, 34, 0.95);
-      border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+      background: rgba(8, 20, 14, 0.94);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.2);
       gap: 10px;
     }
     .term-dots { display: flex; gap: 6px; }
     .term-dots span { width: 9px; height: 9px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: #f87171; }
-    .term-dots span:nth-child(2) { background: #fbbf24; }
-    .term-dots span:nth-child(3) { background: #34d399; }
+    .term-dots span:nth-child(1) { background: #ff6b6b; }
+    .term-dots span:nth-child(2) { background: #ffd166; }
+    .term-dots span:nth-child(3) { background: #79a634; }
     .ide-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .ide-tab {
       background: transparent;
       border: 1px solid transparent;
-      color: #9ca3af;
+      color: #9fb3aa;
       font-family: var(--mono);
       font-size: 11.5px;
       padding: 4px 10px;
@@ -352,11 +427,11 @@
       cursor: pointer;
       transition: all 0.16s ease;
     }
-    .ide-tab:hover { color: #f4f4f8; }
+    .ide-tab:hover { color: #ecfdf5; }
     .ide-tab.is-active {
-      background: #25223b;
-      border-color: #6d28d9;
-      color: #ddd6fe;
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(214, 243, 106, 0.45);
+      color: var(--lime);
     }
     .ide-body {
       padding: 20px 22px;
@@ -367,17 +442,17 @@
     }
     .ide-panel { display: none; margin: 0; white-space: pre-wrap; }
     .ide-panel.is-active { display: block; }
-    .kw { color: #c4b5fd; }
-    .str { color: #34d399; }
-    .num { color: #fbbf24; }
-    .cmt { color: #71718a; }
+    .kw { color: #7cd4b8; }
+    .str { color: var(--lime); }
+    .num { color: #38bdf8; }
+    .cmt { color: #819990; }
     .mini-meta {
       display: flex;
       justify-content: space-between;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding: 12px 22px;
       font-size: 12px;
-      color: #9ca3af;
+      color: #b3c2ba;
       font-family: var(--mono);
     }
     .section { padding: 54px 0; border-top: 1px solid var(--line); }
@@ -444,7 +519,7 @@
     .highlight-strip { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 4px; }
     .hi-pill {
       padding: 5px 11px;
-      border-radius: 8px;
+      border-radius: 999px;
       font-size: 12.2px;
       font-weight: 700;
       background: var(--pill-bg);
@@ -459,7 +534,7 @@
       border-radius: 14px;
       padding: 14px;
     }
-    .stat-val { font-size: 22px; font-weight: 800; color: var(--mint); line-height: 1.1; }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.1; }
     .stat-lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
     .role-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
     .role-list li {
@@ -487,9 +562,9 @@
       width: 40px;
       height: 40px;
       border-radius: 11px;
-      background: #18181f;
+      background: #0c2117;
       border: 1px solid var(--accent);
-      color: var(--mint);
+      color: var(--lime);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -507,13 +582,17 @@
       margin-bottom: 12px;
     }
     .logic-box strong { color: var(--accent); }
-    .skills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
     .skill {
-      padding: 5px 10px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px 5px 6px;
+      border-radius: 999px;
       background: var(--soft);
+      border: 1px solid var(--line);
       color: var(--ink);
-      font-size: 12px;
+      font-size: 12.2px;
       font-weight: 600;
     }
     .project-links { display: flex; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
@@ -552,7 +631,7 @@
     .demo-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .demo-tab {
       padding: 7px 14px;
-      border-radius: 10px;
+      border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--muted);
@@ -562,8 +641,8 @@
       transition: all 0.18s ease;
     }
     .demo-tab:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-2px); }
-    .demo-tab.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    [data-theme="dark"] .demo-tab.is-active { color: #09090d; }
+    .demo-tab.is-active { background: var(--accent); color: #040907; border-color: var(--accent); }
+    [data-theme="light"] .demo-tab.is-active { color: #ffffff; }
     .demo-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .demo-url {
       font-family: var(--mono);
@@ -604,7 +683,7 @@
     .slide-arrow:hover { border-color: var(--accent); transform: scale(1.08); }
     .cred-tab {
       padding: 8px 15px;
-      border-radius: 10px;
+      border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--muted);
@@ -614,8 +693,8 @@
       transition: all 0.18s ease;
     }
     .cred-tab:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-2px); }
-    .cred-tab.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    [data-theme="dark"] .cred-tab.is-active { color: #09090d; }
+    .cred-tab.is-active { background: var(--accent); color: #040907; border-color: var(--accent); }
+    [data-theme="light"] .cred-tab.is-active { color: #ffffff; }
     .cred-panel { display: none; animation: fadeSlide 0.28s ease; }
     .cred-panel.is-active { display: block; }
     @keyframes fadeSlide {
@@ -624,8 +703,8 @@
     }
     .slide-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
     .slide-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       border: 0;
       padding: 0;
@@ -633,7 +712,7 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .slide-dot.is-active { width: 24px; border-radius: 999px; background: var(--accent); }
+    .slide-dot.is-active { width: 26px; border-radius: 999px; background: var(--accent); }
     .edu-journey {
       position: relative;
       padding-left: 28px;
@@ -668,25 +747,10 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: var(--mint);
+      background: var(--accent);
       box-shadow: 0 0 0 4px var(--soft);
     }
-    .org-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: #18181f;
-      border: 1px solid var(--accent);
-      color: #c4b5fd;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .org-logo svg { width: 22px; height: 22px; }
-    .cred-date { font-family: var(--mono); font-size: 12px; color: var(--mint); font-weight: 700; }
+    .cred-date { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 700; }
     .issuer { font-size: 13.5px; color: var(--muted); margin: 2px 0 4px; }
     .cskills { font-size: 13px; color: var(--accent); }
     .li-link {
@@ -730,7 +794,6 @@
     }
     .cert-table tr:last-child td { border-bottom: 0; }
     .cert-org { display: flex; align-items: center; gap: 10px; font-weight: 650; }
-    .cert-org .org-logo { width: 34px; height: 34px; font-size: 11px; border-radius: 9px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; font-weight: 650; }
@@ -745,10 +808,10 @@
     }
     .field textarea { min-height: 96px; resize: vertical; }
     .form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .status-msg { display: none; margin-top: 10px; font-size: 13.5px; color: var(--mint); font-weight: 650; }
+    .status-msg { display: none; margin-top: 10px; font-size: 13.5px; color: var(--accent); font-weight: 650; }
     .contact {
-      background: linear-gradient(135deg, rgba(20, 20, 29, 0.94) 0%, rgba(36, 27, 69, 0.94) 100%);
-      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: linear-gradient(135deg, rgba(10, 26, 19, 0.94) 0%, rgba(16, 44, 31, 0.94) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.32);
       color: #fff;
       border-radius: 22px;
       padding: 32px;
@@ -759,7 +822,7 @@
       flex-wrap: wrap;
     }
     .contact h2 { margin: 8px 0; font-size: clamp(24px, 3vw, 34px); }
-    .contact p { margin: 0; color: #d4d4e0; }
+    .contact p { margin: 0; color: #c7d5ce; }
     .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .button.ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
@@ -780,7 +843,12 @@
   <header class="pointer-bar">
     <div class="wrap topbar">
       <a class="brand" href="#top">
-        <span class="monogram">&lt;AK/&gt;</span>
+        <span class="brand-app-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z" stroke="#34d399" stroke-width="2.2"/>
+            <path d="M11 21L16 10L21 21M13 17.5H19" stroke="#d6f36a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>Ankush Kushwaha</span>
       </a>
       <div class="top-center">
@@ -788,10 +856,6 @@
         <span><strong>Open to SDE &amp; React</strong> &bull; Noida, IN &bull; React / TS / C++</span>
       </div>
       <div class="top-actions">
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark and light theme">
-          <span id="theme-icon">☀️</span>
-          <span id="theme-label">Light</span>
-        </button>
         <a class="nav-cta secondary" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Resume
@@ -804,6 +868,11 @@
           <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
           LinkedIn ↗
         </a>
+        <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle dark and light mode">
+          <span class="sw-ico">☀️</span>
+          <span class="sw-ico">🌙</span>
+          <span class="sw-knob"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -828,11 +897,11 @@
           MCA developer in Noida crafting responsive, deterministic web applications with React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, and C/C++.
         </p>
         <div class="hero-points">
-          <span class="logo-chip">React.js</span>
-          <span class="logo-chip">TypeScript</span>
-          <span class="logo-chip">JavaScript (ES6+)</span>
-          <span class="logo-chip">HTML5 &amp; CSS3</span>
-          <span class="logo-chip">C / C++</span>
+          <span class="logo-chip"><span class="app-ico ic-react"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg></span>React.js</span>
+          <span class="logo-chip"><span class="app-ico ic-ts">TS</span>TypeScript</span>
+          <span class="logo-chip"><span class="app-ico ic-js">JS</span>JavaScript (ES6+)</span>
+          <span class="logo-chip"><span class="app-ico ic-html">&lt;/&gt;</span>HTML5 &amp; CSS3</span>
+          <span class="logo-chip"><span class="app-ico ic-cpp">C++</span>C / C++</span>
         </div>
         <div class="actions">
           <a class="button primary" href="#projects">Explore my work ↓</a>
@@ -990,7 +1059,10 @@ playOfflineBuffer(queue, sampleRate);</pre>
               <p><strong>Aim:</strong> Deliver a focused React &amp; TypeScript browser music player with search, playlists, favorites, and queue controls.</p>
               <div class="logic-box"><strong>Logic &amp; Tech:</strong> Component-driven state pairs with Web Audio APIs and PCM buffer synthesis to generate stereo WAV tracks for zero-latency offline playback.</div>
               <div class="skills">
-                <span class="skill">React.js</span><span class="skill">TypeScript</span><span class="skill">Web Audio API</span><span class="skill">Vite</span>
+                <span class="skill"><span class="app-ico ic-react"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>React.js</span>
+                <span class="skill"><span class="app-ico ic-ts">TS</span>TypeScript</span>
+                <span class="skill"><span class="app-ico ic-audio">♫</span>Web Audio</span>
+                <span class="skill"><span class="app-ico ic-vite">⚡</span>Vite</span>
               </div>
             </div>
             <div class="project-links">
@@ -1016,7 +1088,10 @@ playOfflineBuffer(queue, sampleRate);</pre>
               <p><strong>Aim:</strong> Unify 35 everyday unit converters, currency/metal calculators, and health estimators into one fast searchable tool.</p>
               <div class="logic-box"><strong>Logic &amp; Tech:</strong> Routes live input events through modular calculation engines—including BigInt arbitrary-precision binary arithmetic and instant keyword filtering.</div>
               <div class="skills">
-                <span class="skill">JavaScript (ES6+)</span><span class="skill">BigInt</span><span class="skill">HTML5</span><span class="skill">CSS3</span>
+                <span class="skill"><span class="app-ico ic-js">JS</span>ES6+</span>
+                <span class="skill"><span class="app-ico ic-ds">0x</span>BigInt</span>
+                <span class="skill"><span class="app-ico ic-html">&lt;&gt;</span>HTML5</span>
+                <span class="skill"><span class="app-ico ic-css">#</span>CSS3</span>
               </div>
             </div>
             <div class="project-links">
@@ -1042,7 +1117,10 @@ playOfflineBuffer(queue, sampleRate);</pre>
               <p><strong>Aim:</strong> Prototype a guided UAE health insurance comparison, underwriting, and checkout flow shaped by industry domain rules.</p>
               <div class="logic-box"><strong>Logic &amp; Tech:</strong> Applies rule-based eligibility filtering for DHA, DoH, and MOHRE compliance, nationality-based actuarial logic, and dynamic quote calculation.</div>
               <div class="skills">
-                <span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span><span class="skill">Responsive UI</span>
+                <span class="skill"><span class="app-ico ic-html">&lt;&gt;</span>HTML5</span>
+                <span class="skill"><span class="app-ico ic-css">#</span>CSS3</span>
+                <span class="skill"><span class="app-ico ic-js">JS</span>JavaScript</span>
+                <span class="skill"><span class="app-ico ic-dev">UI</span>Responsive</span>
               </div>
             </div>
             <div class="project-links">
@@ -1059,7 +1137,6 @@ playOfflineBuffer(queue, sampleRate);</pre>
           </article>
         </div>
 
-        <!-- Embedded Live Demo Tab Bar & Full Website Preview -->
         <div class="demo-stage reflect-card" id="live-demo-stage">
           <div class="demo-tabbar">
             <div class="demo-tabs" role="tablist" aria-label="Live Demo Preview Tabs">
@@ -1085,25 +1162,40 @@ playOfflineBuffer(queue, sampleRate);</pre>
             <div class="kicker">Categorized Stack</div>
             <h2>Technical skills &amp; coding tools.</h2>
           </div>
-          <p class="section-note">Grouped by engineering layer so recruiters can scan stack fit in seconds.</p>
+          <p class="section-note">App-icon badges for every language, framework, and development tool.</p>
         </div>
         <div class="grid">
           <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">◫</span><h3>Frontend &amp; UI</h3></div>
             <div class="skills">
-              <span class="skill">React.js</span><span class="skill">TypeScript</span><span class="skill">JavaScript ES6+</span><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">Responsive Web Design</span>
+              <span class="skill"><span class="app-ico ic-react"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>React.js</span>
+              <span class="skill"><span class="app-ico ic-ts">TS</span>TypeScript</span>
+              <span class="skill"><span class="app-ico ic-js">JS</span>JavaScript ES6+</span>
+              <span class="skill"><span class="app-ico ic-html">&lt;&gt;</span>HTML5</span>
+              <span class="skill"><span class="app-ico ic-css">#</span>CSS3</span>
+              <span class="skill"><span class="app-ico ic-dev">UI</span>Responsive UI</span>
             </div>
           </div>
           <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">‹›</span><h3>Languages &amp; Core CS</h3></div>
             <div class="skills">
-              <span class="skill">C</span><span class="skill">C++</span><span class="skill">Data Structures</span><span class="skill">TCP/IP</span><span class="skill">Computer Networking</span>
+              <span class="skill"><span class="app-ico ic-cpp">C</span>C</span>
+              <span class="skill"><span class="app-ico ic-cpp">C++</span>C++</span>
+              <span class="skill"><span class="app-ico ic-ds">DS</span>Data Structures</span>
+              <span class="skill"><span class="app-ico ic-net">IP</span>TCP/IP</span>
+              <span class="skill"><span class="app-ico ic-net">NET</span>Networking</span>
             </div>
           </div>
           <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">⚙</span><h3>Software Tools &amp; Cloud</h3></div>
             <div class="skills">
-              <span class="skill">VS Code</span><span class="skill">Git &amp; GitHub</span><span class="skill">Vite</span><span class="skill">Chrome DevTools</span><span class="skill">Web Audio APIs</span><span class="skill">Google Workspace</span><span class="skill">Data Privacy</span>
+              <span class="skill"><span class="app-ico ic-vsc">VS</span>VS Code</span>
+              <span class="skill"><span class="app-ico ic-git">Git</span>Git &amp; GitHub</span>
+              <span class="skill"><span class="app-ico ic-vite">⚡</span>Vite</span>
+              <span class="skill"><span class="app-ico ic-dev">{}</span>DevTools</span>
+              <span class="skill"><span class="app-ico ic-audio">♫</span>Web Audio API</span>
+              <span class="skill"><span class="app-ico ic-gw">GW</span>Workspace</span>
+              <span class="skill"><span class="app-ico ic-sec">🔒</span>Data Privacy</span>
             </div>
           </div>
         </div>
@@ -1118,11 +1210,11 @@ playOfflineBuffer(queue, sampleRate);</pre>
             <h2>Education journey, certifications &amp; experience.</h2>
           </div>
           <div class="slider-controls" role="tablist" aria-label="Background slider">
-            <button class="slide-arrow" id="cred-prev" type="button" aria-label="Previous tab">←</button>
+            <button class="slide-arrow" id="cred-prev" type="button" aria-label="Previous slide">←</button>
             <button class="cred-tab tab-pop is-active" type="button" data-cslide="0">Education Journey</button>
             <button class="cred-tab tab-pop" type="button" data-cslide="1">Certifications Table</button>
             <button class="cred-tab tab-pop" type="button" data-cslide="2">Experience</button>
-            <button class="slide-arrow" id="cred-next" type="button" aria-label="Next tab">→</button>
+            <button class="slide-arrow" id="cred-next" type="button" aria-label="Next slide">→</button>
           </div>
         </div>
 
@@ -1130,9 +1222,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
         <div class="cred-panel is-active" data-cpanel="0">
           <div class="edu-journey">
             <article class="edu-step reflect-card">
-              <span class="org-logo" title="Uttaranchal University">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
-              </span>
+              <span class="app-ico lg ic-uu" title="Uttaranchal University">UU</span>
               <div>
                 <div class="cred-date">Oct 2024 – Nov 2026</div>
                 <h4>Master of Computer Applications (MCA)</h4>
@@ -1146,9 +1236,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
             </article>
 
             <article class="edu-step reflect-card">
-              <span class="org-logo" title="CSJMU Kanpur">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              </span>
+              <span class="app-ico lg ic-csjmu" title="CSJMU Kanpur">CSJ</span>
               <div>
                 <div class="cred-date">Aug 2020 – Jun 2023</div>
                 <h4>Bachelor of Science (B.Sc.)</h4>
@@ -1169,7 +1257,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
             <table class="cert-table">
               <thead>
                 <tr>
-                  <th>Organization</th>
+                  <th>Author / Organization</th>
                   <th>Certification</th>
                   <th>Issued</th>
                   <th>Verified Skills</th>
@@ -1177,37 +1265,37 @@ playOfflineBuffer(queue, sampleRate);</pre>
               </thead>
               <tbody>
                 <tr>
-                  <td><div class="cert-org"><span class="org-logo">NU</span>Northeastern University London</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-nu">NU</span>Northeastern University London</div></td>
                   <td>Data Privacy Fundamentals</td>
                   <td class="cred-date">Aug 2022</td>
                   <td>Data Privacy, Information Security</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="org-logo">UC</span>UC Santa Cruz</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-uc">UC</span>UC Santa Cruz</div></td>
                   <td>Coding for Everyone: C and C++ Specialization</td>
                   <td class="cred-date">Dec 2021</td>
                   <td>C++, C (Programming Language)</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="org-logo">YU</span>Yonsei University</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-yu">YU</span>Yonsei University</div></td>
                   <td>Introduction to TCP/IP</td>
                   <td class="cred-date">Aug 2021</td>
                   <td>TCP/IP, Computer Networking</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="org-logo">UM</span>University of Michigan</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-um">UM</span>University of Michigan</div></td>
                   <td>Data Science Ethics</td>
                   <td class="cred-date">Aug 2021</td>
                   <td>Data Science</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="org-logo">GC</span>Google Cloud Skills Boost</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-gc">GC</span>Google Cloud Skills Boost</div></td>
                   <td>Introduction to Google Workspace Administration</td>
                   <td class="cred-date">Jul 2021</td>
                   <td>Google Workspace, Cloud Admin</td>
                 </tr>
                 <tr>
-                  <td><div class="cert-org"><span class="org-logo">IBM</span>IBM (Coursera)</div></td>
+                  <td><div class="cert-org"><span class="app-ico sm ic-ibm">IBM</span>IBM (Coursera)</div></td>
                   <td>What is Data Science?</td>
                   <td class="cred-date">Coursera</td>
                   <td>Data Science, Machine Learning</td>
@@ -1224,9 +1312,7 @@ playOfflineBuffer(queue, sampleRate);</pre>
         <!-- Slide 2: Experience -->
         <div class="cred-panel" data-cpanel="2">
           <article class="edu-step reflect-card" style="padding-left:20px;">
-            <span class="org-logo" title="Policybazaar.ae">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-            </span>
+            <span class="app-ico lg ic-pb" title="Policybazaar.ae">PB</span>
             <div>
               <div class="cred-date">Mar 2026 – Oct 2026</div>
               <h4>Associate Consultant</h4>
@@ -1300,12 +1386,12 @@ playOfflineBuffer(queue, sampleRate);</pre>
       <div class="wrap">
         <div class="contact reflect-card">
           <div>
-            <div class="kicker" style="color:#c4b5fd">Open to SDE &amp; React Roles</div>
+            <div class="kicker" style="color:var(--lime)">Open to SDE &amp; React Roles</div>
             <h2>Let's build something reliable together.</h2>
             <p>Connect via Email, LinkedIn, or GitHub, or download my resume.</p>
           </div>
           <div class="contact-actions">
-            <a class="button primary" style="background:#c4b5fd;color:#111116" href="mailto:isignbitwisegreedy.co@gmail.com">
+            <a class="button primary" style="background:var(--lime);color:#142522" href="mailto:isignbitwisegreedy.co@gmail.com">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
               Email Me
             </a>
@@ -1335,14 +1421,11 @@ playOfflineBuffer(queue, sampleRate);</pre>
     (function () {
       const root = document.documentElement;
       const themeBtn = document.getElementById('theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
-      const themeLabel = document.getElementById('theme-label');
 
       function applyTheme(t) {
         root.setAttribute('data-theme', t);
         localStorage.setItem('ak-theme', t);
-        themeIcon.textContent = t === 'dark' ? '☀️' : '🌙';
-        themeLabel.textContent = t === 'dark' ? 'Light' : 'Dark';
+        themeBtn.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false');
       }
       applyTheme(localStorage.getItem('ak-theme') || 'dark');
       themeBtn.addEventListener('click', function () {
@@ -1367,9 +1450,9 @@ playOfflineBuffer(queue, sampleRate);</pre>
 
       function drawMatrix() {
         const isDark = root.getAttribute('data-theme') === 'dark';
-        ctx.fillStyle = isDark ? 'rgba(9, 9, 13, 0.1)' : 'rgba(246, 246, 249, 0.14)';
+        ctx.fillStyle = isDark ? 'rgba(4, 9, 7, 0.1)' : 'rgba(243, 249, 245, 0.14)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = isDark ? '#2b1d52' : '#4c1d95';
+        ctx.fillStyle = isDark ? '#0f5132' : '#0b3b24';
         ctx.font = fontSize + 'px monospace';
         for (let i = 0; i < drops.length; i++) {
           const text = chars[Math.floor(Math.random() * chars.length)];
