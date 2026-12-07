@@ -1,50 +1,52 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111116">
-  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Interactive portfolio, architecture, skills, certifications, and resume.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111116'/%3E%3Cpath d='M20 44L32 18L44 44M24 36H40' fill='none' stroke='%23a78bfa' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#050a08">
+  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Interactive Matrix-themed portfolio, architecture, skills, certifications, and resume.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050a08'/%3E%3Cpath d='M20 44L32 18L44 44M24 36H40' fill='none' stroke='%2322c55e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
     :root {
-      --ink: #111116;
-      --muted: #4b4e5c;
-      --paper: #f6f6f9;
-      --surface: #ffffff;
-      --surface-alt: #efeff5;
-      --about-bg: linear-gradient(145deg, #f3f1fc 0%, #f9f9fc 100%);
-      --about-border: #d5cff2;
-      --line: #dfdfe9;
-      --accent: #6d28d9;
-      --mint: #059669;
-      --soft: #ece8fb;
-      --pill-bg: #18181f;
-      --pill-ink: #c4b5fd;
-      --pill-border: #18181f;
-      --nav-bg: rgba(246, 246, 249, 0.9);
-      --card-shadow: 0 12px 30px rgba(17, 17, 22, 0.06);
+      --ink: #0a1f16;
+      --muted: #3d5a4c;
+      --paper: #f2f8f4;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-alt: rgba(232, 245, 237, 0.9);
+      --about-bg: linear-gradient(145deg, rgba(235, 248, 240, 0.94) 0%, rgba(255, 255, 255, 0.92) 100%);
+      --about-border: rgba(22, 163, 74, 0.35);
+      --line: rgba(16, 122, 68, 0.18);
+      --accent: #15803d;
+      --glow: #22c55e;
+      --soft: rgba(22, 163, 74, 0.12);
+      --pill-bg: #0b2419;
+      --pill-ink: #86efac;
+      --pill-border: #14532d;
+      --sheen: rgba(22, 163, 74, 0.16);
+      --nav-bg: rgba(242, 248, 244, 0.84);
+      --card-shadow: 0 12px 32px rgba(10, 31, 22, 0.08);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --max: 1120px;
     }
     [data-theme="dark"] {
-      --ink: #f4f4f8;
-      --muted: #c4c7d4;
-      --paper: #09090d;
-      --surface: #12121a;
-      --surface-alt: #191924;
-      --about-bg: linear-gradient(145deg, #171526 0%, #111119 100%);
-      --about-border: #362f5c;
-      --line: #262636;
-      --accent: #a78bfa;
-      --mint: #34d399;
-      --soft: #211d38;
-      --pill-bg: #231e3d;
-      --pill-ink: #ddd6fe;
-      --pill-border: #433875;
-      --nav-bg: rgba(9, 9, 13, 0.9);
-      --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      --ink: #ecfdf5;
+      --muted: #b7e4cc;
+      --paper: #040907;
+      --surface: rgba(9, 20, 15, 0.84);
+      --surface-alt: rgba(14, 31, 23, 0.9);
+      --about-bg: linear-gradient(145deg, rgba(11, 29, 21, 0.92) 0%, rgba(7, 17, 12, 0.92) 100%);
+      --about-border: rgba(52, 211, 153, 0.38);
+      --line: rgba(52, 211, 153, 0.2);
+      --accent: #34d399;
+      --glow: #4ade80;
+      --soft: rgba(52, 211, 153, 0.14);
+      --pill-bg: #0d2b1e;
+      --pill-ink: #a7f3d0;
+      --pill-border: #25684b;
+      --sheen: rgba(74, 222, 128, 0.22);
+      --nav-bg: rgba(4, 9, 7, 0.84);
+      --card-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 128px; }
@@ -54,22 +56,46 @@
       color: var(--ink);
       font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
+    #matrix-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+    [data-theme="light"] #matrix-canvas { opacity: 0.15; }
+    #cursor-glow {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sheen) 0%, transparent 68%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.25s ease;
+      opacity: 0;
+    }
+    header, .catbar-wrap, main, footer { position: relative; z-index: 2; }
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 5px;
-      background: rgba(109, 40, 217, 0.14);
+      height: 4px;
+      background: rgba(34, 197, 94, 0.15);
       z-index: 100;
       pointer-events: none;
     }
     .scroll-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #6d28d9 0%, #a78bfa 55%, #34d399 100%);
-      border-radius: 0 6px 6px 0;
+      background: linear-gradient(90deg, #16a34a 0%, #4ade80 60%, #a7f3d0 100%);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.7);
       transition: width 0.06s linear;
     }
     .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
@@ -95,8 +121,9 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #18181f 0%, #2e1f5e 100%);
-      color: #c4b5fd;
+      background: #071911;
+      border: 1px solid var(--accent);
+      color: #4ade80;
       font-family: var(--mono);
       font-size: 13px;
       font-weight: 700;
@@ -107,28 +134,33 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 9px 16px;
       font-size: 13.5px;
       font-weight: 650;
       cursor: pointer;
       border: 0;
       text-decoration: none;
-      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .nav-cta:hover, .button:hover, .theme-btn:hover { transform: translateY(-1px); }
-    .button.primary, .nav-cta.primary { background: var(--ink); color: var(--paper); }
+    .nav-cta:hover, .button:hover, .theme-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px var(--soft);
+    }
+    .button.primary, .nav-cta.primary { background: var(--accent); color: #040907; }
+    [data-theme="light"] .button.primary, [data-theme="light"] .nav-cta.primary { color: #ffffff; }
     .button.secondary, .nav-cta.secondary, .theme-btn {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
+      backdrop-filter: blur(10px);
     }
     .catbar-wrap {
       position: sticky;
-      top: 5px;
+      top: 4px;
       z-index: 50;
       background: var(--nav-bg);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .catbar {
@@ -141,11 +173,8 @@
     }
     .catbar::-webkit-scrollbar { display: none; }
     .cat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
       padding: 7px 13px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 650;
       color: var(--muted);
@@ -158,14 +187,38 @@
     .cat-pill:hover { color: var(--ink); border-color: var(--accent); }
     .cat-pill.is-active {
       background: var(--accent);
-      color: #fff;
+      color: #040907;
       border-color: var(--accent);
     }
-    [data-theme="dark"] .cat-pill.is-active { color: #09090d; }
+    [data-theme="light"] .cat-pill.is-active { color: #ffffff; }
+    .reflect-card {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .reflect-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--sheen), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .reflect-card:hover::before { opacity: 1; }
+    .reflect-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22), 0 0 24px var(--soft);
+    }
+    .reflect-card > * { position: relative; z-index: 1; }
     .hero {
-      padding: 56px 0 46px;
+      padding: 58px 0 46px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 36px;
       align-items: center;
     }
@@ -176,18 +229,19 @@
       padding: 5px 12px;
       border-radius: 999px;
       background: var(--soft);
+      border: 1px solid var(--line);
       color: var(--accent);
       font-size: 12px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       font-weight: 700;
       font-family: var(--mono);
     }
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+      background: var(--glow);
+      box-shadow: 0 0 10px var(--glow);
     }
     .hero h1 {
       font-size: clamp(36px, 5vw, 58px);
@@ -195,40 +249,36 @@
       line-height: 1.05;
       margin: 18px 0 14px;
     }
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--accent), var(--mint));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .lead { font-size: 16.8px; line-height: 1.65; color: var(--muted); max-width: 560px; margin: 0; }
+    .hero h1 span { color: var(--accent); }
+    .lead { font-size: 16.8px; line-height: 1.65; color: var(--muted); max-width: 550px; margin: 0; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
     .ide-card {
-      background: #111118;
-      color: #f4f4f8;
+      background: rgba(6, 16, 11, 0.92);
+      color: #ecfdf5;
       border-radius: 20px;
-      border: 1px solid #2a2a3c;
+      border: 1px solid rgba(52, 211, 153, 0.32);
       box-shadow: var(--card-shadow);
-      overflow: hidden;
     }
     .ide-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      background: #181822;
-      border-bottom: 1px solid #282838;
+      padding: 11px 16px;
+      background: rgba(10, 26, 18, 0.95);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.2);
       gap: 10px;
     }
     .term-dots { display: flex; gap: 6px; }
     .term-dots span { width: 9px; height: 9px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: #f87171; }
-    .term-dots span:nth-child(2) { background: #fbbf24; }
-    .term-dots span:nth-child(3) { background: #34d399; }
+    .term-dots span:nth-child(1) { background: #ef4444; }
+    .term-dots span:nth-child(2) { background: #eab308; }
+    .term-dots span:nth-child(3) { background: #22c55e; }
     .ide-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .ide-tab {
       background: transparent;
       border: 1px solid transparent;
-      color: #9ca3af;
+      color: #86efac;
+      opacity: 0.7;
       font-family: var(--mono);
       font-size: 11.5px;
       padding: 4px 10px;
@@ -236,32 +286,32 @@
       cursor: pointer;
     }
     .ide-tab.is-active {
-      background: #25223b;
-      border-color: #4c3f91;
-      color: #ddd6fe;
+      opacity: 1;
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #ecfdf5;
     }
     .ide-body {
       padding: 20px;
       font-family: var(--mono);
       font-size: 13px;
       line-height: 1.7;
-      min-height: 220px;
+      min-height: 215px;
     }
     .ide-panel { display: none; margin: 0; white-space: pre-wrap; }
     .ide-panel.is-active { display: block; }
-    .kw { color: #c4b5fd; }
-    .str { color: #34d399; }
-    .num { color: #fbbf24; }
-    .cmt { color: #71718a; }
+    .kw { color: #6ee7b7; }
+    .str { color: #fde047; }
+    .num { color: #38bdf8; }
+    .cmt { color: #6b8f7b; }
     .ide-foot {
       display: flex;
       justify-content: space-between;
       padding: 10px 16px;
-      border-top: 1px solid #262636;
-      background: #14141d;
+      border-top: 1px solid rgba(52, 211, 153, 0.18);
       font-family: var(--mono);
       font-size: 11.5px;
-      color: #9ca3af;
+      color: #86efac;
     }
     .section { padding: 52px 0; border-top: 1px solid var(--line); }
     .section-heading {
@@ -287,11 +337,7 @@
       margin: 6px 0 0;
     }
     .section-note { color: var(--muted); font-size: 14px; max-width: 400px; margin: 0; }
-    .bento {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 18px;
-    }
+    .bento { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; }
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -370,7 +416,7 @@
     .role-filter { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
       padding: 7px 14px;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--muted);
@@ -380,37 +426,32 @@
       transition: all 0.16s ease;
     }
     .filter-btn:hover { color: var(--ink); border-color: var(--accent); }
-    .filter-btn.is-active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    [data-theme="dark"] .filter-btn.is-active { color: #09090d; }
-    .project-list { display: grid; gap: 16px; }
-    .project-row {
+    .filter-btn.is-active { background: var(--accent); color: #040907; border-color: var(--accent); }
+    [data-theme="light"] .filter-btn.is-active { color: #ffffff; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: center;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       box-shadow: var(--card-shadow);
-      transition: opacity 0.2s ease, border-color 0.2s ease;
     }
-    .project-row.is-dimmed { opacity: 0.4; }
-    .project-row.is-highlighted { border-color: var(--accent); }
-    .project-num { font-family: var(--mono); font-size: 12px; color: var(--mint); font-weight: 700; }
-    .project-row h3 { margin: 4px 0 8px; font-size: 20px; letter-spacing: -0.025em; }
-    .project-row p { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+    .project-card.is-dimmed { opacity: 0.38; }
+    .project-card.is-highlighted { border-color: var(--accent); }
+    .project-num { font-family: var(--mono); font-size: 11.5px; color: var(--accent); font-weight: 700; }
+    .project-card h3 { margin: 6px 0 8px; font-size: 19px; letter-spacing: -0.025em; }
+    .project-card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
     .arch-flow {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--accent);
       background: var(--soft);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
       margin-bottom: 12px;
       line-height: 1.5;
     }
@@ -418,8 +459,8 @@
       background: var(--surface-alt);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 13px 15px;
-      font-size: 13.5px;
+      padding: 11px 13px;
+      font-size: 13px;
       color: var(--ink);
       margin-bottom: 14px;
     }
@@ -434,11 +475,10 @@
       font-weight: 600;
       transition: all 0.2s ease;
     }
-    .skill.is-highlighted { background: var(--accent); color: #fff; }
-    [data-theme="dark"] .skill.is-highlighted { color: #09090d; }
-    .project-links { display: flex; gap: 16px; margin-top: 14px; }
+    .skill.is-highlighted { background: var(--accent); color: #040907; }
+    [data-theme="light"] .skill.is-highlighted { color: #ffffff; }
+    .project-links { display: flex; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
     .project-links a { font-size: 13.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .timeline { display: grid; gap: 14px; }
     .item {
@@ -465,8 +505,9 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: #18181f;
-      color: #c4b5fd;
+      background: #071911;
+      border: 1px solid var(--accent);
+      color: #4ade80;
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
@@ -491,11 +532,11 @@
     }
     .field textarea { min-height: 96px; resize: vertical; }
     .form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .status-msg { display: none; margin-top: 10px; font-size: 13.5px; color: var(--mint); font-weight: 650; }
+    .status-msg { display: none; margin-top: 10px; font-size: 13.5px; color: var(--accent); font-weight: 650; }
     .contact {
-      background: linear-gradient(135deg, #14141d 0%, #241b45 100%);
-      border: 1px solid rgba(167, 139, 250, 0.3);
-      color: #fff;
+      background: linear-gradient(135deg, rgba(7, 25, 17, 0.94) 0%, rgba(12, 43, 29, 0.94) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #ecfdf5;
       border-radius: 22px;
       padding: 32px;
       display: flex;
@@ -505,16 +546,18 @@
       flex-wrap: wrap;
     }
     .contact h2 { margin: 8px 0; font-size: clamp(24px, 3vw, 34px); }
-    .contact p { margin: 0; color: #d4d4e0; }
+    .contact p { margin: 0; color: #b7e4cc; }
     .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .button.ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .button.ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
-      .hero, .bento, .project-row, .grid-3, .two-col, .credential-grid, .form-grid { grid-template-columns: 1fr; }
+      .hero, .bento, .showcase-grid, .two-col, .credential-grid, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-glow" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
   </div>
@@ -527,8 +570,8 @@
       </a>
       <div class="top-actions">
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark and light theme">
-          <span id="theme-icon">🌙</span>
-          <span id="theme-label">Dark</span>
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light</span>
         </button>
         <a class="nav-cta secondary" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">Download Resume ↓</a>
         <a class="nav-cta secondary" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -563,7 +606,7 @@
         </div>
       </div>
 
-      <aside class="ide-card" aria-label="Interactive developer workspace preview">
+      <aside class="ide-card reflect-card" aria-label="Interactive developer workspace preview">
         <div class="ide-bar">
           <div class="term-dots"><span></span><span></span><span></span></div>
           <div class="ide-tabs" role="tablist">
@@ -594,7 +637,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
         </div>
         <div class="ide-foot">
           <span>UTF-8 &bull; TypeScript</span>
-          <span>Click tabs to inspect</span>
+          <span>Move pointer to inspect</span>
         </div>
       </aside>
     </section>
@@ -610,7 +653,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
         </div>
 
         <div class="bento">
-          <article class="panel about-panel">
+          <article class="panel about-panel reflect-card">
             <div class="panel-head">
               <span class="panel-icon">⌘</span>
               <h3>About Me — Craft, Builds &amp; Direction</h3>
@@ -644,7 +687,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
           </article>
 
           <div class="bento-right">
-            <div class="panel">
+            <div class="panel reflect-card">
               <div class="panel-head">
                 <span class="panel-icon">◈</span>
                 <h3>Engineering Snapshot</h3>
@@ -669,7 +712,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
               </div>
             </div>
 
-            <aside class="panel">
+            <aside class="panel reflect-card">
               <div class="panel-head">
                 <span class="panel-icon">✦</span>
                 <h3>Target Roles</h3>
@@ -704,61 +747,55 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
           </div>
         </div>
 
-        <div class="project-list">
-          <article class="project-row" data-roles="frontend">
+        <div class="showcase-grid">
+          <article class="project-card reflect-card" data-roles="frontend">
             <div>
               <span class="project-num">01 / AUDIO STUDIO</span>
               <h3>Cloud Sound Studio</h3>
               <p><strong>Aim:</strong> Deliver a focused React &amp; TypeScript browser music player with search, playlists, favorites, and queue controls.</p>
-              <div class="arch-flow">Search/Queue → React State → Web Audio API → Stereo PCM WAV</div>
+              <div class="arch-flow">Queue → React State → Web Audio API → Stereo PCM WAV</div>
+              <div class="logic-box"><strong>Logic:</strong> Component-driven state pairs with Web Audio APIs and PCM buffer synthesis for zero-latency offline playback.</div>
               <div class="skills">
                 <span class="skill">React.js</span><span class="skill">TypeScript</span><span class="skill">Web Audio API</span><span class="skill">Vite</span>
               </div>
             </div>
-            <div>
-              <div class="logic-box"><strong>Architecture:</strong> Component-driven state pairs with Web Audio APIs and PCM buffer synthesis to generate stereo WAV tracks for zero-latency offline playback.</div>
-              <div class="project-links">
-                <a href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                <a href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
-              </div>
+            <div class="project-links">
+              <a href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
             </div>
           </article>
 
-          <article class="project-row" data-roles="sde frontend">
+          <article class="project-card reflect-card" data-roles="sde frontend">
             <div>
               <span class="project-num">02 / PRECISION WORKBENCH</span>
               <h3>Numerica Calc</h3>
               <p><strong>Aim:</strong> Unify 35 everyday unit converters, currency/metal calculators, and health estimators into one fast searchable tool.</p>
-              <div class="arch-flow">Live Input → Keyword Router → BigInt / Formula Engine → Instant Output</div>
+              <div class="arch-flow">Input → Keyword Router → BigInt Engine → Instant Output</div>
+              <div class="logic-box"><strong>Logic:</strong> Routes live input events through modular calculation engines—including BigInt arbitrary-precision binary arithmetic.</div>
               <div class="skills">
                 <span class="skill">JavaScript (ES6+)</span><span class="skill">BigInt</span><span class="skill">HTML5</span><span class="skill">CSS3</span>
               </div>
             </div>
-            <div>
-              <div class="logic-box"><strong>Architecture:</strong> Routes live input events through modular calculation engines—including BigInt arbitrary-precision binary arithmetic and instant keyword filtering.</div>
-              <div class="project-links">
-                <a href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                <a href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
-              </div>
+            <div class="project-links">
+              <a href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
             </div>
           </article>
 
-          <article class="project-row" data-roles="sde frontend">
+          <article class="project-card reflect-card" data-roles="sde frontend">
             <div>
               <span class="project-num">03 / FINTECH WORKFLOW</span>
               <h3>Medicare Health Insurance UAE</h3>
               <p><strong>Aim:</strong> Prototype a guided UAE health insurance comparison, underwriting, and checkout flow shaped by industry domain rules.</p>
-              <div class="arch-flow">User Profile → DHA / DoH / MOHRE Rules → Actuarial Filter → Quote</div>
+              <div class="arch-flow">Profile → DHA/DoH/MOHRE Rules → Filter → Quote</div>
+              <div class="logic-box"><strong>Logic:</strong> Applies rule-based eligibility filtering for DHA, DoH, and MOHRE compliance and dynamic quote calculation.</div>
               <div class="skills">
                 <span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span><span class="skill">Responsive UI</span>
               </div>
             </div>
-            <div>
-              <div class="logic-box"><strong>Architecture:</strong> Applies rule-based eligibility filtering for DHA, DoH, and MOHRE compliance, nationality-based actuarial logic, and dynamic quote calculation.</div>
-              <div class="project-links">
-                <a href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                <a href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
-              </div>
+            <div class="project-links">
+              <a href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
             </div>
           </article>
         </div>
@@ -774,8 +811,8 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
           </div>
           <p class="section-note">Grouped by engineering layer—use the role filter above to highlight matching skills.</p>
         </div>
-        <div class="grid-3">
-          <div class="panel">
+        <div class="showcase-grid">
+          <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">◫</span><h3>Frontend &amp; UI</h3></div>
             <div class="skills">
               <span class="skill" data-roles="frontend">React.js</span>
@@ -786,7 +823,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
               <span class="skill" data-roles="frontend">Responsive Web Design</span>
             </div>
           </div>
-          <div class="panel">
+          <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">‹›</span><h3>Languages &amp; Core CS</h3></div>
             <div class="skills">
               <span class="skill" data-roles="sde">C</span>
@@ -796,7 +833,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
               <span class="skill" data-roles="sde">Computer Networking</span>
             </div>
           </div>
-          <div class="panel">
+          <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">⚙</span><h3>Tools, Cloud &amp; Security</h3></div>
             <div class="skills">
               <span class="skill" data-roles="sde frontend">Git &amp; GitHub</span>
@@ -813,18 +850,18 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
 
     <section class="section" id="experience">
       <div class="wrap two-col">
-        <div class="panel">
+        <div class="panel reflect-card">
           <div class="panel-head"><span class="panel-icon">◆</span><h3>Experience</h3></div>
           <div class="timeline">
             <div class="item">
               <h4>Associate Consultant</h4>
               <div class="sub">Policybazaar.ae &bull; Gurugram</div>
               <div class="date">Mar 2026 – Oct 2026</div>
-              <p>Handled 50+ qualified leads daily with a 60% conversion rate and 90%+ monthly target attainment advising UAE residents on health insurance.</p>
+              <p>Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE regulatory rules into structured eligibility workflows.</p>
             </div>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel reflect-card">
           <div class="panel-head"><span class="panel-icon">◈</span><h3>Education</h3></div>
           <div class="timeline">
             <div class="item">
@@ -854,7 +891,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
           <p class="section-note">Course-matched credentials synced directly with my LinkedIn profile.</p>
         </div>
         <div class="credential-grid">
-          <article class="credential">
+          <article class="credential reflect-card">
             <span class="cred-badge">UC</span>
             <div>
               <h4>Coding for Everyone: C and C++ Specialization</h4>
@@ -862,7 +899,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
               <div class="cskills"><strong>Skills:</strong> C++, C (Programming Language)</div>
             </div>
           </article>
-          <article class="credential">
+          <article class="credential reflect-card">
             <span class="cred-badge">YU</span>
             <div>
               <h4>Introduction to TCP/IP</h4>
@@ -870,7 +907,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
               <div class="cskills"><strong>Skills:</strong> Internet Protocol Suite (TCP/IP), Computer Networking</div>
             </div>
           </article>
-          <article class="credential">
+          <article class="credential reflect-card">
             <span class="cred-badge">GC</span>
             <div>
               <h4>Introduction to Google Workspace Administration</h4>
@@ -878,7 +915,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
               <div class="cskills"><strong>Skills:</strong> Google Workspace, Cloud Administration</div>
             </div>
           </article>
-          <article class="credential">
+          <article class="credential reflect-card">
             <span class="cred-badge">IBM</span>
             <div>
               <h4>What is Data Science?</h4>
@@ -886,7 +923,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
               <div class="cskills"><strong>Skills:</strong> Data Science, Machine Learning</div>
             </div>
           </article>
-          <article class="credential">
+          <article class="credential reflect-card">
             <span class="cred-badge">UM</span>
             <div>
               <h4>Data Science Ethics</h4>
@@ -894,7 +931,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
               <div class="cskills"><strong>Skills:</strong> Data Science</div>
             </div>
           </article>
-          <article class="credential">
+          <article class="credential reflect-card">
             <span class="cred-badge">NU</span>
             <div>
               <h4>Data Privacy Fundamentals</h4>
@@ -915,7 +952,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
           </div>
           <p class="section-note">Direct feedback helps refine my engineering portfolio and interview readiness.</p>
         </div>
-        <form class="panel" id="recruiter-form">
+        <form class="panel reflect-card" id="recruiter-form">
           <div class="form-grid">
             <div class="field">
               <label for="rec-name">Your Name</label>
@@ -950,14 +987,14 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
 
     <section class="section">
       <div class="wrap">
-        <div class="contact">
+        <div class="contact reflect-card">
           <div>
-            <div class="kicker" style="color:#c4b5fd">Open to SDE &amp; React Roles</div>
+            <div class="kicker" style="color:#86efac">Open to SDE &amp; React Roles</div>
             <h2>Let's build something reliable together.</h2>
             <p>Connect on LinkedIn, review my repositories on GitHub, or download my resume.</p>
           </div>
           <div class="contact-actions">
-            <a class="button primary" style="background:#c4b5fd;color:#111116" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="button primary" style="background:#4ade80;color:#040907" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a class="button ghost" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a class="button ghost" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">Download Resume ↓</a>
           </div>
@@ -983,9 +1020,65 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
         themeIcon.textContent = t === 'dark' ? '☀️' : '🌙';
         themeLabel.textContent = t === 'dark' ? 'Light' : 'Dark';
       }
-      applyTheme(localStorage.getItem('ak-theme') || 'light');
+      applyTheme(localStorage.getItem('ak-theme') || 'dark');
       themeBtn.addEventListener('click', function () {
         applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      const canvas = document.getElementById('matrix-canvas');
+      const ctx = canvas.getContext('2d');
+      const chars = '01AKREACTTSCPP<>/={}[]';
+      const fontSize = 15;
+      let columns = 0;
+      let drops = [];
+
+      function resizeMatrix() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.floor(canvas.width / fontSize);
+        drops = Array.from({ length: columns }, () => Math.random() * -40);
+      }
+      resizeMatrix();
+      window.addEventListener('resize', resizeMatrix, { passive: true });
+
+      function drawMatrix() {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        ctx.fillStyle = isDark ? 'rgba(4, 9, 7, 0.08)' : 'rgba(242, 248, 244, 0.12)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = isDark ? '#22c55e' : '#15803d';
+        ctx.font = fontSize + 'px monospace';
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+      setInterval(drawMatrix, 48);
+
+      const cursorGlow = document.getElementById('cursor-glow');
+      document.addEventListener('mousemove', function (e) {
+        cursorGlow.style.opacity = '1';
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+      }, { passive: true });
+
+      document.querySelectorAll('.reflect-card').forEach(card => {
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          const rx = ((y / rect.height) - 0.5) * -4;
+          const ry = ((x / rect.width) - 0.5) * 4;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = '';
+        });
       });
 
       const ideTabs = Array.from(document.querySelectorAll('.ide-tab'));
@@ -1021,7 +1114,7 @@ renderPCM(trackQueue, sampleRate, channels);</pre>
       sections.forEach(sec => observer.observe(sec));
 
       const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
-      const projectCards = Array.from(document.querySelectorAll('.project-row[data-roles]'));
+      const projectCards = Array.from(document.querySelectorAll('.project-card[data-roles]'));
       const skillTags = Array.from(document.querySelectorAll('#skills .skill[data-roles]'));
       filterBtns.forEach(btn => {
         btn.addEventListener('click', function () {
