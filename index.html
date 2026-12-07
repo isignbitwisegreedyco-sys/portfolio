@@ -124,10 +124,7 @@
       background: var(--surface);
       color: var(--ink);
     }
-    .button.accent {
-      background: var(--green);
-      color: #fff;
-    }
+    .button.accent { background: var(--green); color: #fff; }
     [data-theme="dark"] .button.accent { color: #091411; }
     .catbar-wrap {
       position: sticky;
@@ -179,7 +176,7 @@
       box-shadow: 0 0 0 3px rgba(214, 243, 106, 0.28);
     }
     .hero {
-      padding: 58px 0 54px;
+      padding: 58px 0 36px;
       display: grid;
       grid-template-columns: 1.22fr 0.78fr;
       gap: 44px;
@@ -224,7 +221,6 @@
       font-weight: 650;
       color: var(--ink);
     }
-    .logo-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
     .intro-card {
       background: #142522;
@@ -272,6 +268,27 @@
       color: #b3c2ba;
       font-family: var(--mono);
     }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding-bottom: 48px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--card-shadow);
+    }
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--green);
+      line-height: 1.15;
+    }
+    .metric-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .section { padding: 54px 0; border-top: 1px solid var(--line); }
     .section-heading {
       display: flex;
@@ -279,6 +296,7 @@
       justify-content: space-between;
       gap: 24px;
       margin-bottom: 24px;
+      flex-wrap: wrap;
     }
     .kicker {
       font-size: 12px;
@@ -295,6 +313,25 @@
       margin: 8px 0 0;
     }
     .section-note { color: var(--muted); font-size: 14px; max-width: 400px; margin: 0; }
+    .role-filter { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-btn:hover { color: var(--ink); border-color: var(--green); }
+    .filter-btn.is-active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    [data-theme="dark"] .filter-btn.is-active { color: #091411; }
     .about-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
     .panel {
       background: var(--surface);
@@ -318,7 +355,6 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .panel-icon svg { width: 18px; height: 18px; }
     .panel h3 { margin: 0; font-size: 18.5px; letter-spacing: -0.025em; color: var(--ink); }
     .about-block { margin-bottom: 14px; }
     .about-block:last-child { margin-bottom: 0; }
@@ -371,7 +407,10 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--card-shadow);
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     }
+    .project.is-dimmed { opacity: 0.42; }
+    .project.is-highlighted { border-color: var(--green); }
     .project-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
     .project-logo {
       width: 42px;
@@ -383,7 +422,6 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .project-logo svg { width: 22px; height: 22px; }
     .project-num { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.08em; }
     .project h3 { margin: 2px 0 8px; font-size: 18px; letter-spacing: -0.025em; }
     .project p { margin: 0 0 12px; font-size: 14.2px; color: var(--muted); }
@@ -394,9 +432,19 @@
       padding: 11px 13px;
       font-size: 13.2px;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .logic-box strong { color: var(--green); }
+    .arch-flow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--green);
+      background: var(--soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
     .skills { display: flex; flex-wrap: wrap; gap: 7px; }
     .skill {
       padding: 5px 10px;
@@ -405,7 +453,13 @@
       color: var(--ink);
       font-size: 12px;
       font-weight: 600;
+      transition: all 0.2s ease;
     }
+    .skill.is-highlighted {
+      background: var(--green);
+      color: #fff;
+    }
+    [data-theme="dark"] .skill.is-highlighted { color: #091411; }
     .project-links { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
     .project-links a { font-size: 13.5px; font-weight: 700; color: var(--green); text-decoration: none; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -479,6 +533,7 @@
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
       .hero, .about-grid, .grid, .two-col, .credential-grid, .form-grid { grid-template-columns: 1fr; }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -557,6 +612,25 @@
       </aside>
     </section>
 
+    <section class="wrap metrics-strip" aria-label="Key portfolio metrics">
+      <div class="metric-card">
+        <div class="metric-val">35+</div>
+        <div class="metric-lbl">Modular converters with BigInt precision</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">3</div>
+        <div class="metric-lbl">UAE regulatory engines (DHA, DoH, MOHRE)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">60%</div>
+        <div class="metric-lbl">Conversion across 50+ daily leads</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">6</div>
+        <div class="metric-lbl">Verified CS, Cloud &amp; Security credentials</div>
+      </div>
+    </section>
+
     <section class="section" id="about">
       <div class="wrap">
         <div class="section-heading">
@@ -632,10 +706,14 @@
             <div class="kicker">Selected Work</div>
             <h2>Projects, architecture &amp; logic.</h2>
           </div>
-          <p class="section-note">Each build includes its purpose, client-side logic, live demo, and source repository.</p>
+          <div class="role-filter" role="group" aria-label="Filter projects and skills by role">
+            <button class="filter-btn is-active" type="button" data-role="all">All Roles</button>
+            <button class="filter-btn" type="button" data-role="sde">SDE Focus</button>
+            <button class="filter-btn" type="button" data-role="frontend">Front-End / React</button>
+          </div>
         </div>
         <div class="grid">
-          <article class="project">
+          <article class="project" data-roles="frontend">
             <div>
               <div class="project-top">
                 <span class="project-logo">♫</span>
@@ -644,6 +722,7 @@
               <h3>Cloud Sound Studio</h3>
               <p><strong>Aim:</strong> Deliver a focused React &amp; TypeScript browser music player with search, playlists, favorites, and queue controls.</p>
               <div class="logic-box"><strong>Logic &amp; Tech:</strong> Component-driven state pairs with Web Audio APIs and PCM buffer synthesis to generate stereo WAV tracks for zero-latency offline playback.</div>
+              <div class="arch-flow">Search/Queue → React State → Web Audio API → Stereo PCM WAV</div>
               <div class="skills">
                 <span class="skill">React.js</span><span class="skill">TypeScript</span><span class="skill">Web Audio API</span><span class="skill">Vite</span>
               </div>
@@ -654,7 +733,7 @@
             </div>
           </article>
 
-          <article class="project">
+          <article class="project" data-roles="sde frontend">
             <div>
               <div class="project-top">
                 <span class="project-logo">∑</span>
@@ -663,6 +742,7 @@
               <h3>Numerica Calc</h3>
               <p><strong>Aim:</strong> Unify 35 everyday unit converters, currency/metal calculators, and health estimators into one fast searchable tool.</p>
               <div class="logic-box"><strong>Logic &amp; Tech:</strong> Routes live input events through modular calculation engines—including BigInt arbitrary-precision binary arithmetic and instant keyword filtering.</div>
+              <div class="arch-flow">Live Input → Keyword Router → BigInt / Formula Engine → Instant Output</div>
               <div class="skills">
                 <span class="skill">JavaScript (ES6+)</span><span class="skill">BigInt</span><span class="skill">HTML5</span><span class="skill">CSS3</span>
               </div>
@@ -673,7 +753,7 @@
             </div>
           </article>
 
-          <article class="project">
+          <article class="project" data-roles="sde frontend">
             <div>
               <div class="project-top">
                 <span class="project-logo">✚</span>
@@ -682,6 +762,7 @@
               <h3>Medicare Health Insurance UAE</h3>
               <p><strong>Aim:</strong> Prototype a guided UAE health insurance comparison, underwriting, and checkout flow shaped by industry domain rules.</p>
               <div class="logic-box"><strong>Logic &amp; Tech:</strong> Applies rule-based eligibility filtering for DHA, DoH, and MOHRE compliance, nationality-based actuarial logic, and dynamic quote calculation.</div>
+              <div class="arch-flow">User Profile → DHA/DoH/MOHRE Rules → Actuarial Filter → Quote</div>
               <div class="skills">
                 <span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span><span class="skill">Responsive UI</span>
               </div>
@@ -708,19 +789,33 @@
           <div class="panel">
             <div class="panel-head"><span class="panel-icon">◫</span><h3>Frontend &amp; UI</h3></div>
             <div class="skills">
-              <span class="skill">React.js</span><span class="skill">TypeScript</span><span class="skill">JavaScript ES6+</span><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">Responsive Web Design</span>
+              <span class="skill" data-roles="frontend">React.js</span>
+              <span class="skill" data-roles="frontend sde">TypeScript</span>
+              <span class="skill" data-roles="frontend sde">JavaScript ES6+</span>
+              <span class="skill" data-roles="frontend">HTML5</span>
+              <span class="skill" data-roles="frontend">CSS3</span>
+              <span class="skill" data-roles="frontend">Responsive Web Design</span>
             </div>
           </div>
           <div class="panel">
             <div class="panel-head"><span class="panel-icon">‹›</span><h3>Languages &amp; Core CS</h3></div>
             <div class="skills">
-              <span class="skill">C</span><span class="skill">C++</span><span class="skill">Data Structures</span><span class="skill">TCP/IP</span><span class="skill">Computer Networking</span>
+              <span class="skill" data-roles="sde">C</span>
+              <span class="skill" data-roles="sde">C++</span>
+              <span class="skill" data-roles="sde">Data Structures</span>
+              <span class="skill" data-roles="sde">TCP/IP</span>
+              <span class="skill" data-roles="sde">Computer Networking</span>
             </div>
           </div>
           <div class="panel">
             <div class="panel-head"><span class="panel-icon">⚙</span><h3>Tools, Cloud &amp; Security</h3></div>
             <div class="skills">
-              <span class="skill">Git &amp; GitHub</span><span class="skill">Vite</span><span class="skill">Web Audio APIs</span><span class="skill">Google Workspace</span><span class="skill">Data Privacy</span><span class="skill">Information Security</span>
+              <span class="skill" data-roles="sde frontend">Git &amp; GitHub</span>
+              <span class="skill" data-roles="frontend">Vite</span>
+              <span class="skill" data-roles="frontend">Web Audio APIs</span>
+              <span class="skill" data-roles="sde">Google Workspace</span>
+              <span class="skill" data-roles="sde">Data Privacy</span>
+              <span class="skill" data-roles="sde">Information Security</span>
             </div>
           </div>
         </div>
@@ -925,6 +1020,25 @@
         });
       }, { rootMargin: '-35% 0px -55% 0px' });
       sections.forEach(sec => observer.observe(sec));
+
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const projectCards = Array.from(document.querySelectorAll('.project[data-roles]'));
+      const skillTags = Array.from(document.querySelectorAll('#skills .skill[data-roles]'));
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const role = btn.dataset.role;
+          filterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+          projectCards.forEach(card => {
+            const match = role === 'all' || card.dataset.roles.split(' ').includes(role);
+            card.classList.toggle('is-dimmed', !match);
+            card.classList.toggle('is-highlighted', role !== 'all' && match);
+          });
+          skillTags.forEach(tag => {
+            const match = role !== 'all' && tag.dataset.roles.split(' ').includes(role);
+            tag.classList.toggle('is-highlighted', match);
+          });
+        });
+      });
 
       const form = document.getElementById('recruiter-form');
       const status = document.getElementById('feedback-status');
