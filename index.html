@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050a08">
-  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Portfolio, learning journey, skills, projects, and resume.">
+  <meta name="theme-color" content="#040907">
+  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Portfolio, interactive slides, coding tools, journey, projects, and resume.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23142522'/%3E%3Cpath d='M32 12L50 22V42L32 52L14 42V22Z' fill='none' stroke='%23d6f36a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d6f36a'/%3E%3C/svg%3E">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
@@ -23,7 +23,7 @@
       --pill-bg: #142522;
       --pill-ink: #d6f36a;
       --pill-border: #142522;
-      --sheen: rgba(22, 163, 74, 0.16);
+      --sheen: rgba(22, 163, 74, 0.2);
       --nav-bg: rgba(243, 249, 245, 0.86);
       --card-shadow: 0 10px 28px rgba(15, 36, 27, 0.06);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -44,12 +44,12 @@
       --pill-bg: #113022;
       --pill-ink: #d6f36a;
       --pill-border: #2b6e4f;
-      --sheen: rgba(74, 222, 128, 0.22);
+      --sheen: rgba(74, 222, 128, 0.25);
       --nav-bg: rgba(4, 9, 7, 0.84);
       --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 132px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 136px; }
     body {
       margin: 0;
       background: var(--paper);
@@ -65,13 +65,13 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.45;
+      opacity: 0.42;
     }
     [data-theme="light"] #matrix-canvas { opacity: 0.14; }
     #cursor-glow {
       position: fixed;
-      width: 440px;
-      height: 440px;
+      width: 460px;
+      height: 460px;
       border-radius: 50%;
       background: radial-gradient(circle, var(--sheen) 0%, transparent 68%);
       pointer-events: none;
@@ -86,7 +86,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: rgba(23, 107, 88, 0.14);
       z-index: 100;
       pointer-events: none;
@@ -100,12 +100,32 @@
       transition: width 0.06s linear;
     }
     .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .pointer-bar {
+      position: relative;
+      overflow: hidden;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pointer-bar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--hx, 50%) var(--hy, 50%), var(--sheen), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .pointer-bar:hover::before { opacity: 1; }
+    .pointer-bar > * { position: relative; z-index: 1; }
     .topbar {
-      height: 72px;
+      min-height: 74px;
+      padding: 10px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--line);
+      gap: 16px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
@@ -115,12 +135,14 @@
       letter-spacing: -0.03em;
       color: var(--ink);
       text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .brand:hover { transform: translateX(3px); }
     .monogram {
       display: grid;
       place-items: center;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 11px;
       background: #0c2117;
       border: 1px solid var(--green);
@@ -128,7 +150,31 @@
       font-family: var(--mono);
       font-size: 13px;
       font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+    .brand:hover .monogram {
+      transform: rotate(-6deg) scale(1.06);
+      box-shadow: 0 0 16px var(--soft);
+    }
+    .top-center {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .top-center:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--green);
+      box-shadow: 0 0 18px var(--soft);
+    }
+    .top-center strong { color: var(--green); }
     .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .nav-cta, .button, .theme-btn {
       display: inline-flex;
@@ -142,26 +188,22 @@
       cursor: pointer;
       border: 0;
       text-decoration: none;
-      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .nav-cta:hover, .button:hover, .theme-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 16px var(--soft);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 20px var(--soft);
     }
     .button.primary, .nav-cta.primary { background: var(--ink); color: var(--paper); }
     .button.secondary, .nav-cta.secondary, .theme-btn {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      backdrop-filter: blur(10px);
     }
     .catbar-wrap {
       position: sticky;
-      top: 6px;
+      top: 5px;
       z-index: 50;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
     }
     .catbar {
       display: flex;
@@ -185,9 +227,14 @@
       border: 1px solid var(--line);
       text-decoration: none;
       white-space: nowrap;
-      transition: all 0.16s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
     }
-    .cat-pill:hover { color: var(--ink); border-color: var(--green); }
+    .cat-pill:hover {
+      color: var(--ink);
+      border-color: var(--green);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 6px 16px var(--soft);
+    }
     .cat-pill .ptr {
       width: 6px;
       height: 6px;
@@ -276,11 +323,10 @@
       backdrop-filter: blur(10px);
     }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-    .intro-card {
+    .ide-card {
       background: rgba(11, 28, 20, 0.92);
       color: #fff;
       border-radius: 24px;
-      padding: 26px;
       min-height: 295px;
       display: flex;
       flex-direction: column;
@@ -288,34 +334,57 @@
       border: 1px solid rgba(214, 243, 106, 0.28);
       box-shadow: var(--card-shadow);
     }
-    .term-head {
+    .ide-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: #9fb3aa;
+      padding: 12px 18px;
+      background: rgba(8, 20, 14, 0.92);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.18);
+      gap: 10px;
     }
     .term-dots { display: flex; gap: 6px; }
     .term-dots span { width: 9px; height: 9px; border-radius: 50%; }
     .term-dots span:nth-child(1) { background: #ff6b6b; }
     .term-dots span:nth-child(2) { background: #ffd166; }
     .term-dots span:nth-child(3) { background: #79a634; }
-    .intro-quote {
+    .ide-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ide-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #9fb3aa;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ide-tab:hover { color: #ecfdf5; }
+    .ide-tab.is-active {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(214, 243, 106, 0.45);
+      color: var(--lime);
+    }
+    .ide-body {
+      padding: 22px 24px;
       font-family: var(--mono);
       font-size: 13.5px;
       line-height: 1.7;
       color: #e6f0ec;
-      margin: 18px 0;
+      flex: 1;
     }
+    .ide-panel { display: none; margin: 0; white-space: pre-wrap; }
+    .ide-panel.is-active { display: block; }
     .kw { color: #7cd4b8; }
     .str { color: var(--lime); }
+    .num { color: #38bdf8; }
     .cmt { color: #819990; }
     .mini-meta {
       display: flex;
       justify-content: space-between;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 14px;
+      padding: 12px 24px;
       font-size: 12.5px;
       color: #b3c2ba;
       font-family: var(--mono);
@@ -327,6 +396,7 @@
       justify-content: space-between;
       gap: 24px;
       margin-bottom: 24px;
+      flex-wrap: wrap;
     }
     .kicker {
       font-size: 12px;
@@ -343,17 +413,55 @@
       margin: 8px 0 0;
     }
     .section-note { color: var(--muted); font-size: 14px; max-width: 400px; margin: 0; }
-    .about-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    .slide-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .slide-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .slide-tab:hover { color: var(--ink); border-color: var(--green); transform: translateY(-2px); }
+    .slide-tab.is-active { background: var(--green); color: #040907; border-color: var(--green); }
+    [data-theme="light"] .slide-tab.is-active { color: #ffffff; }
+    .slide-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.18s ease;
+    }
+    .slide-arrow:hover { border-color: var(--green); transform: scale(1.08); }
+    .about-deck {
+      background: var(--about-bg);
+      border: 1px solid var(--about-border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+    }
+    .about-slide { display: none; animation: fadeSlide 0.28s ease; }
+    .about-slide.is-active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .slide-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 24px;
       box-shadow: var(--card-shadow);
-    }
-    .about-panel {
-      background: var(--about-bg);
-      border: 1px solid var(--about-border);
     }
     .panel-head { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
     .panel-icon {
@@ -380,7 +488,7 @@
       margin-bottom: 4px;
     }
     .about-text { color: var(--ink); font-size: 15px; margin: 0; }
-    .highlight-strip { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 4px; }
+    .highlight-strip { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 4px; }
     .hi-pill {
       padding: 5px 11px;
       border-radius: 999px;
@@ -395,11 +503,70 @@
       background: var(--surface-alt);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 13.5px;
       color: var(--muted);
     }
     .role-list strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .journey-cards {
+      position: relative;
+      padding-left: 26px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .journey-cards::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--line);
+    }
+    .journey-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .journey-card::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 22px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .j-date { font-family: var(--mono); font-size: 12px; color: var(--green); font-weight: 700; }
+    .j-tag {
+      display: inline-block;
+      margin-left: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--ink);
+    }
+    .journey-card h4 { margin: 6px 0 3px; font-size: 15.5px; }
+    .journey-card p { margin: 0; font-size: 13.2px; color: var(--muted); }
+    .slide-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+    .slide-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background: var(--line);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .slide-dot.is-active { width: 24px; border-radius: 999px; background: var(--green); }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .project {
       background: var(--surface);
@@ -447,63 +614,8 @@
     }
     .project-links { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
     .project-links a { font-size: 13.5px; font-weight: 700; color: var(--green); text-decoration: none; }
-    .journey-layout { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 20px; align-items: start; }
-    .journey-list {
-      position: relative;
-      padding-left: 26px;
-      display: grid;
-      gap: 14px;
-    }
-    .journey-list::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 10px;
-      bottom: 10px;
-      width: 2px;
-      background: var(--line);
-    }
-    .journey-step {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px 18px;
-      box-shadow: var(--card-shadow);
-    }
-    .journey-step::after {
-      content: "";
-      position: absolute;
-      left: -23px;
-      top: 22px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--green);
-      border: 2px solid var(--paper);
-      box-shadow: 0 0 0 3px var(--soft);
-    }
-    .journey-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-    .journey-date { font-family: var(--mono); font-size: 12px; color: var(--green); font-weight: 700; }
-    .journey-tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--ink);
-      font-weight: 700;
-    }
-    .journey-step h4 { margin: 2px 0 4px; font-size: 15.5px; }
-    .issuer { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-    .cskills { font-size: 12.5px; color: var(--green); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .timeline { display: grid; gap: 14px; }
     .item {
       background: var(--surface-alt);
       border: 1px solid var(--line);
@@ -547,7 +659,8 @@
     .button.ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
-      .hero, .about-grid, .grid, .journey-layout, .form-grid { grid-template-columns: 1fr; }
+      .hero, .slide-grid, .tools-grid, .journey-cards, .grid, .two-col, .form-grid { grid-template-columns: 1fr; }
+      .top-center { display: none; }
     }
   </style>
 </head>
@@ -559,12 +672,16 @@
     <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
   </div>
 
-  <header>
+  <header class="pointer-bar">
     <div class="wrap topbar">
       <a class="brand" href="#top">
         <span class="monogram">&lt;AK/&gt;</span>
         <span>Ankush Kushwaha</span>
       </a>
+      <div class="top-center">
+        <span class="dot"></span>
+        <span><strong>Open to SDE &amp; React</strong> &bull; Noida, IN &bull; React / TS / C++</span>
+      </div>
       <div class="top-actions">
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark and light theme">
           <span id="theme-icon">☀️</span>
@@ -577,13 +694,13 @@
     </div>
   </header>
 
-  <div class="catbar-wrap">
+  <div class="catbar-wrap pointer-bar">
     <nav class="wrap catbar" aria-label="Portfolio sections">
       <a class="cat-pill is-active" href="#top" data-section="top"><span class="ptr"></span>Overview</a>
-      <a class="cat-pill" href="#about" data-section="about"><span class="ptr"></span>About &amp; Roles</a>
+      <a class="cat-pill" href="#about" data-section="about"><span class="ptr"></span>About Slides</a>
       <a class="cat-pill" href="#projects" data-section="projects"><span class="ptr"></span>Projects</a>
       <a class="cat-pill" href="#skills" data-section="skills"><span class="ptr"></span>Skills</a>
-      <a class="cat-pill" href="#journey" data-section="journey"><span class="ptr"></span>Journey &amp; Experience</a>
+      <a class="cat-pill" href="#experience" data-section="experience"><span class="ptr"></span>Experience</a>
       <a class="cat-pill" href="#feedback" data-section="feedback"><span class="ptr"></span>Recruiter Feedback</a>
     </nav>
   </div>
@@ -609,17 +726,34 @@
         </div>
       </div>
 
-      <aside class="intro-card reflect-card" aria-label="Developer configuration snippet">
-        <div class="term-head">
+      <aside class="ide-card reflect-card" aria-label="Interactive developer workspace preview">
+        <div class="ide-bar">
           <div class="term-dots"><span></span><span></span><span></span></div>
-          <span>ankush.config.ts</span>
+          <div class="ide-tabs" role="tablist">
+            <button class="ide-tab is-active" type="button" data-tab="profile">profile.ts</button>
+            <button class="ide-tab" type="button" data-tab="stack">stack.json</button>
+            <button class="ide-tab" type="button" data-tab="audio">audio.wav</button>
+          </div>
         </div>
-        <pre class="intro-quote"><span class="kw">const</span> developer = {
+        <div class="ide-body">
+          <pre class="ide-panel is-active" data-panel="profile"><span class="kw">const</span> developer = {
   role: <span class="str">"SDE &amp; Front-End"</span>,
   stack: [<span class="str">"React"</span>, <span class="str">"TS"</span>, <span class="str">"C++"</span>],
   focus: <span class="str">"Zero-latency UI"</span>,
   status: <span class="str">"Open to roles"</span>
 };</pre>
+          <pre class="ide-panel" data-panel="stack">{
+  <span class="kw">"frontend"</span>: [<span class="str">"React.js"</span>, <span class="str">"TypeScript"</span>, <span class="str">"CSS3"</span>],
+  <span class="kw">"core"</span>: [<span class="str">"C"</span>, <span class="str">"C++"</span>, <span class="str">"Data Structures"</span>],
+  <span class="kw">"tools"</span>: [<span class="str">"VS Code"</span>, <span class="str">"Git"</span>, <span class="str">"Vite"</span>],
+  <span class="kw">"precision"</span>: <span class="str">"BigInt (35+ converters)"</span>
+}</pre>
+          <pre class="ide-panel" data-panel="audio"><span class="cmt">// Cloud Sound Studio — Audio Buffer</span>
+<span class="kw">const</span> sampleRate = <span class="num">44100</span>;
+<span class="kw">const</span> channels = <span class="num">2</span>; <span class="cmt">// Stereo WAV</span>
+<span class="kw">const</span> engine = <span class="str">"Web Audio API"</span>;
+playOfflineBuffer(queue, sampleRate);</pre>
+        </div>
         <div class="mini-meta">
           <span>Noida, India</span>
           <span class="cmt">// precision &amp; craft</span>
@@ -631,66 +765,146 @@
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <div class="kicker">About &amp; Role Alignment</div>
-            <h2>Who I am &amp; how I build.</h2>
+            <div class="kicker">Interactive About Deck</div>
+            <h2>Who I am, my tools &amp; my journey.</h2>
           </div>
-          <p class="section-note">Tailored for SDE, React Developer, and Front-End Developer openings.</p>
+          <div class="slide-controls">
+            <button class="slide-arrow" id="prev-slide" type="button" aria-label="Previous slide">←</button>
+            <button class="slide-tab is-active" type="button" data-slide="0">1. About &amp; Aim</button>
+            <button class="slide-tab" type="button" data-slide="1">2. Skills &amp; Tools</button>
+            <button class="slide-tab" type="button" data-slide="2">3. Education Journey</button>
+            <button class="slide-arrow" id="next-slide" type="button" aria-label="Next slide">→</button>
+          </div>
         </div>
 
-        <div class="about-grid">
-          <article class="panel about-panel reflect-card">
-            <div class="panel-head">
-              <span class="panel-icon">⌘</span>
-              <h3>About Me — Simple &amp; Clear</h3>
+        <div class="about-deck reflect-card">
+          <!-- Slide 1: About Myself, Highlighted Skills, Interests, Aim, Determination & Potential -->
+          <div class="about-slide is-active" data-slide-panel="0">
+            <div class="slide-grid">
+              <article class="panel">
+                <div class="panel-head">
+                  <span class="panel-icon">⌘</span>
+                  <h3>About Myself — Aim, Determination &amp; Potential</h3>
+                </div>
+                <div class="about-block">
+                  <span class="about-label">Who I Am</span>
+                  <p class="about-text">
+                    Hi, I'm Ankush. I completed my B.Sc. in Computer Programming at CSJMU, Kanpur, and I'm finishing my MCA in Computer Software Engineering at Uttaranchal University. I enjoy turning ideas into simple, fast, and reliable websites.
+                  </p>
+                </div>
+                <div class="about-block">
+                  <span class="about-label">Highlighted Skills &amp; Interests</span>
+                  <div class="highlight-strip">
+                    <span class="hi-pill">React.js &amp; Hooks</span>
+                    <span class="hi-pill">TypeScript</span>
+                    <span class="hi-pill">JavaScript ES6+</span>
+                    <span class="hi-pill">C / C++</span>
+                    <span class="hi-pill">Web Audio API</span>
+                    <span class="hi-pill">UI Engineering</span>
+                  </div>
+                </div>
+                <div class="about-block">
+                  <span class="about-label">My Aim, Determination &amp; Potential</span>
+                  <p class="about-text">
+                    My aim is to grow as a <strong>Software Development Engineer</strong> and <strong>Front-End Developer</strong> who writes clean, dependable code. As a self-driven learner who built every project from scratch, I bring strong determination to solve hard problems, learn new tools quickly, and contribute real value to a team from day one.
+                  </p>
+                </div>
+              </article>
+
+              <aside class="panel">
+                <div class="panel-head">
+                  <span class="panel-icon">✦</span>
+                  <h3>Target Roles</h3>
+                </div>
+                <ul class="role-list">
+                  <li>
+                    <strong>Software Development Engineer (SDE)</strong>
+                    Core C/C++, Data Structures, and clean JavaScript/TypeScript problem solving.
+                  </li>
+                  <li>
+                    <strong>React.js / Front-End Developer</strong>
+                    Component state, responsive CSS3, Web Audio APIs, and modern Vite workflows.
+                  </li>
+                  <li>
+                    <strong>FinTech / Product Teams</strong>
+                    Clear user flows, eligibility rules, and easy-to-use web interfaces.
+                  </li>
+                </ul>
+              </aside>
             </div>
-            <div class="about-block">
-              <span class="about-label">Who I Am</span>
-              <p class="about-text">
-                Hi, I'm Ankush. I finished my B.Sc. in Computer Programming at CSJMU, Kanpur, and I'm currently completing my MCA in Computer Software Engineering at Uttaranchal University. I love building fast, clean websites and web apps that are easy for people to use.
-              </p>
-              <div class="highlight-strip">
-                <span class="hi-pill">React.js &amp; Hooks</span>
-                <span class="hi-pill">TypeScript</span>
-                <span class="hi-pill">JavaScript ES6+</span>
-                <span class="hi-pill">C / C++</span>
-                <span class="hi-pill">HTML5 &amp; CSS3</span>
-                <span class="hi-pill">Git &amp; GitHub</span>
+          </div>
+
+          <!-- Slide 2: Skills, Technology & Software Tools -->
+          <div class="about-slide" data-slide-panel="1">
+            <div class="tools-grid">
+              <div class="panel">
+                <div class="panel-head"><span class="panel-icon">◫</span><h3>Languages &amp; Web Tech</h3></div>
+                <ul class="role-list">
+                  <li><strong>React.js &amp; TypeScript</strong>Reusable UI components, hooks, and type-safe state logic.</li>
+                  <li><strong>JavaScript (ES6+), HTML5, CSS3</strong>Clean layouts, Flexbox/Grid, and fast browser interactions.</li>
+                  <li><strong>C &amp; C++</strong>Core programming, memory logic, and Data Structures.</li>
+                </ul>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><span class="panel-icon">⚙</span><h3>Software &amp; Coding Tools</h3></div>
+                <ul class="role-list">
+                  <li><strong>VS Code &amp; Chrome DevTools</strong>Writing, debugging, and profiling code cleanly in the browser.</li>
+                  <li><strong>Git &amp; GitHub</strong>Version control, branching, and deploying with GitHub Pages.</li>
+                  <li><strong>Vite &amp; npm</strong>Fast local development servers and modern project bundling.</li>
+                </ul>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><span class="panel-icon">⚡</span><h3>Browser APIs &amp; Cloud</h3></div>
+                <ul class="role-list">
+                  <li><strong>Web Audio API &amp; Canvas</strong>Audio playback synthesis and interactive graphics.</li>
+                  <li><strong>BigInt &amp; LocalStorage</strong>High-precision math and saving user preferences.</li>
+                  <li><strong>Google Workspace &amp; Security</strong>Cloud administration, data privacy, and TCP/IP basics.</li>
+                </ul>
               </div>
             </div>
-            <div class="about-block">
-              <span class="about-label">My Skills &amp; Projects</span>
-              <p class="about-text">
-                I use <strong>React.js, TypeScript, JavaScript, HTML, and CSS</strong> to build modern interfaces, and <strong>C / C++</strong> for core programming and problem solving. In my projects, <strong>Cloud Sound Studio</strong> plays audio smoothly in the browser, <strong>Numerica Calc</strong> puts 35+ everyday calculators in one place, and <strong>Medicare Health Insurance UAE</strong> helps users compare insurance plans easily.
-              </p>
-            </div>
-            <div class="about-block">
-              <span class="about-label">What I'm Looking For</span>
-              <p class="about-text">
-                I'm looking for <strong>Software Development Engineer (SDE)</strong>, <strong>React.js</strong>, or <strong>Front-End Developer</strong> roles where I can write clean code, keep learning, and build helpful products for users.
-              </p>
-            </div>
-          </article>
+          </div>
 
-          <aside class="panel reflect-card">
-            <div class="panel-head">
-              <span class="panel-icon">✦</span>
-              <h3>Target Roles</h3>
+          <!-- Slide 3: Education & Certification Journey -->
+          <div class="about-slide" data-slide-panel="2">
+            <div class="journey-cards">
+              <article class="journey-card">
+                <span class="j-date">Oct 2024 – Nov 2026</span><span class="j-tag">Education</span>
+                <h4>Master of Computer Applications (MCA)</h4>
+                <p>Uttaranchal University &bull; Software Engineering, React.js, TypeScript, Data Structures &amp; C/C++.</p>
+              </article>
+              <article class="journey-card">
+                <span class="j-date">Aug 2022</span><span class="j-tag">Certification</span>
+                <h4>Data Privacy Fundamentals</h4>
+                <p>Northeastern University London &bull; Data Privacy &amp; Information Security.</p>
+              </article>
+              <article class="journey-card">
+                <span class="j-date">Dec 2021</span><span class="j-tag">Certification</span>
+                <h4>Coding for Everyone: C and C++</h4>
+                <p>University of California, Santa Cruz &bull; C and C++ Programming Specialization.</p>
+              </article>
+              <article class="journey-card">
+                <span class="j-date">Aug 2021</span><span class="j-tag">Certification</span>
+                <h4>TCP/IP &amp; Data Science Ethics</h4>
+                <p>Yonsei University &amp; University of Michigan &bull; Computer Networking &amp; Data Ethics.</p>
+              </article>
+              <article class="journey-card">
+                <span class="j-date">Jul 2021</span><span class="j-tag">Certification</span>
+                <h4>Google Workspace Admin &amp; IBM Data Science</h4>
+                <p>Google Cloud Skills Boost &amp; IBM (Coursera) &bull; Cloud Admin &amp; Machine Learning.</p>
+              </article>
+              <article class="journey-card">
+                <span class="j-date">Aug 2020 – Jun 2023</span><span class="j-tag">Education</span>
+                <h4>Bachelor of Science (B.Sc.)</h4>
+                <p>CSJMU, Kanpur &bull; Computer Programming &amp; Core Computing Foundations.</p>
+              </article>
             </div>
-            <ul class="role-list">
-              <li>
-                <strong>Software Development Engineer (SDE)</strong>
-                C/C++, Data Structures, and clean JavaScript/TypeScript problem solving.
-              </li>
-              <li>
-                <strong>React.js / Front-End Developer</strong>
-                Component state management, responsive CSS3, Web Audio APIs, and Vite.
-              </li>
-              <li>
-                <strong>FinTech / InsurTech Platforms</strong>
-                Step-by-step user flows, plan comparison, and clear everyday interfaces.
-              </li>
-            </ul>
-          </aside>
+          </div>
+
+          <div class="slide-dots" aria-label="Slide indicators">
+            <button class="slide-dot is-active" type="button" data-slide="0" aria-label="Slide 1"></button>
+            <button class="slide-dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+            <button class="slide-dot" type="button" data-slide="2" aria-label="Slide 3"></button>
+          </div>
         </div>
       </div>
     </section>
@@ -790,94 +1004,41 @@
           <div class="panel reflect-card">
             <div class="panel-head"><span class="panel-icon">⚙</span><h3>Tools, Cloud &amp; Security</h3></div>
             <div class="skills">
-              <span class="skill">Git &amp; GitHub</span><span class="skill">Vite</span><span class="skill">Web Audio APIs</span><span class="skill">Google Workspace</span><span class="skill">Data Privacy</span><span class="skill">Information Security</span>
+              <span class="skill">VS Code</span><span class="skill">Git &amp; GitHub</span><span class="skill">Vite</span><span class="skill">Web Audio APIs</span><span class="skill">Google Workspace</span><span class="skill">Data Privacy</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="journey">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <div class="kicker">Learning &amp; Work Timeline</div>
-            <h2>Education, certifications &amp; experience journey.</h2>
-          </div>
-          <p class="section-note">My step-by-step progression from 2020 through 2026.</p>
-        </div>
-
-        <div class="journey-layout">
-          <div class="panel reflect-card">
-            <div class="panel-head"><span class="panel-icon">◆</span><h3>Experience</h3></div>
+    <section class="section" id="experience">
+      <div class="wrap two-col">
+        <div class="panel reflect-card">
+          <div class="panel-head"><span class="panel-icon">◆</span><h3>Experience</h3></div>
+          <div class="timeline">
             <div class="item">
               <h4>Associate Consultant</h4>
               <div class="sub">Policybazaar.ae &bull; Gurugram</div>
               <div class="date">Mar 2026 – Oct 2026</div>
-              <p>Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE regulatory rules into clear user workflows.</p>
+              <p>Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE regulatory rules into clear eligibility workflows.</p>
             </div>
           </div>
-
-          <div class="journey-list">
-            <article class="journey-step reflect-card">
-              <div class="journey-meta">
-                <span class="journey-date">Oct 2024 – Nov 2026</span>
-                <span class="journey-tag">Education</span>
-              </div>
+        </div>
+        <div class="panel reflect-card">
+          <div class="panel-head"><span class="panel-icon">◈</span><h3>Education</h3></div>
+          <div class="timeline">
+            <div class="item">
               <h4>Master of Computer Applications (MCA)</h4>
-              <div class="issuer">Uttaranchal University</div>
-              <div class="cskills"><strong>Focus:</strong> Computer Software Engineering, React.js, TypeScript, JavaScript, Data Structures, C/C++</div>
-            </article>
-
-            <article class="journey-step reflect-card">
-              <div class="journey-meta">
-                <span class="journey-date">Aug 2022</span>
-                <span class="journey-tag">Certification</span>
-              </div>
-              <h4>Data Privacy Fundamentals</h4>
-              <div class="issuer">Northeastern University London</div>
-              <div class="cskills"><strong>Skills:</strong> Data Privacy, Information Security</div>
-            </article>
-
-            <article class="journey-step reflect-card">
-              <div class="journey-meta">
-                <span class="journey-date">Dec 2021</span>
-                <span class="journey-tag">Certification</span>
-              </div>
-              <h4>Coding for Everyone: C and C++ Specialization</h4>
-              <div class="issuer">University of California, Santa Cruz</div>
-              <div class="cskills"><strong>Skills:</strong> C++, C (Programming Language)</div>
-            </article>
-
-            <article class="journey-step reflect-card">
-              <div class="journey-meta">
-                <span class="journey-date">Aug 2021</span>
-                <span class="journey-tag">Certification</span>
-              </div>
-              <h4>Introduction to TCP/IP &amp; Data Science Ethics</h4>
-              <div class="issuer">Yonsei University &bull; University of Michigan</div>
-              <div class="cskills"><strong>Skills:</strong> TCP/IP, Computer Networking, Data Science</div>
-            </article>
-
-            <article class="journey-step reflect-card">
-              <div class="journey-meta">
-                <span class="journey-date">Jul 2021</span>
-                <span class="journey-tag">Certification</span>
-              </div>
-              <h4>Introduction to Google Workspace Administration</h4>
-              <div class="issuer">Google Cloud Skills Boost &bull; IBM (What is Data Science?)</div>
-              <div class="cskills"><strong>Skills:</strong> Google Workspace, Cloud Administration, Machine Learning</div>
-            </article>
-
-            <article class="journey-step reflect-card">
-              <div class="journey-meta">
-                <span class="journey-date">Aug 2020 – Jun 2023</span>
-                <span class="journey-tag">Education</span>
-              </div>
+              <div class="sub">Uttaranchal University</div>
+              <div class="date">Oct 2024 – Nov 2026</div>
+              <p>Computer Software Engineering, React.js, TypeScript, JavaScript, Data Structures, and C/C++.</p>
+            </div>
+            <div class="item">
               <h4>Bachelor of Science (B.Sc.)</h4>
-              <div class="issuer">Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur</div>
-              <div class="cskills"><strong>Focus:</strong> Computer Programming &amp; Core Computing Foundations</div>
-            </article>
+              <div class="sub">Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur</div>
+              <div class="date">Aug 2020 – Jun 2023</div>
+              <p>Computer Programming &amp; core computing foundations.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1005,6 +1166,14 @@
         cursorGlow.style.top = e.clientY + 'px';
       }, { passive: true });
 
+      document.querySelectorAll('.pointer-bar').forEach(bar => {
+        bar.addEventListener('mousemove', function (e) {
+          const rect = bar.getBoundingClientRect();
+          bar.style.setProperty('--hx', (e.clientX - rect.left) + 'px');
+          bar.style.setProperty('--hy', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      });
+
       document.querySelectorAll('.reflect-card').forEach(card => {
         card.addEventListener('mousemove', function (e) {
           const rect = card.getBoundingClientRect();
@@ -1020,6 +1189,31 @@
           card.style.transform = '';
         });
       });
+
+      const ideTabs = Array.from(document.querySelectorAll('.ide-tab'));
+      const idePanels = Array.from(document.querySelectorAll('.ide-panel'));
+      ideTabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+          const target = tab.dataset.tab;
+          ideTabs.forEach(t => t.classList.toggle('is-active', t === tab));
+          idePanels.forEach(p => p.classList.toggle('is-active', p.dataset.panel === target));
+        });
+      });
+
+      let currentSlide = 0;
+      const slides = Array.from(document.querySelectorAll('.about-slide'));
+      const slideTabs = Array.from(document.querySelectorAll('.slide-tab'));
+      const slideDots = Array.from(document.querySelectorAll('.slide-dot'));
+      function showSlide(idx) {
+        currentSlide = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
+        slideTabs.forEach((t, i) => t.classList.toggle('is-active', i === currentSlide));
+        slideDots.forEach((d, i) => d.classList.toggle('is-active', i === currentSlide));
+      }
+      slideTabs.forEach(t => t.addEventListener('click', () => showSlide(Number(t.dataset.slide))));
+      slideDots.forEach(d => d.addEventListener('click', () => showSlide(Number(d.dataset.slide))));
+      document.getElementById('prev-slide').addEventListener('click', () => showSlide(currentSlide - 1));
+      document.getElementById('next-slide').addEventListener('click', () => showSlide(currentSlide + 1));
 
       const progressBar = document.getElementById('scroll-progress-bar');
       function updateScrollProgress() {
