@@ -10,34 +10,40 @@
   <style>
     :root {
       --ink: #142522;
-      --muted: #586c66;
+      --muted: #4c615b;
       --paper: #f7f8f5;
       --surface: #ffffff;
       --surface-alt: #eef3ee;
       --about-bg: linear-gradient(145deg, #edf5f0 0%, #f7faf4 100%);
-      --about-border: #cde0d5;
-      --line: #dde4df;
-      --green: #176b58;
+      --about-border: #c5dbcf;
+      --line: #d8e1dc;
+      --green: #146352;
       --lime: #d6f36a;
-      --soft: #eaf1ec;
-      --nav-bg: rgba(247, 248, 245, 0.88);
+      --soft: #e6efe9;
+      --pill-bg: #142522;
+      --pill-ink: #d6f36a;
+      --pill-border: #142522;
+      --nav-bg: rgba(247, 248, 245, 0.9);
       --card-shadow: 0 10px 28px rgba(20, 37, 34, 0.05);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --max: 1120px;
     }
     [data-theme="dark"] {
-      --ink: #ecf4f1;
-      --muted: #9eb3ac;
+      --ink: #f1f7f5;
+      --muted: #c2d4cd;
       --paper: #0b1412;
-      --surface: #12201d;
-      --surface-alt: #182b27;
-      --about-bg: linear-gradient(145deg, #132521 0%, #0f1c19 100%);
-      --about-border: #27443d;
-      --line: #233833;
-      --green: #2cc498;
+      --surface: #12211e;
+      --surface-alt: #192d28;
+      --about-bg: linear-gradient(145deg, #162b26 0%, #101f1c 100%);
+      --about-border: #31534a;
+      --line: #27413a;
+      --green: #38d9a9;
       --lime: #d6f36a;
-      --soft: #1a2e29;
-      --nav-bg: rgba(11, 20, 18, 0.88);
+      --soft: #1b332d;
+      --pill-bg: #1e3a33;
+      --pill-ink: #d6f36a;
+      --pill-border: #355f54;
+      --nav-bg: rgba(11, 20, 18, 0.9);
       --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
@@ -313,7 +319,7 @@
       flex-shrink: 0;
     }
     .panel-icon svg { width: 18px; height: 18px; }
-    .panel h3 { margin: 0; font-size: 18.5px; letter-spacing: -0.025em; }
+    .panel h3 { margin: 0; font-size: 18.5px; letter-spacing: -0.025em; color: var(--ink); }
     .about-block { margin-bottom: 14px; }
     .about-block:last-child { margin-bottom: 0; }
     .about-label {
@@ -326,15 +332,24 @@
       font-weight: 700;
       margin-bottom: 4px;
     }
-    .about-text { color: var(--ink); font-size: 14.8px; margin: 0; opacity: 0.92; }
+    .about-text { color: var(--ink); font-size: 14.8px; margin: 0; }
+    .about-text code {
+      background: var(--soft);
+      color: var(--green);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.9em;
+    }
     .highlight-strip { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 4px; }
     .hi-pill {
       padding: 5px 11px;
       border-radius: 999px;
       font-size: 12.2px;
       font-weight: 700;
-      background: var(--ink);
-      color: var(--lime);
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      border: 1px solid var(--pill-border);
     }
     .role-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
     .role-list li {
@@ -346,7 +361,6 @@
       color: var(--muted);
     }
     .role-list strong { display: block; color: var(--ink); margin-bottom: 2px; }
-    .resume-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .project {
       background: var(--surface);
@@ -520,8 +534,7 @@
         </div>
         <div class="actions">
           <a class="button primary" href="#projects">Explore my work ↓</a>
-          <a class="button secondary" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
-          <a class="button accent" href="./Ankush_Kushwaha_Resume.pdf" </a>
+          <a class="button secondary" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
         </div>
       </div>
 
@@ -590,7 +603,7 @@
           <aside class="panel">
             <div class="panel-head">
               <span class="panel-icon">✦</span>
-              <h3>Target Roles &amp; Resume</h3>
+              <h3>Target Roles</h3>
             </div>
             <ul class="role-list">
               <li>
@@ -602,14 +615,10 @@
                 Component state management, Web Audio APIs, responsive CSS3, and Vite workflows.
               </li>
               <li>
-                <strong>Resume (A4 Single-Page)</strong>
-                Clean executive summary aligned with engineering roles—ready to view or download.
+                <strong>FinTech / InsurTech Systems</strong>
+                Domain-driven UI workflows, eligibility logic, and high-conversion user experiences.
               </li>
             </ul>
-            <div class="resume-actions">
-              <a class="button primary" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
-              <a class="button accent" href="./Ankush_Kushwaha_Resume.pdf" </a>
-            </div>
           </aside>
         </div>
       </div>
