@@ -3,48 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142522">
+  <meta name="theme-color" content="#0f172a">
   <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Portfolio, architecture, categorized skills, certifications, resume, and recruiter feedback.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23142522'/%3E%3Cpath d='M32 12L50 22V42L32 52L14 42V22Z' fill='none' stroke='%23d6f36a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d6f36a'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M32 12L50 22V42L32 52L14 42V22Z' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
     :root {
-      --ink: #142522;
-      --muted: #4c615b;
-      --paper: #f7f8f5;
+      --ink: #0f172a;
+      --muted: #475569;
+      --paper: #f4f7fb;
       --surface: #ffffff;
-      --surface-alt: #eef3ee;
-      --about-bg: linear-gradient(145deg, #edf5f0 0%, #f7faf4 100%);
-      --about-border: #c5dbcf;
-      --line: #d8e1dc;
-      --green: #146352;
-      --lime: #d6f36a;
-      --soft: #e6efe9;
-      --pill-bg: #142522;
-      --pill-ink: #d6f36a;
-      --pill-border: #142522;
-      --nav-bg: rgba(247, 248, 245, 0.9);
-      --card-shadow: 0 10px 28px rgba(20, 37, 34, 0.05);
+      --surface-alt: #ebf1f8;
+      --about-bg: linear-gradient(145deg, #edf4fc 0%, #f8fafd 100%);
+      --about-border: #bfd4ec;
+      --line: #d4e0ed;
+      --green: #0284c7;
+      --lime: #38bdf8;
+      --soft: #e0eefb;
+      --pill-bg: #0f172a;
+      --pill-ink: #38bdf8;
+      --pill-border: #0f172a;
+      --grid-dot: rgba(2, 132, 199, 0.14);
+      --nav-bg: rgba(244, 247, 251, 0.9);
+      --card-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --max: 1120px;
     }
     [data-theme="dark"] {
-      --ink: #f1f7f5;
-      --muted: #c2d4cd;
-      --paper: #0b1412;
-      --surface: #12211e;
-      --surface-alt: #192d28;
-      --about-bg: linear-gradient(145deg, #162b26 0%, #101f1c 100%);
-      --about-border: #31534a;
-      --line: #27413a;
-      --green: #38d9a9;
-      --lime: #d6f36a;
-      --soft: #1b332d;
-      --pill-bg: #1e3a33;
-      --pill-ink: #d6f36a;
-      --pill-border: #355f54;
-      --nav-bg: rgba(11, 20, 18, 0.9);
-      --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --ink: #f1f5f9;
+      --muted: #cbd5e1;
+      --paper: #070b14;
+      --surface: #0f172a;
+      --surface-alt: #16223b;
+      --about-bg: linear-gradient(145deg, #111c33 0%, #0b1324 100%);
+      --about-border: #2b426b;
+      --line: #1e2d4a;
+      --green: #22d3ee;
+      --lime: #38bdf8;
+      --soft: #152542;
+      --pill-bg: #162a4a;
+      --pill-ink: #38bdf8;
+      --pill-border: #2d4c7c;
+      --grid-dot: rgba(34, 211, 238, 0.12);
+      --nav-bg: rgba(7, 11, 20, 0.9);
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 132px; }
@@ -61,15 +63,15 @@
       left: 0;
       width: 100%;
       height: 6px;
-      background: rgba(23, 107, 88, 0.14);
+      background: rgba(2, 132, 199, 0.14);
       z-index: 100;
       pointer-events: none;
     }
     .scroll-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #176b58 0%, #22c55e 52%, #d6f36a 100%);
-      box-shadow: 0 2px 14px rgba(23, 107, 88, 0.55), 0 0 10px rgba(214, 243, 106, 0.6);
+      background: linear-gradient(90deg, #0284c7 0%, #22d3ee 55%, #818cf8 100%);
+      box-shadow: 0 2px 14px rgba(34, 211, 238, 0.55), 0 0 10px rgba(56, 189, 248, 0.5);
       border-radius: 0 6px 6px 0;
       transition: width 0.06s linear;
     }
@@ -96,8 +98,9 @@
       width: 36px;
       height: 36px;
       border-radius: 11px;
-      background: #142522;
-      color: var(--lime);
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
       font-family: var(--mono);
       font-size: 13px;
       font-weight: 700;
@@ -125,7 +128,7 @@
       color: var(--ink);
     }
     .button.accent { background: var(--green); color: #fff; }
-    [data-theme="dark"] .button.accent { color: #091411; }
+    [data-theme="dark"] .button.accent { color: #070b14; }
     .catbar-wrap {
       position: sticky;
       top: 6px;
@@ -173,7 +176,11 @@
     }
     .cat-pill.is-active .ptr {
       background: var(--lime);
-      box-shadow: 0 0 0 3px rgba(214, 243, 106, 0.28);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+    }
+    .hero-wrap {
+      background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
     }
     .hero {
       padding: 58px 0 36px;
@@ -197,8 +204,8 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.18);
+      background: #22d3ee;
+      box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.2);
     }
     .hero h1 {
       font-size: clamp(38px, 5.4vw, 62px);
@@ -223,7 +230,7 @@
     }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
     .intro-card {
-      background: #142522;
+      background: linear-gradient(155deg, #0f172a 0%, #091020 100%);
       color: #fff;
       border-radius: 24px;
       padding: 26px;
@@ -233,7 +240,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid rgba(214, 243, 106, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       box-shadow: var(--card-shadow);
     }
     .term-head {
@@ -242,30 +249,30 @@
       justify-content: space-between;
       font-family: var(--mono);
       font-size: 12px;
-      color: #9fb3aa;
+      color: #94a3b8;
     }
     .term-dots { display: flex; gap: 6px; }
     .term-dots span { width: 9px; height: 9px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: #ff6b6b; }
-    .term-dots span:nth-child(2) { background: #ffd166; }
-    .term-dots span:nth-child(3) { background: #79a634; }
+    .term-dots span:nth-child(1) { background: #f87171; }
+    .term-dots span:nth-child(2) { background: #fbbf24; }
+    .term-dots span:nth-child(3) { background: #22d3ee; }
     .intro-quote {
       font-family: var(--mono);
       font-size: 13.5px;
       line-height: 1.7;
-      color: #e6f0ec;
+      color: #e2e8f0;
       margin: 18px 0;
     }
-    .kw { color: #7cd4b8; }
-    .str { color: var(--lime); }
-    .cmt { color: #819990; }
+    .kw { color: #818cf8; }
+    .str { color: #38bdf8; }
+    .cmt { color: #64748b; }
     .mini-meta {
       display: flex;
       justify-content: space-between;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       padding-top: 14px;
       font-size: 12.5px;
-      color: #b3c2ba;
+      color: #94a3b8;
       font-family: var(--mono);
     }
     .metrics-strip {
@@ -331,7 +338,7 @@
       color: #fff;
       border-color: var(--green);
     }
-    [data-theme="dark"] .filter-btn.is-active { color: #091411; }
+    [data-theme="dark"] .filter-btn.is-active { color: #070b14; }
     .about-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
     .panel {
       background: var(--surface);
@@ -416,8 +423,9 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: #142522;
-      color: var(--lime);
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -459,7 +467,7 @@
       background: var(--green);
       color: #fff;
     }
-    [data-theme="dark"] .skill.is-highlighted { color: #091411; }
+    [data-theme="dark"] .skill.is-highlighted { color: #070b14; }
     .project-links { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
     .project-links a { font-size: 13.5px; font-weight: 700; color: var(--green); text-decoration: none; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -488,8 +496,9 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: #142522;
-      color: var(--lime);
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
@@ -516,7 +525,8 @@
     .form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .status-msg { display: none; margin-top: 10px; font-size: 13.5px; color: var(--green); font-weight: 650; }
     .contact {
-      background: #142522;
+      background: linear-gradient(135deg, #0f172a 0%, #162442 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       color: #fff;
       border-radius: 22px;
       padding: 32px;
@@ -527,9 +537,9 @@
       flex-wrap: wrap;
     }
     .contact h2 { margin: 8px 0; font-size: clamp(24px, 3vw, 34px); }
-    .contact p { margin: 0; color: #c7d5ce; }
+    .contact p { margin: 0; color: #cbd5e1; }
     .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .button.ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .button.ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
       .hero, .about-grid, .grid, .two-col, .credential-grid, .form-grid { grid-template-columns: 1fr; }
@@ -573,63 +583,64 @@
   </div>
 
   <main>
-    <section class="wrap hero" id="top">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> SDE &bull; REACT.JS &bull; FRONT-END DEVELOPER</div>
-        <h1>Hi, I'm Ankush<span>.</span><br>I build for the web.</h1>
-        <p class="lead">
-          MCA developer in Noida crafting responsive, deterministic web applications with React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, and C/C++.
-        </p>
-        <div class="hero-points">
-          <span class="logo-chip">React.js</span>
-          <span class="logo-chip">TypeScript</span>
-          <span class="logo-chip">JavaScript (ES6+)</span>
-          <span class="logo-chip">HTML5 &amp; CSS3</span>
-          <span class="logo-chip">C / C++</span>
+    <div class="hero-wrap">
+      <section class="wrap hero" id="top">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> SDE &bull; REACT.JS &bull; FRONT-END DEVELOPER</div>
+          <h1>Hi, I'm Ankush<span>.</span><br>I build for the web.</h1>
+          <p class="lead">
+            MCA developer in Noida crafting responsive, deterministic web applications with React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, and C/C++.
+          </p>
+          <div class="hero-points">
+            <span class="logo-chip">React.js</span>
+            <span class="logo-chip">TypeScript</span>
+            <span class="logo-chip">JavaScript (ES6+)</span>
+            <span class="logo-chip">HTML5 &amp; CSS3</span>
+            <span class="logo-chip">C / C++</span>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="#projects">Explore my work ↓</a>
+            <a class="button secondary" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
+          </div>
         </div>
-        <div class="actions">
-          <a class="button primary" href="#projects">Explore my work ↓</a>
-          <a class="button secondary" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
-          <a class="button secondary" href="#feedback">Leave Feedback</a>
-        </div>
-      </div>
 
-      <aside class="intro-card" aria-label="Developer configuration snippet">
-        <div class="term-head">
-          <div class="term-dots"><span></span><span></span><span></span></div>
-          <span>ankush.config.ts</span>
-        </div>
-        <pre class="intro-quote"><span class="kw">const</span> developer = {
+        <aside class="intro-card" aria-label="Developer configuration snippet">
+          <div class="term-head">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <span>ankush.config.ts</span>
+          </div>
+          <pre class="intro-quote"><span class="kw">const</span> developer = {
   role: <span class="str">"SDE &amp; Front-End"</span>,
   stack: [<span class="str">"React"</span>, <span class="str">"TS"</span>, <span class="str">"C++"</span>],
   focus: <span class="str">"Zero-latency UI"</span>,
   status: <span class="str">"Open to roles"</span>
 };</pre>
-        <div class="mini-meta">
-          <span>Noida, India</span>
-          <span class="cmt">// precision &amp; craft</span>
-        </div>
-      </aside>
-    </section>
+          <div class="mini-meta">
+            <span>Noida, India</span>
+            <span class="cmt">// precision &amp; craft</span>
+          </div>
+        </aside>
+      </section>
 
-    <section class="wrap metrics-strip" aria-label="Key portfolio metrics">
-      <div class="metric-card">
-        <div class="metric-val">35+</div>
-        <div class="metric-lbl">Modular converters with BigInt precision</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val">3</div>
-        <div class="metric-lbl">UAE regulatory engines (DHA, DoH, MOHRE)</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val">60%</div>
-        <div class="metric-lbl">Conversion across 50+ daily leads</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-val">6</div>
-        <div class="metric-lbl">Verified CS, Cloud &amp; Security credentials</div>
-      </div>
-    </section>
+      <section class="wrap metrics-strip" aria-label="Key portfolio metrics">
+        <div class="metric-card">
+          <div class="metric-val">35+</div>
+          <div class="metric-lbl">Modular converters with BigInt precision</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">3</div>
+          <div class="metric-lbl">UAE regulatory engines (DHA, DoH, MOHRE)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">60%</div>
+          <div class="metric-lbl">Conversion across 50+ daily leads</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">6</div>
+          <div class="metric-lbl">Verified CS, Cloud &amp; Security credentials</div>
+        </div>
+      </section>
+    </div>
 
     <section class="section" id="about">
       <div class="wrap">
@@ -963,12 +974,12 @@
       <div class="wrap">
         <div class="contact">
           <div>
-            <div class="kicker" style="color:var(--lime)">Open to SDE &amp; React Roles</div>
+            <div class="kicker" style="color:#38bdf8">Open to SDE &amp; React Roles</div>
             <h2>Let's build something reliable together.</h2>
             <p>Connect on LinkedIn, review my repositories on GitHub, or download my resume.</p>
           </div>
           <div class="contact-actions">
-            <a class="button primary" style="background:var(--lime);color:#142522" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="button primary" style="background:#38bdf8;color:#070b14" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a class="button ghost" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a class="button ghost" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">Download Resume ↓</a>
           </div>
