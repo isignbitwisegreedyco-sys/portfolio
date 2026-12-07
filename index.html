@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050a08">
-  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Portfolio, architecture, categorized skills, certifications, resume, and recruiter feedback.">
+  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Portfolio, learning journey, skills, projects, and resume.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23142522'/%3E%3Cpath d='M32 12L50 22V42L32 52L14 42V22Z' fill='none' stroke='%23d6f36a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d6f36a'/%3E%3C/svg%3E">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
@@ -65,9 +65,9 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.24;
+      opacity: 0.45;
     }
-    [data-theme="light"] #matrix-canvas { opacity: 0.15; }
+    [data-theme="light"] #matrix-canvas { opacity: 0.14; }
     #cursor-glow {
       position: fixed;
       width: 440px;
@@ -155,8 +155,6 @@
       color: var(--ink);
       backdrop-filter: blur(10px);
     }
-    .button.accent { background: var(--green); color: #fff; }
-    [data-theme="dark"] .button.accent { color: #040907; }
     .catbar-wrap {
       position: sticky;
       top: 6px;
@@ -381,15 +379,7 @@
       font-weight: 700;
       margin-bottom: 4px;
     }
-    .about-text { color: var(--ink); font-size: 14.8px; margin: 0; }
-    .about-text code {
-      background: var(--soft);
-      color: var(--green);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-family: var(--mono);
-      font-size: 0.9em;
-    }
+    .about-text { color: var(--ink); font-size: 15px; margin: 0; }
     .highlight-strip { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 4px; }
     .hi-pill {
       padding: 5px 11px;
@@ -457,8 +447,63 @@
     }
     .project-links { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
     .project-links a { font-size: 13.5px; font-weight: 700; color: var(--green); text-decoration: none; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .timeline { display: grid; gap: 14px; }
+    .journey-layout { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 20px; align-items: start; }
+    .journey-list {
+      position: relative;
+      padding-left: 26px;
+      display: grid;
+      gap: 14px;
+    }
+    .journey-list::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--line);
+    }
+    .journey-step {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--card-shadow);
+    }
+    .journey-step::after {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 3px var(--soft);
+    }
+    .journey-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .journey-date { font-family: var(--mono); font-size: 12px; color: var(--green); font-weight: 700; }
+    .journey-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .journey-step h4 { margin: 2px 0 4px; font-size: 15.5px; }
+    .issuer { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .cskills { font-size: 12.5px; color: var(--green); }
     .item {
       background: var(--surface-alt);
       border: 1px solid var(--line);
@@ -469,33 +514,6 @@
     .sub { font-weight: 650; color: var(--green); font-size: 13.5px; }
     .date { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 3px 0 8px; }
     .item p { margin: 0; font-size: 13.8px; color: var(--muted); }
-    .credential-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .credential {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .cred-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: #0c2117;
-      border: 1px solid var(--green);
-      color: var(--lime);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .credential h4 { margin: 0 0 3px; font-size: 15px; }
-    .issuer { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-    .cskills { font-size: 12.5px; color: var(--green); }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; font-weight: 650; }
@@ -529,7 +547,7 @@
     .button.ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
-      .hero, .about-grid, .grid, .two-col, .credential-grid, .form-grid { grid-template-columns: 1fr; }
+      .hero, .about-grid, .grid, .journey-layout, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -565,8 +583,7 @@
       <a class="cat-pill" href="#about" data-section="about"><span class="ptr"></span>About &amp; Roles</a>
       <a class="cat-pill" href="#projects" data-section="projects"><span class="ptr"></span>Projects</a>
       <a class="cat-pill" href="#skills" data-section="skills"><span class="ptr"></span>Skills</a>
-      <a class="cat-pill" href="#experience" data-section="experience"><span class="ptr"></span>Experience &amp; Edu</a>
-      <a class="cat-pill" href="#certifications" data-section="certifications"><span class="ptr"></span>Certifications</a>
+      <a class="cat-pill" href="#journey" data-section="journey"><span class="ptr"></span>Journey &amp; Experience</a>
       <a class="cat-pill" href="#feedback" data-section="feedback"><span class="ptr"></span>Recruiter Feedback</a>
     </nav>
   </div>
@@ -615,7 +632,7 @@
         <div class="section-heading">
           <div>
             <div class="kicker">About &amp; Role Alignment</div>
-            <h2>Engineering meets product thinking.</h2>
+            <h2>Who I am &amp; how I build.</h2>
           </div>
           <p class="section-note">Tailored for SDE, React Developer, and Front-End Developer openings.</p>
         </div>
@@ -624,32 +641,32 @@
           <article class="panel about-panel reflect-card">
             <div class="panel-head">
               <span class="panel-icon">⌘</span>
-              <h3>About Me — Craft, Builds &amp; Direction</h3>
+              <h3>About Me — Simple &amp; Clear</h3>
             </div>
             <div class="about-block">
-              <span class="about-label">Core Craft &amp; Highlighted Skills</span>
+              <span class="about-label">Who I Am</span>
               <p class="about-text">
-                Pursuing an MCA in Computer Software Engineering at Uttaranchal University after a B.Sc. in Computer Programming (CSJMU), I specialize in transforming intricate domain logic into crisp, resilient interfaces.
+                Hi, I'm Ankush. I finished my B.Sc. in Computer Programming at CSJMU, Kanpur, and I'm currently completing my MCA in Computer Software Engineering at Uttaranchal University. I love building fast, clean websites and web apps that are easy for people to use.
               </p>
               <div class="highlight-strip">
                 <span class="hi-pill">React.js &amp; Hooks</span>
                 <span class="hi-pill">TypeScript</span>
                 <span class="hi-pill">JavaScript ES6+</span>
                 <span class="hi-pill">C / C++</span>
-                <span class="hi-pill">Web Audio API</span>
-                <span class="hi-pill">BigInt Precision</span>
+                <span class="hi-pill">HTML5 &amp; CSS3</span>
+                <span class="hi-pill">Git &amp; GitHub</span>
               </div>
             </div>
             <div class="about-block">
-              <span class="about-label">How I Built My Projects</span>
+              <span class="about-label">My Skills &amp; Projects</span>
               <p class="about-text">
-                Every project solves a concrete client-side engineering challenge: synthesizing stereo PCM WAV buffers in-browser for <strong>Cloud Sound Studio</strong>, orchestrating 35 modular converters with arbitrary-precision <code>BigInt</code> binary arithmetic in <strong>Numerica Calc</strong>, and encoding real DHA, DoH, and MOHRE underwriting rules into <strong>Medicare Health Insurance UAE</strong>.
+                I use <strong>React.js, TypeScript, JavaScript, HTML, and CSS</strong> to build modern interfaces, and <strong>C / C++</strong> for core programming and problem solving. In my projects, <strong>Cloud Sound Studio</strong> plays audio smoothly in the browser, <strong>Numerica Calc</strong> puts 35+ everyday calculators in one place, and <strong>Medicare Health Insurance UAE</strong> helps users compare insurance plans easily.
               </p>
             </div>
             <div class="about-block">
-              <span class="about-label">Aim &amp; Fields of Interest</span>
+              <span class="about-label">What I'm Looking For</span>
               <p class="about-text">
-                My aim is to engineer zero-latency, maintainable front-end architectures and scalable web products. I am deeply interested in <strong>Software Development Engineering (SDE)</strong>, <strong>React.js &amp; Front-End Systems</strong>, <strong>FinTech / InsurTech Platforms</strong>, and <strong>Interactive Browser Tooling</strong>.
+                I'm looking for <strong>Software Development Engineer (SDE)</strong>, <strong>React.js</strong>, or <strong>Front-End Developer</strong> roles where I can write clean code, keep learning, and build helpful products for users.
               </p>
             </div>
           </article>
@@ -662,15 +679,15 @@
             <ul class="role-list">
               <li>
                 <strong>Software Development Engineer (SDE)</strong>
-                Strong C/C++, Data Structures, and modular JavaScript/TypeScript problem solving.
+                C/C++, Data Structures, and clean JavaScript/TypeScript problem solving.
               </li>
               <li>
                 <strong>React.js / Front-End Developer</strong>
-                Component state management, Web Audio APIs, responsive CSS3, and Vite workflows.
+                Component state management, responsive CSS3, Web Audio APIs, and Vite.
               </li>
               <li>
-                <strong>FinTech / InsurTech Systems</strong>
-                Domain-driven UI workflows, eligibility logic, and clean user experiences.
+                <strong>FinTech / InsurTech Platforms</strong>
+                Step-by-step user flows, plan comparison, and clear everyday interfaces.
               </li>
             </ul>
           </aside>
@@ -780,97 +797,88 @@
       </div>
     </section>
 
-    <section class="section" id="experience">
-      <div class="wrap two-col">
-        <div class="panel reflect-card">
-          <div class="panel-head"><span class="panel-icon">◆</span><h3>Experience</h3></div>
-          <div class="timeline">
+    <section class="section" id="journey">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="kicker">Learning &amp; Work Timeline</div>
+            <h2>Education, certifications &amp; experience journey.</h2>
+          </div>
+          <p class="section-note">My step-by-step progression from 2020 through 2026.</p>
+        </div>
+
+        <div class="journey-layout">
+          <div class="panel reflect-card">
+            <div class="panel-head"><span class="panel-icon">◆</span><h3>Experience</h3></div>
             <div class="item">
               <h4>Associate Consultant</h4>
               <div class="sub">Policybazaar.ae &bull; Gurugram</div>
               <div class="date">Mar 2026 – Oct 2026</div>
-              <p>Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE regulatory rules into structured eligibility workflows.</p>
+              <p>Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE regulatory rules into clear user workflows.</p>
             </div>
           </div>
-        </div>
-        <div class="panel reflect-card">
-          <div class="panel-head"><span class="panel-icon">◈</span><h3>Education</h3></div>
-          <div class="timeline">
-            <div class="item">
-              <h4>Master of Computer Applications (MCA)</h4>
-              <div class="sub">Uttaranchal University</div>
-              <div class="date">Oct 2024 – Nov 2026</div>
-              <p>Computer Software Engineering, React.js, TypeScript, JavaScript, Data Structures, and C/C++.</p>
-            </div>
-            <div class="item">
-              <h4>Bachelor of Science (B.Sc.)</h4>
-              <div class="sub">Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur</div>
-              <div class="date">Aug 2020 – Jun 2023</div>
-              <p>Computer Programming &amp; core computing foundations.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="certifications">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <div class="kicker">Credentials</div>
-            <h2>Certifications &amp; verified skills.</h2>
-          </div>
-          <p class="section-note">Course-matched credentials synced directly with my LinkedIn profile.</p>
-        </div>
-        <div class="credential-grid">
-          <article class="credential reflect-card">
-            <span class="cred-badge">UC</span>
-            <div>
-              <h4>Coding for Everyone: C and C++ Specialization</h4>
-              <div class="issuer">University of California, Santa Cruz &bull; Dec 2021</div>
-              <div class="cskills"><strong>Skills:</strong> C++, C (Programming Language)</div>
-            </div>
-          </article>
-          <article class="credential reflect-card">
-            <span class="cred-badge">YU</span>
-            <div>
-              <h4>Introduction to TCP/IP</h4>
-              <div class="issuer">Yonsei University &bull; Aug 2021</div>
-              <div class="cskills"><strong>Skills:</strong> Internet Protocol Suite (TCP/IP), Computer Networking</div>
-            </div>
-          </article>
-          <article class="credential reflect-card">
-            <span class="cred-badge">GC</span>
-            <div>
-              <h4>Introduction to Google Workspace Administration</h4>
-              <div class="issuer">Google Cloud Skills Boost &bull; Jul 2021</div>
-              <div class="cskills"><strong>Skills:</strong> Google Workspace, Cloud Administration</div>
-            </div>
-          </article>
-          <article class="credential reflect-card">
-            <span class="cred-badge">IBM</span>
-            <div>
-              <h4>What is Data Science?</h4>
-              <div class="issuer">IBM (Coursera)</div>
-              <div class="cskills"><strong>Skills:</strong> Data Science, Machine Learning</div>
-            </div>
-          </article>
-          <article class="credential reflect-card">
-            <span class="cred-badge">UM</span>
-            <div>
-              <h4>Data Science Ethics</h4>
-              <div class="issuer">University of Michigan &bull; Aug 2021</div>
-              <div class="cskills"><strong>Skills:</strong> Data Science</div>
-            </div>
-          </article>
-          <article class="credential reflect-card">
-            <span class="cred-badge">NU</span>
-            <div>
+          <div class="journey-list">
+            <article class="journey-step reflect-card">
+              <div class="journey-meta">
+                <span class="journey-date">Oct 2024 – Nov 2026</span>
+                <span class="journey-tag">Education</span>
+              </div>
+              <h4>Master of Computer Applications (MCA)</h4>
+              <div class="issuer">Uttaranchal University</div>
+              <div class="cskills"><strong>Focus:</strong> Computer Software Engineering, React.js, TypeScript, JavaScript, Data Structures, C/C++</div>
+            </article>
+
+            <article class="journey-step reflect-card">
+              <div class="journey-meta">
+                <span class="journey-date">Aug 2022</span>
+                <span class="journey-tag">Certification</span>
+              </div>
               <h4>Data Privacy Fundamentals</h4>
-              <div class="issuer">Northeastern University London &bull; Aug 2022</div>
+              <div class="issuer">Northeastern University London</div>
               <div class="cskills"><strong>Skills:</strong> Data Privacy, Information Security</div>
-            </div>
-          </article>
+            </article>
+
+            <article class="journey-step reflect-card">
+              <div class="journey-meta">
+                <span class="journey-date">Dec 2021</span>
+                <span class="journey-tag">Certification</span>
+              </div>
+              <h4>Coding for Everyone: C and C++ Specialization</h4>
+              <div class="issuer">University of California, Santa Cruz</div>
+              <div class="cskills"><strong>Skills:</strong> C++, C (Programming Language)</div>
+            </article>
+
+            <article class="journey-step reflect-card">
+              <div class="journey-meta">
+                <span class="journey-date">Aug 2021</span>
+                <span class="journey-tag">Certification</span>
+              </div>
+              <h4>Introduction to TCP/IP &amp; Data Science Ethics</h4>
+              <div class="issuer">Yonsei University &bull; University of Michigan</div>
+              <div class="cskills"><strong>Skills:</strong> TCP/IP, Computer Networking, Data Science</div>
+            </article>
+
+            <article class="journey-step reflect-card">
+              <div class="journey-meta">
+                <span class="journey-date">Jul 2021</span>
+                <span class="journey-tag">Certification</span>
+              </div>
+              <h4>Introduction to Google Workspace Administration</h4>
+              <div class="issuer">Google Cloud Skills Boost &bull; IBM (What is Data Science?)</div>
+              <div class="cskills"><strong>Skills:</strong> Google Workspace, Cloud Administration, Machine Learning</div>
+            </article>
+
+            <article class="journey-step reflect-card">
+              <div class="journey-meta">
+                <span class="journey-date">Aug 2020 – Jun 2023</span>
+                <span class="journey-tag">Education</span>
+              </div>
+              <h4>Bachelor of Science (B.Sc.)</h4>
+              <div class="issuer">Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur</div>
+              <div class="cskills"><strong>Focus:</strong> Computer Programming &amp; Core Computing Foundations</div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -975,9 +983,9 @@
 
       function drawMatrix() {
         const isDark = root.getAttribute('data-theme') === 'dark';
-        ctx.fillStyle = isDark ? 'rgba(4, 9, 7, 0.08)' : 'rgba(243, 249, 245, 0.12)';
+        ctx.fillStyle = isDark ? 'rgba(4, 9, 7, 0.1)' : 'rgba(243, 249, 245, 0.14)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = isDark ? '#22c55e' : '#15803d';
+        ctx.fillStyle = isDark ? '#0f5132' : '#0b3b24';
         ctx.font = fontSize + 'px monospace';
         for (let i = 0; i < drops.length; i++) {
           const text = chars[Math.floor(Math.random() * chars.length)];
@@ -988,7 +996,7 @@
           drops[i]++;
         }
       }
-      setInterval(drawMatrix, 48);
+      setInterval(drawMatrix, 52);
 
       const cursorGlow = document.getElementById('cursor-glow');
       document.addEventListener('mousemove', function (e) {
