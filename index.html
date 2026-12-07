@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090d">
-  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Synth & Silicon portfolio with interactive inspector, Bento grid, and categorized credentials.">
+  <meta name="description" content="Ankush Kushwaha — SDE & Front-End Developer (React.js, TypeScript, JS ES6+, C/C++). Synth & Silicon portfolio with live project previews, interactive inspector, Bento grid, and categorized credentials.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111116'/%3E%3Cpath d='M20 44L32 18L44 44M24 36H40' fill='none' stroke='%23a78bfa' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
@@ -99,6 +99,7 @@
       transition: width 0.06s linear;
     }
     .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .ico { width: 15px; height: 15px; flex-shrink: 0; }
     .pointer-bar {
       position: relative;
       overflow: hidden;
@@ -181,7 +182,7 @@
       justify-content: center;
       gap: 7px;
       border-radius: 12px;
-      padding: 9px 16px;
+      padding: 9px 15px;
       font-size: 13.5px;
       font-weight: 650;
       cursor: pointer;
@@ -475,17 +476,17 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--card-shadow);
     }
-    .project-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .project-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .project-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: #18181f;
       border: 1px solid var(--accent);
       color: var(--mint);
@@ -495,15 +496,42 @@
     }
     .project-num { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.08em; }
     .project h3 { margin: 2px 0 8px; font-size: 18px; letter-spacing: -0.025em; }
-    .project p { margin: 0 0 12px; font-size: 14.2px; color: var(--muted); }
+    .project p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+    .preview-frame {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #111118;
+      margin-bottom: 12px;
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #181822;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #a1a1b5;
+    }
+    .preview-dots { display: flex; gap: 4px; }
+    .preview-dots span { width: 7px; height: 7px; border-radius: 50%; background: #4b4e5c; }
+    .preview-frame iframe {
+      width: 100%;
+      height: 190px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
     .logic-box {
       background: var(--surface-alt);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 13.2px;
+      padding: 10px 12px;
+      font-size: 13px;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .logic-box strong { color: var(--accent); }
     .skills { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -515,11 +543,19 @@
       font-size: 12px;
       font-weight: 600;
     }
-    .project-links { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .project-links a { font-size: 13.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .project-links { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
     .cred-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .cred-tab {
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -532,18 +568,49 @@
     .cred-tab:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-2px); }
     .cred-tab.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
     [data-theme="dark"] .cred-tab.is-active { color: #09090d; }
-    .cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .cred-card {
+    .cred-panel { display: none; animation: fadeIn 0.25s ease; }
+    .cred-panel.is-active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .edu-journey {
+      position: relative;
+      padding-left: 28px;
+      display: grid;
+      gap: 16px;
+    }
+    .edu-journey::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: var(--line);
+    }
+    .edu-step {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 18px;
+      padding: 20px;
       display: flex;
       gap: 14px;
       align-items: flex-start;
       box-shadow: var(--card-shadow);
     }
-    .cred-card.is-hidden { display: none; }
+    .edu-step::after {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px var(--soft);
+    }
     .org-logo {
       width: 44px;
       height: 44px;
@@ -559,26 +626,41 @@
       flex-shrink: 0;
     }
     .org-logo svg { width: 22px; height: 22px; }
-    .cred-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-    .cred-type {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
     .cred-date { font-family: var(--mono); font-size: 12px; color: var(--mint); font-weight: 700; }
-    .cred-card h4 { margin: 2px 0 4px; font-size: 15.5px; }
-    .issuer { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-    .cskills { font-size: 12.5px; color: var(--accent); }
+    .issuer { font-size: 13.5px; color: var(--muted); margin: 2px 0 4px; }
+    .cskills { font-size: 13px; color: var(--accent); }
+    .cert-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow-x: auto;
+      box-shadow: var(--card-shadow);
+    }
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+    .cert-table th {
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+    .cert-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    .cert-table tr:last-child td { border-bottom: 0; }
+    .cert-org { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+    .cert-org .org-logo { width: 34px; height: 34px; font-size: 11px; border-radius: 9px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; font-weight: 650; }
@@ -612,7 +694,7 @@
     .button.ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
-      .hero, .bento, .grid, .cred-grid, .form-grid { grid-template-columns: 1fr; }
+      .hero, .bento, .grid, .form-grid { grid-template-columns: 1fr; }
       .top-center { display: none; }
     }
   </style>
@@ -640,9 +722,18 @@
           <span id="theme-icon">☀️</span>
           <span id="theme-label">Light</span>
         </button>
-        <a class="nav-cta secondary" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">Download Resume ↓</a>
-        <a class="nav-cta secondary" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-cta primary" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="nav-cta secondary" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
+        <a class="nav-cta secondary" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <a class="nav-cta primary" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          LinkedIn ↗
+        </a>
       </div>
     </div>
   </header>
@@ -651,9 +742,9 @@
     <nav class="wrap catbar" aria-label="Portfolio sections">
       <a class="cat-pill is-active" href="#top" data-section="top">Overview</a>
       <a class="cat-pill" href="#about" data-section="about">About &amp; Bento</a>
-      <a class="cat-pill" href="#projects" data-section="projects">Projects</a>
+      <a class="cat-pill" href="#projects" data-section="projects">Projects &amp; Previews</a>
       <a class="cat-pill" href="#skills" data-section="skills">Skills &amp; Tools</a>
-      <a class="cat-pill" href="#credentials" data-section="credentials">Experience, Edu &amp; Certs</a>
+      <a class="cat-pill" href="#credentials" data-section="credentials">Edu, Certs &amp; Exp</a>
       <a class="cat-pill" href="#feedback" data-section="feedback">Recruiter Feedback</a>
     </nav>
   </div>
@@ -675,7 +766,10 @@
         </div>
         <div class="actions">
           <a class="button primary" href="#projects">Explore my work ↓</a>
-          <a class="button secondary" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
+          <a class="button secondary" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            View Resume ↗
+          </a>
         </div>
       </div>
 
@@ -809,10 +903,10 @@ playOfflineBuffer(queue, sampleRate);</pre>
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <div class="kicker">Selected Work</div>
-            <h2>Projects, architecture &amp; logic.</h2>
+            <div class="kicker">Selected Work &amp; Live Previews</div>
+            <h2>Projects, architecture &amp; embedded demos.</h2>
           </div>
-          <p class="section-note">Each build includes its purpose, client-side logic, live demo, and source repository.</p>
+          <p class="section-note">Preview each live website directly below or open the full demo and GitHub repository.</p>
         </div>
         <div class="grid">
           <article class="project reflect-card">
@@ -822,15 +916,28 @@ playOfflineBuffer(queue, sampleRate);</pre>
                 <span class="project-num">01 / AUDIO APP</span>
               </div>
               <h3>Cloud Sound Studio</h3>
-              <p><strong>Aim:</strong> Deliver a focused React &amp; TypeScript browser music player with search, playlists, favorites, and queue controls.</p>
-              <div class="logic-box"><strong>Logic &amp; Tech:</strong> Component-driven state pairs with Web Audio APIs and PCM buffer synthesis to generate stereo WAV tracks for zero-latency offline playback.</div>
+              <p><strong>Aim:</strong> Focused React &amp; TypeScript browser music player with search, playlists, favorites, and queue controls.</p>
+              <div class="preview-frame">
+                <div class="preview-bar">
+                  <div class="preview-dots"><span></span><span></span><span></span></div>
+                  <span>Cloud-sound-studio</span>
+                </div>
+                <iframe src="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" title="Cloud Sound Studio Live Preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+              </div>
+              <div class="logic-box"><strong>Logic:</strong> Component state + Web Audio APIs &amp; PCM buffer synthesis for zero-latency stereo WAV playback.</div>
               <div class="skills">
                 <span class="skill">React.js</span><span class="skill">TypeScript</span><span class="skill">Web Audio API</span><span class="skill">Vite</span>
               </div>
             </div>
             <div class="project-links">
-              <a href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-              <a href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              <a href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Live Demo ↗
+              </a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                GitHub Repo ↗
+              </a>
             </div>
           </article>
 
@@ -841,15 +948,28 @@ playOfflineBuffer(queue, sampleRate);</pre>
                 <span class="project-num">02 / WORKBENCH</span>
               </div>
               <h3>Numerica Calc</h3>
-              <p><strong>Aim:</strong> Unify 35 everyday unit converters, currency/metal calculators, and health estimators into one fast searchable tool.</p>
-              <div class="logic-box"><strong>Logic &amp; Tech:</strong> Routes live input events through modular calculation engines—including BigInt arbitrary-precision binary arithmetic and instant keyword filtering.</div>
+              <p><strong>Aim:</strong> Unify 35 everyday unit converters, currency/metal calculators, and health estimators into one fast tool.</p>
+              <div class="preview-frame">
+                <div class="preview-bar">
+                  <div class="preview-dots"><span></span><span></span><span></span></div>
+                  <span>Numerica-calc</span>
+                </div>
+                <iframe src="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" title="Numerica Calc Live Preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+              </div>
+              <div class="logic-box"><strong>Logic:</strong> Modular calculation engines with BigInt arbitrary-precision binary arithmetic and instant filtering.</div>
               <div class="skills">
                 <span class="skill">JavaScript (ES6+)</span><span class="skill">BigInt</span><span class="skill">HTML5</span><span class="skill">CSS3</span>
               </div>
             </div>
             <div class="project-links">
-              <a href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-              <a href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              <a href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Live Demo ↗
+              </a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                GitHub Repo ↗
+              </a>
             </div>
           </article>
 
@@ -860,15 +980,28 @@ playOfflineBuffer(queue, sampleRate);</pre>
                 <span class="project-num">03 / FINTECH UI</span>
               </div>
               <h3>Medicare Health Insurance UAE</h3>
-              <p><strong>Aim:</strong> Prototype a guided UAE health insurance comparison, underwriting, and checkout flow shaped by industry domain rules.</p>
-              <div class="logic-box"><strong>Logic &amp; Tech:</strong> Applies rule-based eligibility filtering for DHA, DoH, and MOHRE compliance, nationality-based actuarial logic, and dynamic quote calculation.</div>
+              <p><strong>Aim:</strong> Guided UAE health insurance comparison, underwriting, and checkout flow shaped by industry rules.</p>
+              <div class="preview-frame">
+                <div class="preview-bar">
+                  <div class="preview-dots"><span></span><span></span><span></span></div>
+                  <span>Medicare-Health-Insurance-UAE</span>
+                </div>
+                <iframe src="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" title="Medicare Health Insurance UAE Live Preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+              </div>
+              <div class="logic-box"><strong>Logic:</strong> Rule-based eligibility filtering for DHA, DoH, and MOHRE compliance with dynamic quote calculation.</div>
               <div class="skills">
                 <span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span><span class="skill">Responsive UI</span>
               </div>
             </div>
             <div class="project-links">
-              <a href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-              <a href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              <a href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Live Demo ↗
+              </a>
+              <a href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                GitHub Repo ↗
+              </a>
             </div>
           </article>
         </div>
@@ -912,140 +1045,108 @@ playOfflineBuffer(queue, sampleRate);</pre>
         <div class="section-heading">
           <div>
             <div class="kicker">LinkedIn-Synced Background</div>
-            <h2>Experience, education &amp; certifications.</h2>
+            <h2>Education journey, certifications &amp; experience.</h2>
           </div>
-          <div class="cred-tabs" role="group" aria-label="Filter background by category">
-            <button class="cred-tab tab-pop is-active" type="button" data-cat="all">All</button>
-            <button class="cred-tab tab-pop" type="button" data-cat="experience">Experience</button>
-            <button class="cred-tab tab-pop" type="button" data-cat="education">Education</button>
-            <button class="cred-tab tab-pop" type="button" data-cat="certification">Certifications</button>
+          <div class="cred-tabs" role="tablist" aria-label="Background tabs">
+            <button class="cred-tab tab-pop is-active" type="button" data-ctab="education">Education Journey</button>
+            <button class="cred-tab tab-pop" type="button" data-ctab="certifications">Certifications Table</button>
+            <button class="cred-tab tab-pop" type="button" data-ctab="experience">Experience</button>
           </div>
         </div>
 
-        <div class="cred-grid">
-          <!-- Experience -->
-          <article class="cred-card reflect-card" data-cat="experience">
+        <!-- Tab 1: Education Journey -->
+        <div class="cred-panel is-active" data-cpanel="education">
+          <div class="edu-journey">
+            <article class="edu-step reflect-card">
+              <span class="org-logo" title="Uttaranchal University">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+              </span>
+              <div>
+                <div class="cred-date">Oct 2024 – Nov 2026</div>
+                <h4>Master of Computer Applications (MCA)</h4>
+                <div class="issuer">Uttaranchal University &bull; Computer Software Engineering</div>
+                <div class="cskills"><strong>Skills:</strong> React.js, TypeScript, JavaScript, Data Structures, C/C++</div>
+              </div>
+            </article>
+            <article class="edu-step reflect-card">
+              <span class="org-logo" title="CSJMU Kanpur">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <div>
+                <div class="cred-date">Aug 2020 – Jun 2023</div>
+                <h4>Bachelor of Science (B.Sc.)</h4>
+                <div class="issuer">Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur</div>
+                <div class="cskills"><strong>Skills:</strong> Computer Programming &amp; Core Computing Foundations</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 2: Certifications Table -->
+        <div class="cred-panel" data-cpanel="certifications">
+          <div class="cert-table-wrap reflect-card">
+            <table class="cert-table">
+              <thead>
+                <tr>
+                  <th>Organization</th>
+                  <th>Certification</th>
+                  <th>Issued</th>
+                  <th>Verified Skills</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="cert-org"><span class="org-logo">NU</span>Northeastern University London</div></td>
+                  <td>Data Privacy Fundamentals</td>
+                  <td class="cred-date">Aug 2022</td>
+                  <td>Data Privacy, Information Security</td>
+                </tr>
+                <tr>
+                  <td><div class="cert-org"><span class="org-logo">UC</span>UC Santa Cruz</div></td>
+                  <td>Coding for Everyone: C and C++ Specialization</td>
+                  <td class="cred-date">Dec 2021</td>
+                  <td>C++, C (Programming Language)</td>
+                </tr>
+                <tr>
+                  <td><div class="cert-org"><span class="org-logo">YU</span>Yonsei University</div></td>
+                  <td>Introduction to TCP/IP</td>
+                  <td class="cred-date">Aug 2021</td>
+                  <td>TCP/IP, Computer Networking</td>
+                </tr>
+                <tr>
+                  <td><div class="cert-org"><span class="org-logo">UM</span>University of Michigan</div></td>
+                  <td>Data Science Ethics</td>
+                  <td class="cred-date">Aug 2021</td>
+                  <td>Data Science</td>
+                </tr>
+                <tr>
+                  <td><div class="cert-org"><span class="org-logo">GC</span>Google Cloud Skills Boost</div></td>
+                  <td>Introduction to Google Workspace Administration</td>
+                  <td class="cred-date">Jul 2021</td>
+                  <td>Google Workspace, Cloud Admin</td>
+                </tr>
+                <tr>
+                  <td><div class="cert-org"><span class="org-logo">IBM</span>IBM (Coursera)</div></td>
+                  <td>What is Data Science?</td>
+                  <td class="cred-date">Coursera</td>
+                  <td>Data Science, Machine Learning</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Experience -->
+        <div class="cred-panel" data-cpanel="experience">
+          <article class="edu-step reflect-card" style="padding-left:20px;">
             <span class="org-logo" title="Policybazaar.ae">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
             </span>
             <div>
-              <div class="cred-meta">
-                <span class="cred-type">Experience</span>
-                <span class="cred-date">Mar 2026 – Oct 2026</span>
-              </div>
+              <div class="cred-date">Mar 2026 – Oct 2026</div>
               <h4>Associate Consultant</h4>
               <div class="issuer">Policybazaar.ae &bull; Gurugram, Haryana, India</div>
-              <div class="cskills">Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE rules into structured eligibility workflows.</div>
-            </div>
-          </article>
-
-          <!-- Education -->
-          <article class="cred-card reflect-card" data-cat="education">
-            <span class="org-logo" title="Uttaranchal University">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
-            </span>
-            <div>
-              <div class="cred-meta">
-                <span class="cred-type">Education</span>
-                <span class="cred-date">Oct 2024 – Nov 2026</span>
-              </div>
-              <h4>Master of Computer Applications (MCA)</h4>
-              <div class="issuer">Uttaranchal University &bull; Computer Software Engineering</div>
-              <div class="cskills"><strong>Skills:</strong> React.js, TypeScript, JavaScript, Data Structures, C/C++</div>
-            </div>
-          </article>
-
-          <article class="cred-card reflect-card" data-cat="education">
-            <span class="org-logo" title="CSJMU Kanpur">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </span>
-            <div>
-              <div class="cred-meta">
-                <span class="cred-type">Education</span>
-                <span class="cred-date">Aug 2020 – Jun 2023</span>
-              </div>
-              <h4>Bachelor of Science (B.Sc.)</h4>
-              <div class="issuer">Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur</div>
-              <div class="cskills"><strong>Skills:</strong> Computer Programming &amp; Core Computing Foundations</div>
-            </div>
-          </article>
-
-          <!-- Certifications -->
-          <article class="cred-card reflect-card" data-cat="certification">
-            <span class="org-logo">NU</span>
-            <div>
-              <div class="cred-meta">
-                <span class="cred-type">Certification</span>
-                <span class="cred-date">Aug 2022</span>
-              </div>
-              <h4>Data Privacy Fundamentals</h4>
-              <div class="issuer">Northeastern University London</div>
-              <div class="cskills"><strong>Skills:</strong> Data Privacy, Information Security</div>
-            </div>
-          </article>
-
-          <article class="cred-card reflect-card" data-cat="certification">
-            <span class="org-logo">UC</span>
-            <div>
-              <div class="cred-meta">
-                <span class="cred-type">Certification</span>
-                <span class="cred-date">Dec 2021</span>
-              </div>
-              <h4>Coding for Everyone: C and C++ Specialization</h4>
-              <div class="issuer">University of California, Santa Cruz</div>
-              <div class="cskills"><strong>Skills:</strong> C++, C (Programming Language)</div>
-            </div>
-          </article>
-
-          <article class="cred-card reflect-card" data-cat="certification">
-            <span class="org-logo">YU</span>
-            <div>
-              <div class="cred-meta">
-                <span class="cred-type">Certification</span>
-                <span class="cred-date">Aug 2021</span>
-              </div>
-              <h4>Introduction to TCP/IP</h4>
-              <div class="issuer">Yonsei University</div>
-              <div class="cskills"><strong>Skills:</strong> Internet Protocol Suite (TCP/IP), Computer Networking</div>
-            </div>
-          </article>
-
-          <article class="cred-card reflect-card" data-cat="certification">
-            <span class="org-logo">UM</span>
-            <div>
-              <div class="cred-meta">
-                <span class="cred-type">Certification</span>
-                <span class="cred-date">Aug 2021</span>
-              </div>
-              <h4>Data Science Ethics</h4>
-              <div class="issuer">University of Michigan</div>
-              <div class="cskills"><strong>Skills:</strong> Data Science</div>
-            </div>
-          </article>
-
-          <article class="cred-card reflect-card" data-cat="certification">
-            <span class="org-logo">GC</span>
-            <div>
-              <div class="cred-meta">
-                <span class="cred-type">Certification</span>
-                <span class="cred-date">Jul 2021</span>
-              </div>
-              <h4>Introduction to Google Workspace Administration</h4>
-              <div class="issuer">Google Cloud Skills Boost</div>
-              <div class="cskills"><strong>Skills:</strong> Google Workspace, Cloud Administration</div>
-            </div>
-          </article>
-
-          <article class="cred-card reflect-card" data-cat="certification">
-            <span class="org-logo">IBM</span>
-            <div>
-              <div class="cred-meta">
-                <span class="cred-type">Certification</span>
-                <span class="cred-date">Coursera</span>
-              </div>
-              <h4>What is Data Science?</h4>
-              <div class="issuer">IBM</div>
-              <div class="cskills"><strong>Skills:</strong> Data Science, Machine Learning</div>
+              <div class="cskills">Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE regulatory rules into clear eligibility workflows.</div>
             </div>
           </article>
         </div>
@@ -1086,8 +1187,14 @@ playOfflineBuffer(queue, sampleRate);</pre>
             <textarea id="rec-notes" placeholder="Share what stood out or what you'd recommend improving..." required></textarea>
           </div>
           <div class="form-actions">
-            <button class="button primary" type="submit">Send Feedback via Email ↗</button>
-            <button class="button secondary" type="button" id="copy-feedback">Copy Feedback</button>
+            <button class="button primary" type="submit">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              Send Feedback via Email ↗
+            </button>
+            <button class="button secondary" type="button" id="copy-feedback">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Feedback
+            </button>
           </div>
           <div class="status-msg" id="feedback-status"></div>
         </form>
@@ -1100,12 +1207,25 @@ playOfflineBuffer(queue, sampleRate);</pre>
           <div>
             <div class="kicker" style="color:#c4b5fd">Open to SDE &amp; React Roles</div>
             <h2>Let's build something reliable together.</h2>
-            <p>Connect on LinkedIn, review my repositories on GitHub, or download my resume.</p>
+            <p>Connect via Email, LinkedIn, or GitHub, or download my resume.</p>
           </div>
           <div class="contact-actions">
-            <a class="button primary" style="background:#c4b5fd;color:#111116" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a class="button ghost" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a class="button ghost" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">Download Resume ↓</a>
+            <a class="button primary" style="background:#c4b5fd;color:#111116" href="mailto:isignbitwisegreedy.co@gmail.com">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email Me
+            </a>
+            <a class="button ghost" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn ↗
+            </a>
+            <a class="button ghost" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+              GitHub ↗
+            </a>
+            <a class="button ghost" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Resume ↓
+            </a>
           </div>
         </div>
       </div>
@@ -1203,7 +1323,6 @@ playOfflineBuffer(queue, sampleRate);</pre>
         void el.offsetWidth;
         el.classList.add('is-popping');
       }
-
       document.querySelectorAll('.cat-pill, .tab-pop').forEach(el => {
         el.addEventListener('click', () => triggerPop(el));
       });
@@ -1219,15 +1338,12 @@ playOfflineBuffer(queue, sampleRate);</pre>
       });
 
       const credTabs = Array.from(document.querySelectorAll('.cred-tab'));
-      const credCards = Array.from(document.querySelectorAll('.cred-card[data-cat]'));
+      const credPanels = Array.from(document.querySelectorAll('.cred-panel'));
       credTabs.forEach(tab => {
         tab.addEventListener('click', function () {
-          const cat = tab.dataset.cat;
+          const target = tab.dataset.ctab;
           credTabs.forEach(t => t.classList.toggle('is-active', t === tab));
-          credCards.forEach(card => {
-            const show = cat === 'all' || card.dataset.cat === cat;
-            card.classList.toggle('is-hidden', !show);
-          });
+          credPanels.forEach(p => p.classList.toggle('is-active', p.dataset.cpanel === target));
         });
       });
 
