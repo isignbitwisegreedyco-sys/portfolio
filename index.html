@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071126'/%3E%3Cpath d='M22 22L12 32L22 42M42 22L52 32L42 42M35 18L29 46' fill='none' stroke='%2338bdf8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <title>Ankush Kushwaha — SDE &amp; Front-End Developer</title>
   <style>
     :root {
@@ -28,13 +28,12 @@
       --pill-ink: #bae6fd;
       --pill-border: #1e3a8a;
       --sheen: rgba(37, 99, 235, 0.16);
-      --nav-bg: rgba(238, 245, 255, 0.9);
+      --nav-bg: rgba(238, 245, 255, 0.92);
       --card-shadow: 0 12px 30px rgba(10, 20, 40, 0.08);
       --hl-bg: rgba(29, 78, 216, 0.12);
       --hl-ink: #1e3a8a;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --script: 'Caveat', 'Brush Script MT', cursive;
-      --max: 1120px;
+      --max: 1180px;
     }
 
     [data-theme="dark"] {
@@ -54,14 +53,14 @@
       --pill-ink: #bae6fd;
       --pill-border: #1e40af;
       --sheen: rgba(56, 189, 248, 0.22);
-      --nav-bg: rgba(4, 8, 20, 0.9);
+      --nav-bg: rgba(4, 8, 20, 0.92);
       --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
       --hl-bg: rgba(56, 189, 248, 0.16);
       --hl-ink: #7dd3fc;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 128px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
     body {
       margin: 0;
       padding: 0;
@@ -96,7 +95,7 @@
       opacity: 0;
     }
 
-    header, .catbar-wrap, main, footer { position: relative; z-index: 2; }
+    header, main, footer { position: relative; z-index: 2; }
 
     .scroll-progress {
       position: fixed;
@@ -116,10 +115,13 @@
       transition: width 0.06s linear;
     }
 
-    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
 
+    /* Single Unified Top Bar (No Top Line, No Signature Logo, Category + Job Role + Skill Tools + Comm + Dark Mode) */
     .pointer-bar {
-      position: relative;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       overflow: hidden;
       background: var(--nav-bg);
       backdrop-filter: blur(16px);
@@ -130,7 +132,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(360px circle at var(--hx, 50%) var(--hy, 50%), var(--sheen), transparent 66%);
+      background: radial-gradient(380px circle at var(--hx, 50%) var(--hy, 50%), var(--sheen), transparent 66%);
       opacity: 0;
       transition: opacity 0.2s ease;
       pointer-events: none;
@@ -138,125 +140,19 @@
     .pointer-bar:hover::before { opacity: 1; }
     .pointer-bar > * { position: relative; z-index: 1; }
 
-    /* Bar 1: Top Bar (Signature Left | Focused Job Roles Mid | Dark Mode Slider Right) */
-    .topbar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-      padding: 11px 0;
-    }
-    .brand {
-      justify-self: start;
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      color: var(--ink);
-    }
-    .signature {
-      font-family: var(--script);
-      font-size: 27px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: 0.01em;
-      color: var(--ink);
-      text-shadow: 0 1px 10px rgba(56, 189, 248, 0.22);
-      white-space: nowrap;
-    }
-
-    .role-mid {
-      justify-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      font: 600 12.5px/1.2 var(--mono);
-      color: #7dd3fc;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-    [data-theme="light"] .role-mid {
-      color: #0369a1;
-      background: rgba(14, 165, 233, 0.1);
-      border-color: rgba(14, 165, 233, 0.28);
-    }
-    .role-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-    }
-
-    /* Dark Mode Sliding Toggle */
-    .theme-slider-wrap {
-      justify-self: end;
-      display: inline-flex;
-      align-items: center;
-    }
-    .theme-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 5px 8px 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      font: 600 12px/1 var(--mono);
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .theme-switch:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px var(--sheen);
-    }
-    .switch-state { min-width: 62px; text-align: right; color: var(--accent); }
-    .switch-track {
-      position: relative;
-      width: 44px;
-      height: 22px;
-      border-radius: 999px;
-      background: #1e293b;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      transition: background 0.25s ease;
-    }
-    [data-theme="light"] .switch-track { background: #bfdbfe; border-color: #2563eb; }
-    .switch-thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
-    }
-    [data-theme="dark"] .switch-thumb { transform: translateX(22px); }
-    [data-theme="light"] .switch-thumb { transform: translateX(0); background: #1d4ed8; box-shadow: none; }
-
-    /* Bar 2: Sticky Category Bar + Communication Logos */
-    .catbar-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .cat-comm-bar {
+    .unified-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       padding: 10px 0;
+      flex-wrap: wrap;
     }
+
     .catbar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
       padding: 2px 0;
@@ -267,22 +163,23 @@
       overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--muted);
       text-decoration: none;
-      font: 600 13px/1 Inter, sans-serif;
+      font: 600 12.5px/1 Inter, sans-serif;
       white-space: nowrap;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
+    .cat-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
     .cat-pill::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(90px circle at var(--px, 50%) var(--py, 50%), rgba(56, 189, 248, 0.32), transparent 72%);
+      background: radial-gradient(90px circle at var(--px, 50%) var(--py, 50%), rgba(56, 189, 248, 0.34), transparent 72%);
       opacity: 0;
       transition: opacity 0.18s ease;
       pointer-events: none;
@@ -309,17 +206,70 @@
       100% { transform: scale(1) translateY(0); }
     }
 
-    /* Communication App-Logo Cluster */
+    /* Mid Cluster: Job Role + Skill/Tool Logos */
+    .mid-focus-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font: 600 12px/1 var(--mono);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    [data-theme="light"] .role-pill {
+      color: #0369a1;
+      background: rgba(14, 165, 233, 0.1);
+      border-color: rgba(14, 165, 233, 0.28);
+    }
+    .role-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+    .nav-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .nav-tools img {
+      width: 16px;
+      height: 16px;
+      display: block;
+      transition: transform 0.18s ease;
+    }
+    .nav-tools a:hover img { transform: scale(1.18); }
+
+    /* Right Cluster: Comm Logos + Dark Mode Slider */
+    .right-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .comm-cluster {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      flex-shrink: 0;
+      gap: 6px;
     }
     .app-icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -336,8 +286,8 @@
       box-shadow: 0 8px 18px var(--sheen);
     }
     .app-icon-btn img, .app-icon-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 17px;
+      height: 17px;
       display: block;
     }
     .app-icon-btn.resume-icon {
@@ -345,6 +295,50 @@
       border-color: transparent;
       color: #ffffff;
     }
+
+    /* Dark Mode Sliding Toggle */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 7px 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font: 600 11.5px/1 var(--mono);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-switch:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px var(--sheen);
+    }
+    .switch-state { min-width: 54px; text-align: right; color: var(--accent); }
+    .switch-track {
+      position: relative;
+      width: 38px;
+      height: 20px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      transition: background 0.25s ease;
+    }
+    [data-theme="light"] .switch-track { background: #bfdbfe; border-color: #2563eb; }
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+    [data-theme="dark"] .switch-thumb { transform: translateX(18px); }
+    [data-theme="light"] .switch-thumb { transform: translateX(0); background: #1d4ed8; box-shadow: none; }
 
     /* Reflective Cards */
     .reflect-card {
@@ -379,14 +373,14 @@
       margin-bottom: 10px;
     }
     h1, h2, h3 { margin: 0 0 12px; letter-spacing: -0.02em; }
-    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; }
+    h1 { font-size: clamp(36px, 5.4vw, 56px); line-height: 1.08; }
     h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; }
     p { margin: 0 0 14px; color: var(--muted); }
 
     /* Hero */
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 28px;
       align-items: center;
       padding-top: 16px;
@@ -407,7 +401,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 18px 0 24px;
+      margin: 20px 0 24px;
     }
     .hero-chip {
       display: inline-flex;
@@ -872,16 +866,15 @@
       text-align: center;
     }
 
+    @media (max-width: 1100px) {
+      .mid-focus-cluster { order: 3; width: 100%; justify-content: space-between; }
+    }
     @media (max-width: 960px) {
-      .topbar { grid-template-columns: 1fr auto; }
-      .role-mid { grid-column: 1 / -1; justify-self: start; order: 3; }
       .hero-grid, .bento-grid, .projects-grid, .edu-grid { grid-template-columns: 1fr; }
-      .cat-comm-bar { flex-wrap: wrap; }
     }
     @media (max-width: 600px) {
       .wrap { width: min(var(--max), calc(100% - 28px)); }
       .form-grid, .metrics-col { grid-template-columns: 1fr; }
-      .signature { font-size: 22px; }
     }
   </style>
 </head>
@@ -890,19 +883,71 @@
   <div id="cursor-glow" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-bar"></div></div>
 
-  <!-- Bar 1: Top Bar (Signature Left | Focused Job Roles Mid | Dark Mode Slider Right) -->
+  <!-- Unified Sticky Bar: Category Logos + Job Role + Skill/Tool Logos + Comm + Dark Mode Slider -->
   <header class="pointer-bar">
-    <div class="wrap topbar">
-      <a class="brand" href="#top" aria-label="Ankush Kushwaha Home">
-        <span class="signature">ankushkushwaha-binarylab</span>
-      </a>
+    <div class="wrap unified-bar">
+      <nav class="catbar" aria-label="Portfolio sections">
+        <a class="cat-pill active" href="#top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          Intro
+        </a>
+        <a class="cat-pill" href="#about">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.8-3.5 5-5 8-5s6.2 1.5 8 5"></path></svg>
+          About
+        </a>
+        <a class="cat-pill" href="#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><line x1="8" y1="20" x2="16" y2="20"></line></svg>
+          Projects
+        </a>
+        <a class="cat-pill" href="#skills">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          Skills
+        </a>
+        <a class="cat-pill" href="#credentials">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          Credentials
+        </a>
+        <a class="cat-pill" href="#feedback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Feedback
+        </a>
+      </nav>
 
-      <div class="role-mid" aria-label="Focused job roles">
-        <span class="role-dot" aria-hidden="true"></span>
-        <span>SDE &bull; React.js &bull; Front-End Developer</span>
+      <div class="mid-focus-cluster">
+        <div class="role-pill" aria-label="Focused job roles">
+          <span class="role-dot" aria-hidden="true"></span>
+          <span>SDE &bull; React.js &bull; Front-End</span>
+        </div>
+        <div class="nav-tools" aria-label="Core skills and tools">
+          <a href="#skills" title="React.js"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React.js"></a>
+          <a href="#skills" title="TypeScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript"></a>
+          <a href="#skills" title="JavaScript ES6+"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript"></a>
+          <a href="#skills" title="C++"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++"></a>
+          <a href="#skills" title="VS Code"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="VS Code"></a>
+          <a href="#skills" title="Git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git"></a>
+        </div>
       </div>
 
-      <div class="theme-slider-wrap">
+      <div class="right-cluster">
+        <div class="comm-cluster" aria-label="Resume and communication links">
+          <a class="app-icon-btn resume-icon" href="./Ankush_Kushwaha_Resume.pdf" download title="Download Resume" aria-label="Download Resume">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </a>
+          <a class="app-icon-btn" href="mailto:isignbitwisegreedy.co@gmail.com" title="Email via Gmail" aria-label="Email via Gmail">
+            <img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail">
+          </a>
+          <a class="app-icon-btn" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer" title="GitHub Profile" aria-label="GitHub Profile">
+            <img src="https://cdn.simpleicons.org/github/38bdf8" alt="GitHub">
+          </a>
+          <a class="app-icon-btn" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn">
+          </a>
+        </div>
+
         <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle Dark Mode" aria-pressed="true">
           <span class="switch-state" id="theme-state">Turn Off</span>
           <span class="switch-track"><span class="switch-thumb"></span></span>
@@ -911,47 +956,13 @@
     </div>
   </header>
 
-  <!-- Bar 2: Sticky Category Bar + Communication App Logos -->
-  <div class="catbar-wrap pointer-bar">
-    <div class="wrap cat-comm-bar">
-      <nav class="catbar" aria-label="Portfolio sections">
-        <a class="cat-pill active" href="#top">Intro</a>
-        <a class="cat-pill" href="#about">About</a>
-        <a class="cat-pill" href="#projects">Projects</a>
-        <a class="cat-pill" href="#skills">Skills</a>
-        <a class="cat-pill" href="#credentials">Credentials</a>
-        <a class="cat-pill" href="#feedback">Feedback</a>
-      </nav>
-
-      <div class="comm-cluster" aria-label="Resume and communication links">
-        <a class="app-icon-btn resume-icon" href="./Ankush_Kushwaha_Resume.pdf" download title="Download Resume" aria-label="Download Resume">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-        </a>
-        <a class="app-icon-btn" href="mailto:isignbitwisegreedy.co@gmail.com" title="Email via Gmail" aria-label="Email via Gmail">
-          <img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail">
-        </a>
-        <a class="app-icon-btn" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer" title="GitHub Profile" aria-label="GitHub Profile">
-          <img src="https://cdn.simpleicons.org/github/38bdf8" alt="GitHub">
-        </a>
-        <a class="app-icon-btn" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn Profile">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn">
-        </a>
-      </div>
-    </div>
-  </div>
-
   <main class="wrap">
     <!-- Hero Section -->
     <section id="top">
       <div class="hero-grid">
         <div>
-          <div class="hero-badge">Noida, India &bull; Open to SDE &amp; Front-End Roles</div>
-          <h1>Building fast, precision-crafted web apps from scratch.</h1>
-          <p>I'm <strong>Ankush Kushwaha</strong>, a Software Development Engineer &amp; Front-End Developer focused on React.js, TypeScript, modern JavaScript (ES6+), and C/C++ fundamentals&mdash;shipping clean browser tools with zero runtime bloat.</p>
+          <div class="hero-badge">Noida, India &bull; SDE &bull; React.js &bull; Front-End Developer</div>
+          <h1>Hi, I'm Ankush.<br>I build for the web.</h1>
 
           <div class="hero-chips">
             <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React.js">React.js</span>
@@ -980,7 +991,6 @@
             <div class="term-panel active" id="term-profile">
 <pre><span class="tk-key">const</span> engineer = {
   <span class="tk-key">name</span>: <span class="tk-str">"Ankush Kushwaha"</span>,
-  <span class="tk-key">handle</span>: <span class="tk-str">"ankushkushwaha-binarylab"</span>,
   <span class="tk-key">location</span>: <span class="tk-str">"Noida, India"</span>,
   <span class="tk-key">targetRoles</span>: [<span class="tk-str">"SDE"</span>, <span class="tk-str">"React.js"</span>, <span class="tk-str">"Front-End"</span>],
   <span class="tk-key">education</span>: <span class="tk-str">"MCA @ Uttaranchal University"</span>,
@@ -1012,7 +1022,7 @@
       </div>
     </section>
 
-    <!-- About Section (Bento Engineering Grid with Highlighted Focused Words) -->
+    <!-- About Section (Bento Engineering Grid with Highlighted Primary Focused Words) -->
     <section id="about">
       <div class="eyebrow">01 / Bento Engineering Grid</div>
       <h2>About Myself &mdash; Skills, Tools, Projects &amp; Aim</h2>
@@ -1353,7 +1363,7 @@
   </main>
 
   <footer>
-    <div class="wrap">&copy; 2026 Ankush Kushwaha (ankushkushwaha-binarylab) &bull; Built from scratch with HTML5, CSS3 &amp; ES6+</div>
+    <div class="wrap">&copy; 2026 Ankush Kushwaha &bull; Built from scratch with HTML5, CSS3 &amp; ES6+</div>
   </footer>
 
   <script>
@@ -1401,7 +1411,7 @@
       }
     }, 52);
 
-    // 3. Ambient Cursor Glow, Pointer-Tracking Bars, Category Pop & Card Tilt
+    // 3. Ambient Cursor Glow, Pointer-Tracking Bar, Category Pop & Card Tilt
     const glow = document.getElementById('cursor-glow');
     window.addEventListener('pointermove', (e) => {
       glow.style.opacity = '1';
@@ -1457,7 +1467,7 @@
       scrollBar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
       let current = 'top';
       for (const s of sections) {
-        if (window.scrollY >= s.offsetTop - 150) current = s.id;
+        if (window.scrollY >= s.offsetTop - 110) current = s.id;
       }
       catPills.forEach((p) => p.classList.toggle('active', p.getAttribute('href') === '#' + current));
     }, { passive: true });
