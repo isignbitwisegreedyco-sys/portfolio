@@ -23,7 +23,7 @@
       --pill-bg: #0b1b3d;
       --pill-ink: #bae6fd;
       --pill-border: #1e3a8a;
-      --sheen: rgba(37, 99, 235, 0.2);
+      --sheen: rgba(37, 99, 235, 0.22);
       --nav-bg: rgba(238, 245, 255, 0.88);
       --card-shadow: 0 10px 28px rgba(9, 23, 54, 0.08);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -45,15 +45,15 @@
       --pill-bg: #0e224d;
       --pill-ink: #bae6fd;
       --pill-border: #1d4ed8;
-      --sheen: rgba(56, 189, 248, 0.25);
+      --sheen: rgba(56, 189, 248, 0.28);
       --nav-bg: rgba(3, 8, 22, 0.86);
       --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 170px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 185px; }
     body {
       margin: 0;
-      padding-top: 22px;
+      padding-top: 44px;
       background: var(--paper);
       color: var(--ink);
       font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -105,7 +105,6 @@
     .ico { width: 15px; height: 15px; flex-shrink: 0; }
     .orig-ico { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; display: block; }
     .orig-ico.md { width: 22px; height: 22px; }
-    .orig-ico.lg { width: 28px; height: 28px; }
     .pointer-bar {
       position: relative;
       overflow: hidden;
@@ -117,7 +116,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(340px circle at var(--hx, 50%) var(--hy, 50%), var(--sheen), transparent 65%);
+      background: radial-gradient(360px circle at var(--hx, 50%) var(--hy, 50%), var(--sheen), transparent 65%);
       opacity: 0;
       transition: opacity 0.2s ease;
       pointer-events: none;
@@ -126,47 +125,75 @@
     .pointer-bar > * { position: relative; z-index: 1; }
     header.pointer-bar { border-top: 1px solid var(--line); }
     .header-stack {
-      padding: 16px 18px 14px;
+      padding: 16px 0 14px;
       display: flex;
       flex-direction: column;
     }
     .header-row-1 {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
       gap: 16px;
-      flex-wrap: wrap;
     }
-    .signature-only {
+    .brand {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      color: var(--ink);
       text-decoration: none;
-      display: inline-block;
+      justify-self: start;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .signature-only:hover { transform: translateX(4px); }
+    .brand:hover { transform: translateX(4px); }
+    .brand-app-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #081229 0%, #102552 100%);
+      border: 1px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(147, 197, 253, 0.22);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .brand:hover .brand-app-logo {
+      transform: rotate(-6deg) scale(1.06);
+      box-shadow: 0 0 18px var(--soft);
+    }
     .sign-script {
       font-family: var(--script);
-      font-size: 30px;
+      font-size: 27px;
       font-weight: 600;
       color: var(--ink);
       letter-spacing: 0.02em;
       line-height: 1.1;
       text-shadow: 0 2px 10px var(--soft);
     }
-    .top-right-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-    .role-light {
+    .role-mid {
+      justify-self: center;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 650;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #bae6fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      white-space: nowrap;
     }
-    [data-theme="light"] .role-light { color: #3b82f6; }
+    [data-theme="light"] .role-mid {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.22);
+    }
+    .top-right-col {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+    }
     .theme-wrap {
       display: inline-flex;
       align-items: center;
@@ -215,9 +242,9 @@
       min-width: 54px;
       text-align: center;
     }
-    /* 3 to 4 line gap before second line below dark mode button */
+    /* Second line below dark mode button */
     .header-row-2 {
-      margin-top: 52px;
+      margin-top: 32px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -277,6 +304,8 @@
     }
     .catbar::-webkit-scrollbar { display: none; }
     .cat-pill {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -291,8 +320,18 @@
       white-space: nowrap;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
     }
+    .cat-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(90px circle at var(--px, 50%) var(--py, 50%), var(--sheen), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .cat-pill:hover::before { opacity: 1; }
     .cat-pill:hover {
-      color: var(--ink);
+      color: var(--accent);
       border-color: var(--accent);
       transform: translateY(-4px) scale(1.06);
       box-shadow: 0 8px 20px var(--soft);
@@ -659,21 +698,27 @@
       transition: height 0.25s ease;
     }
     .demo-frame.is-expanded { height: 660px; }
-    .slider-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .slider-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .slide-arrow {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 15px;
+      border: 1.5px solid var(--accent);
+      background: var(--soft);
+      color: var(--accent);
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: all 0.18s ease;
+      box-shadow: 0 0 14px var(--soft);
+      transition: all 0.2s ease;
     }
-    .slide-arrow:hover { border-color: var(--accent); transform: scale(1.08); }
+    .slide-arrow:hover {
+      background: var(--accent);
+      color: #030816;
+      transform: scale(1.1);
+    }
+    [data-theme="light"] .slide-arrow:hover { color: #ffffff; }
+    .slide-arrow svg { width: 18px; height: 18px; }
     .cred-tab {
       padding: 8px 15px;
       border-radius: 999px;
@@ -835,8 +880,11 @@
     .button.ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
     footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
     @media (max-width: 900px) {
+      .header-row-1 { grid-template-columns: 1fr; justify-items: start; }
+      .role-mid { justify-self: start; }
+      .top-right-col { justify-self: start; }
+      .header-row-2 { margin-top: 20px; justify-content: flex-start; }
       .hero, .bento, .grid, .form-grid { grid-template-columns: 1fr; }
-      .header-row-2 { margin-top: 28px; }
     }
   </style>
 </head>
@@ -849,15 +897,22 @@
   </div>
 
   <header class="pointer-bar">
-    <div class="header-stack">
-      <!-- Line 1: Pen-paper signature only (Left) | Focused Role in light color + Dark Mode Slider (Right) -->
+    <div class="wrap header-stack">
+      <!-- Line 1: Coder Logo + Cursive Signature (Left) | Focused Job Role in Light Blue (Mid) | Dark Mode Slider (Right) -->
       <div class="header-row-1">
-        <a class="signature-only" href="#top" aria-label="Ankush Kushwaha Home">
+        <a class="brand" href="#top" aria-label="Ankush Kushwaha Home">
+          <span class="brand-app-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z" stroke="#38bdf8" stroke-width="2.2"/>
+              <path d="M10 13L7 16L10 19M22 13L25 16L22 19M14.5 21L17.5 11" stroke="#bae6fd" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
           <span class="sign-script">ankushkushwaha-binarylab</span>
         </a>
 
+        <span class="role-mid">SDE &bull; React.js &bull; Front-End Developer</span>
+
         <div class="top-right-col">
-          <span class="role-light">SDE &bull; React.js &bull; Front-End Developer</span>
           <div class="theme-wrap">
             <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Turn dark mode on or off">
               <span class="sw-ico">☀️</span>
@@ -869,7 +924,7 @@
         </div>
       </div>
 
-      <!-- 3-4 line gap, then Line 2 at right corner: Icon-only original logos (Resume, Gmail, GitHub, LinkedIn) -->
+      <!-- Line 2 below Dark Mode button: Icon-only original logos (Resume, Gmail, GitHub, LinkedIn) -->
       <div class="header-row-2" aria-label="Quick contact and resume links">
         <a class="icon-only-btn" href="./Ankush_Kushwaha_Resume.pdf" download="Ankush_Kushwaha_Resume.pdf" title="Download Resume" aria-label="Download Resume">
           <svg class="orig-ico md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1225,11 +1280,15 @@ playOfflineBuffer(queue, sampleRate);</pre>
             <h2>Education journey, certifications &amp; experience.</h2>
           </div>
           <div class="slider-controls" role="tablist" aria-label="Background slider">
-            <button class="slide-arrow" id="cred-prev" type="button" aria-label="Previous slide">←</button>
+            <button class="slide-arrow" id="cred-prev" type="button" title="Previous Tab" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
             <button class="cred-tab tab-pop is-active" type="button" data-cslide="0">Education Journey</button>
             <button class="cred-tab tab-pop" type="button" data-cslide="1">Certifications Table</button>
             <button class="cred-tab tab-pop" type="button" data-cslide="2">Experience</button>
-            <button class="slide-arrow" id="cred-next" type="button" aria-label="Next slide">→</button>
+            <button class="slide-arrow" id="cred-next" type="button" title="Next Tab" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
         </div>
 
@@ -1491,6 +1550,14 @@ playOfflineBuffer(queue, sampleRate);</pre>
           const rect = bar.getBoundingClientRect();
           bar.style.setProperty('--hx', (e.clientX - rect.left) + 'px');
           bar.style.setProperty('--hy', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      });
+
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('mousemove', function (e) {
+          const rect = pill.getBoundingClientRect();
+          pill.style.setProperty('--px', (e.clientX - rect.left) + 'px');
+          pill.style.setProperty('--py', (e.clientY - rect.top) + 'px');
         }, { passive: true });
       });
 
