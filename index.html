@@ -28,8 +28,10 @@
       --pill-ink: #bae6fd;
       --pill-border: #1e3a8a;
       --sheen: rgba(37, 99, 235, 0.16);
-      --nav-bg: rgba(238, 245, 255, 0.88);
+      --nav-bg: rgba(238, 245, 255, 0.9);
       --card-shadow: 0 12px 30px rgba(10, 20, 40, 0.08);
+      --hl-bg: rgba(29, 78, 216, 0.12);
+      --hl-ink: #1e3a8a;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --script: 'Caveat', 'Brush Script MT', cursive;
       --max: 1120px;
@@ -52,15 +54,17 @@
       --pill-ink: #bae6fd;
       --pill-border: #1e40af;
       --sheen: rgba(56, 189, 248, 0.22);
-      --nav-bg: rgba(4, 8, 20, 0.88);
+      --nav-bg: rgba(4, 8, 20, 0.9);
       --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --hl-bg: rgba(56, 189, 248, 0.16);
+      --hl-ink: #7dd3fc;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 152px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 128px; }
     body {
       margin: 0;
-      padding-top: 24px;
+      padding: 0;
       background: var(--paper);
       color: var(--ink);
       font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -99,7 +103,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 4px;
+      height: 3px;
       background: rgba(56, 189, 248, 0.14);
       z-index: 100;
       pointer-events: none;
@@ -119,7 +123,6 @@
       overflow: hidden;
       background: var(--nav-bg);
       backdrop-filter: blur(16px);
-      border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
     .pointer-bar::before {
@@ -134,38 +137,20 @@
     .pointer-bar:hover::before { opacity: 1; }
     .pointer-bar > * { position: relative; z-index: 1; }
 
-    /* Bar 1: Top Header (Left: Logo + Signature | Mid: Job Roles | Right: Dark Mode Slider) */
+    /* Bar 1: Top Header (Left: Signature | Mid: Job Roles | Right: Dark Mode Slider) */
     .topbar {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 16px;
-      padding: 12px 0;
+      padding: 11px 0;
     }
     .brand {
       justify-self: start;
       display: inline-flex;
       align-items: center;
-      gap: 11px;
       text-decoration: none;
       color: var(--ink);
-    }
-    .coder-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #0b1b3d 0%, #1e3a8a 100%);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
-      flex-shrink: 0;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .brand:hover .coder-logo {
-      transform: translateY(-2px) rotate(-3deg);
-      box-shadow: 0 10px 22px rgba(56, 189, 248, 0.35);
     }
     .signature {
       font-family: var(--script);
@@ -174,7 +159,7 @@
       line-height: 1;
       letter-spacing: 0.01em;
       color: var(--ink);
-      text-shadow: 0 1px 10px rgba(56, 189, 248, 0.2);
+      text-shadow: 0 1px 10px rgba(56, 189, 248, 0.22);
       white-space: nowrap;
     }
 
@@ -254,12 +239,11 @@
     [data-theme="dark"] .switch-thumb { transform: translateX(22px); }
     [data-theme="light"] .switch-thumb { transform: translateX(0); background: #1d4ed8; box-shadow: none; }
 
-    /* Bar 2: Sticky Category Bar + Communication Logos in Same Aligned Bar */
+    /* Bar 2: Sticky Category Bar + Communication Logos */
     .catbar-wrap {
       position: sticky;
       top: 0;
       z-index: 40;
-      border-top: none;
     }
     .cat-comm-bar {
       display: flex;
@@ -324,7 +308,7 @@
       100% { transform: scale(1) translateY(0); }
     }
 
-    /* Communication App-Logo Cluster (Right Corner of Bar 2) */
+    /* Communication App-Logo Cluster */
     .comm-cluster {
       display: inline-flex;
       align-items: center;
@@ -385,7 +369,7 @@
     .reflect-card:hover::after { opacity: 1; }
     .reflect-card:hover { border-color: var(--accent); }
 
-    section { padding: 54px 0; }
+    section { padding: 52px 0; }
     .eyebrow {
       font: 700 12px/1 var(--mono);
       letter-spacing: 0.14em;
@@ -404,7 +388,7 @@
       grid-template-columns: 1.12fr 0.88fr;
       gap: 28px;
       align-items: center;
-      padding-top: 22px;
+      padding-top: 16px;
     }
     .hero-badge {
       display: inline-flex;
@@ -544,7 +528,14 @@
       to { height: 92%; }
     }
 
-    /* About Bento Grid */
+    /* About Bento Grid + Highlighted Primary Focused Words */
+    .hl {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--hl-bg);
+      color: var(--hl-ink);
+      font-weight: 600;
+    }
     .bento-grid {
       display: grid;
       grid-template-columns: 1.4fr 0.95fr;
@@ -590,7 +581,16 @@
     .roles-card {
       grid-column: 1 / -1;
       padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
+    .role-detail-line {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .role-detail-line strong { color: var(--ink); }
 
     /* Projects + Embedded Preview Stage */
     .projects-grid {
@@ -692,11 +692,11 @@
     .skill-name { font: 700 13.5px/1.25 Inter, sans-serif; color: var(--ink); }
     .skill-cat { font: 11.5px/1.2 var(--mono); color: var(--muted); margin-top: 2px; }
 
-    /* Credentials Slider (Education, Certifications Table, Experience) */
+    /* Credentials Slider (Tab Bar on Top, Navigation Bar Below Panels) */
     .cred-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       flex-wrap: wrap;
       gap: 14px;
       margin-bottom: 18px;
@@ -719,10 +719,12 @@
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
     }
 
-    .slider-nav {
-      display: inline-flex;
+    .slider-nav-bottom {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 20px;
     }
     .arrow-btn {
       width: 40px;
@@ -787,7 +789,6 @@
       border: 1px solid rgba(56, 189, 248, 0.4);
       flex-shrink: 0;
     }
-    .org-logo img { width: 28px; height: 28px; }
     .cred-meta { font: 600 12.5px/1.3 var(--mono); color: var(--accent); }
 
     .table-wrap {
@@ -888,17 +889,10 @@
   <div id="cursor-glow" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-bar"></div></div>
 
-  <!-- Bar 1: Top Bar (Left: Coder Logo + Signature | Mid: Job Roles | Right: Dark Mode Slider) -->
+  <!-- Bar 1: Top Bar (Signature Left | Focused Job Roles Mid | Dark Mode Slider Right) -->
   <header class="pointer-bar">
     <div class="wrap topbar">
       <a class="brand" href="#top" aria-label="Ankush Kushwaha Home">
-        <span class="coder-logo" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="8 7 3 12 8 17"></polyline>
-            <polyline points="16 7 21 12 16 17"></polyline>
-            <line x1="13.5" y1="5" x2="10.5" y2="19"></line>
-          </svg>
-        </span>
         <span class="signature">ankushkushwaha-binarylab</span>
       </a>
 
@@ -908,7 +902,7 @@
       </div>
 
       <div class="theme-slider-wrap">
-        <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle Dark Mode">
+        <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle Dark Mode" aria-pressed="true">
           <span class="switch-state" id="theme-state">Turn Off</span>
           <span class="switch-track"><span class="switch-thumb"></span></span>
         </button>
@@ -916,7 +910,7 @@
     </div>
   </header>
 
-  <!-- Bar 2: Sticky Category Bar + Communication App Logos in Same Aligned Bar -->
+  <!-- Bar 2: Sticky Category Bar + Communication App Logos -->
   <div class="catbar-wrap pointer-bar">
     <div class="wrap cat-comm-bar">
       <nav class="catbar" aria-label="Portfolio sections">
@@ -939,10 +933,10 @@
         <a class="app-icon-btn" href="mailto:isignbitwisegreedy.co@gmail.com" title="Email via Gmail" aria-label="Email via Gmail">
           <img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail">
         </a>
-        <a class="app-icon-btn" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener" title="GitHub Profile" aria-label="GitHub Profile">
+        <a class="app-icon-btn" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer" title="GitHub Profile" aria-label="GitHub Profile">
           <img src="https://cdn.simpleicons.org/github/38bdf8" alt="GitHub">
         </a>
-        <a class="app-icon-btn" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+        <a class="app-icon-btn" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn Profile">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn">
         </a>
       </div>
@@ -959,15 +953,15 @@
           <p>I'm <strong>Ankush Kushwaha</strong>, a Software Development Engineer &amp; Front-End Developer focused on React.js, TypeScript, modern JavaScript (ES6+), and C/C++ fundamentals&mdash;shipping clean browser tools with zero runtime bloat.</p>
 
           <div class="hero-chips">
-            <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="">React.js</span>
-            <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="">TypeScript</span>
-            <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="">ES6+</span>
-            <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="">C / C++</span>
+            <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React.js">React.js</span>
+            <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript">TypeScript</span>
+            <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript ES6+">ES6+</span>
+            <span class="hero-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C and C++">C / C++</span>
           </div>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="#projects">Explore my work &darr;</a>
-            <a class="btn btn-ghost" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener">View Resume &nearr;</a>
+            <a class="btn btn-ghost" href="./Ankush_Kushwaha_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume &nearr;</a>
           </div>
         </div>
 
@@ -1017,7 +1011,7 @@
       </div>
     </section>
 
-    <!-- About Section (Bento Engineering Grid with Exact Approved Text) -->
+    <!-- About Section (Bento Engineering Grid with Highlighted Focused Words) -->
     <section id="about">
       <div class="eyebrow">01 / Bento Engineering Grid</div>
       <h2>About Myself &mdash; Skills, Tools, Projects &amp; Aim</h2>
@@ -1025,7 +1019,7 @@
         <article class="reflect-card about-card">
           <div class="about-block">
             <h3>Who I Am &amp; Focused Roles</h3>
-            <p>Hi, I'm Ankush Kushwaha, a software developer in Noida, India. After completing my B.Sc. in Computer Programming at CSJMU, Kanpur, I'm now finishing my MCA in Computer Software Engineering at Uttaranchal University. I'm focused on Software Development Engineer (SDE), React.js Developer, and Front-End Developer roles where I can build fast, clean, and reliable web applications.</p>
+            <p>Hi, I'm <span class="hl">Ankush Kushwaha</span>, a software developer in <span class="hl">Noida, India</span>. After completing my <span class="hl">B.Sc. in Computer Programming</span> at CSJMU, Kanpur, I'm now finishing my <span class="hl">MCA in Computer Software Engineering</span> at Uttaranchal University. I'm focused on <span class="hl">Software Development Engineer (SDE)</span>, <span class="hl">React.js Developer</span>, and <span class="hl">Front-End Developer</span> roles where I can build fast, clean, and reliable web applications.</p>
             <div class="about-pills">
               <span class="about-pill">React.js &amp; Hooks</span>
               <span class="about-pill">TypeScript</span>
@@ -1039,17 +1033,17 @@
 
           <div class="about-block">
             <h3>Languages &amp; Software Tools I Use</h3>
-            <p>I build responsive interfaces using React.js, TypeScript, JavaScript (ES6+), HTML5, and CSS3, backed by C, C++, Data Structures, and TCP/IP networking. Day to day, I write, test, and ship code using VS Code, Git &amp; GitHub, Vite, Chrome DevTools, Web Audio APIs, and Google Workspace.</p>
+            <p>I build responsive interfaces using <span class="hl">React.js, TypeScript, JavaScript (ES6+), HTML5, and CSS3</span>, backed by <span class="hl">C, C++, Data Structures, and TCP/IP networking</span>. Day to day, I write, test, and ship code using <span class="hl">VS Code, Git &amp; GitHub, Vite, Chrome DevTools, Web Audio APIs, and Google Workspace</span>.</p>
           </div>
 
           <div class="about-block">
             <h3>Projects I Built</h3>
-            <p>Every project solves a real browser engineering problem: Cloud Sound Studio is a React &amp; TypeScript music player using the Web Audio API for smooth playback; Numerica Calc organizes 35 everyday unit and currency converters powered by BigInt precision; and Medicare Health Insurance UAE turns DHA, DoH, and MOHRE health insurance rules into a guided plan comparison tool.</p>
+            <p>Every project solves a real browser engineering problem: <span class="hl">Cloud Sound Studio</span> is a React &amp; TypeScript music player using the Web Audio API for smooth playback; <span class="hl">Numerica Calc</span> organizes 35 everyday unit and currency converters powered by BigInt precision; and <span class="hl">Medicare Health Insurance UAE</span> turns DHA, DoH, and MOHRE health insurance rules into a guided plan comparison tool.</p>
           </div>
 
           <div class="about-block">
             <h3>Aim, Determination &amp; Potential</h3>
-            <p>As a self-driven developer who built every project from scratch, I bring strong determination to learn quickly, write maintainable code, and contribute meaningful work to an engineering team from day one.</p>
+            <p>As a <span class="hl">self-driven developer</span> who built every project from scratch, I bring strong determination to learn quickly, write <span class="hl">maintainable code</span>, and contribute meaningful work to an engineering team from day one.</p>
           </div>
         </article>
 
@@ -1083,8 +1077,10 @@
             <div class="metric-sub">University &amp; cloud certs</div>
           </div>
           <div class="reflect-card roles-card">
-            <div class="eyebrow" style="margin-bottom:6px;">Target Engineering Roles</div>
-            <p style="margin:0;color:var(--ink);font-weight:600;">Software Development Engineer (SDE) &bull; React.js Developer &bull; Front-End Developer</p>
+            <div class="eyebrow" style="margin-bottom:2px;">Target Engineering Roles &amp; Portfolio Stack</div>
+            <div class="role-detail-line"><strong>Roles:</strong> <span class="hl">Software Development Engineer (SDE)</span> &bull; <span class="hl">React.js Developer</span> &bull; <span class="hl">Front-End Developer</span></div>
+            <div class="role-detail-line"><strong>Tools &amp; Stack:</strong> React.js, TypeScript, ES6+, C/C++, VS Code, Git &amp; GitHub, Vite, Chrome DevTools, Web Audio API &amp; BigInt</div>
+            <div class="role-detail-line"><strong>Portfolio Fit:</strong> Audio Engineering (Cloud Sound Studio) &bull; Precision Math (Numerica Calc) &bull; Guided Workflows (Medicare UAE)</div>
           </div>
         </div>
       </div>
@@ -1109,8 +1105,8 @@
             </div>
             <div class="proj-actions">
               <button class="btn btn-primary btn-sm load-preview" data-idx="0" type="button">Preview Below</button>
-              <a class="btn btn-ghost btn-sm" href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener">Live &nearr;</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener">Code</a>
+              <a class="btn btn-ghost btn-sm" href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">Live &nearr;</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/isignbitwisegreedyco-sys/Cloud-sound-studio" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
           </div>
         </article>
@@ -1129,8 +1125,8 @@
             </div>
             <div class="proj-actions">
               <button class="btn btn-primary btn-sm load-preview" data-idx="1" type="button">Preview Below</button>
-              <a class="btn btn-ghost btn-sm" href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener">Live &nearr;</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener">Code</a>
+              <a class="btn btn-ghost btn-sm" href="https://isignbitwisegreedyco-sys.github.io/Numerica-calc/" target="_blank" rel="noopener noreferrer">Live &nearr;</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/isignbitwisegreedyco-sys/Numerica-calc" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
           </div>
         </article>
@@ -1149,8 +1145,8 @@
             </div>
             <div class="proj-actions">
               <button class="btn btn-primary btn-sm load-preview" data-idx="2" type="button">Preview Below</button>
-              <a class="btn btn-ghost btn-sm" href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener">Live &nearr;</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener">Code</a>
+              <a class="btn btn-ghost btn-sm" href="https://isignbitwisegreedyco-sys.github.io/Medicare-Health-Insurance-UAE/" target="_blank" rel="noopener noreferrer">Live &nearr;</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/isignbitwisegreedyco-sys/Medicare-Health-Insurance-UAE" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
           </div>
         </article>
@@ -1165,7 +1161,7 @@
           </div>
           <div class="preview-controls">
             <button class="btn btn-ghost btn-sm" id="expand-preview" type="button">Expand Preview &#8597;</button>
-            <a class="btn btn-primary btn-sm" id="open-preview-tab" href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener">Open Tab &nearr;</a>
+            <a class="btn btn-primary btn-sm" id="open-preview-tab" href="https://isignbitwisegreedyco-sys.github.io/Cloud-sound-studio/" target="_blank" rel="noopener noreferrer">Open Tab &nearr;</a>
           </div>
         </div>
         <div class="preview-frame-wrap" id="preview-wrap">
@@ -1195,7 +1191,7 @@
       </div>
     </section>
 
-    <!-- Credentials Slider (Education Journey, Certifications Table, Experience) -->
+    <!-- Credentials Slider (Tabs on Top, Navigation Bar Below Panels) -->
     <section id="credentials">
       <div class="eyebrow">04 / LinkedIn-Verified Background</div>
       <h2>Education, Certifications &amp; Experience</h2>
@@ -1205,20 +1201,6 @@
           <button class="cred-tab active" data-cred="0" type="button">Education Journey</button>
           <button class="cred-tab" data-cred="1" type="button">Certifications Table</button>
           <button class="cred-tab" data-cred="2" type="button">Experience</button>
-        </div>
-
-        <div class="slider-nav">
-          <button class="arrow-btn" id="cred-prev" type="button" aria-label="Previous credential tab">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <div class="slider-dots" aria-label="Credential slide indicators">
-            <button class="s-dot active" data-cred="0" type="button" aria-label="Slide 1"></button>
-            <button class="s-dot" data-cred="1" type="button" aria-label="Slide 2"></button>
-            <button class="s-dot" data-cred="2" type="button" aria-label="Slide 3"></button>
-          </div>
-          <button class="arrow-btn" id="cred-next" type="button" aria-label="Next credential tab">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
         </div>
       </div>
 
@@ -1235,7 +1217,7 @@
             </div>
             <p style="color:var(--ink);font-weight:600;margin-bottom:6px;">Master of Computer Applications (MCA) &mdash; Computer Software Engineering</p>
             <p>Advancing software engineering architecture, front-end systems, and applied problem-solving.</p>
-            <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/education/" target="_blank" rel="noopener">Verify on LinkedIn &nearr;</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/education/" target="_blank" rel="noopener noreferrer">Verify on LinkedIn &nearr;</a>
           </article>
 
           <article class="reflect-card edu-card">
@@ -1248,7 +1230,7 @@
             </div>
             <p style="color:var(--ink);font-weight:600;margin-bottom:6px;">Bachelor of Science (B.Sc.) &mdash; Computer Programming</p>
             <p>Built core foundations in C, C++, algorithms, data structures, and structured software development.</p>
-            <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/education/" target="_blank" rel="noopener">Verify on LinkedIn &nearr;</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/education/" target="_blank" rel="noopener noreferrer">Verify on LinkedIn &nearr;</a>
           </article>
         </div>
       </div>
@@ -1270,37 +1252,37 @@
                 <td><strong>Data Privacy Fundamentals</strong></td>
                 <td><span class="issuer-cell"><span class="issuer-badge">NUL</span>Northeastern University London</span></td>
                 <td>Aug 2022</td>
-                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
+                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
               </tr>
               <tr>
                 <td><strong>Coding for Everyone: C and C++ Specialization</strong></td>
                 <td><span class="issuer-cell"><span class="issuer-badge">UCSC</span>UC Santa Cruz</span></td>
                 <td>Dec 2021</td>
-                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
+                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
               </tr>
               <tr>
                 <td><strong>Introduction to TCP/IP</strong></td>
                 <td><span class="issuer-cell"><span class="issuer-badge">YU</span>Yonsei University</span></td>
                 <td>Aug 2021</td>
-                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
+                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
               </tr>
               <tr>
                 <td><strong>Data Science Ethics</strong></td>
                 <td><span class="issuer-cell"><span class="issuer-badge">UM</span>University of Michigan</span></td>
                 <td>Aug 2021</td>
-                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
+                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
               </tr>
               <tr>
                 <td><strong>Introduction to Google Workspace Administration</strong></td>
                 <td><span class="issuer-cell"><span class="issuer-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="Google Cloud"></span>Google Cloud Skills Boost</span></td>
                 <td>Jul 2021</td>
-                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
+                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
               </tr>
               <tr>
                 <td><strong>What is Data Science?</strong></td>
                 <td><span class="issuer-cell"><span class="issuer-badge"><img src="https://cdn.simpleicons.org/ibm/38bdf8" alt="IBM"></span>IBM (Coursera)</span></td>
                 <td>Verified</td>
-                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
+                <td><a href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/certifications/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">LinkedIn &nearr;</a></td>
               </tr>
             </tbody>
           </table>
@@ -1318,8 +1300,23 @@
             </div>
           </div>
           <p>Advised UAE residents on health insurance plans and translated DHA, DoH, and MOHRE regulatory rules into clear eligibility workflows&mdash;domain logic directly applied to building the Medicare Health Insurance UAE web application.</p>
-          <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/experience/" target="_blank" rel="noopener">Verify on LinkedIn &nearr;</a>
+          <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/details/experience/" target="_blank" rel="noopener noreferrer">Verify on LinkedIn &nearr;</a>
         </article>
+      </div>
+
+      <!-- Navigation Bar Below the Tab Bar & Content -->
+      <div class="slider-nav-bottom" aria-label="Credential slider navigation">
+        <button class="arrow-btn" id="cred-prev" type="button" aria-label="Previous credential tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="slider-dots" aria-label="Credential slide indicators">
+          <button class="s-dot active" data-cred="0" type="button" aria-label="Slide 1"></button>
+          <button class="s-dot" data-cred="1" type="button" aria-label="Slide 2"></button>
+          <button class="s-dot" data-cred="2" type="button" aria-label="Slide 3"></button>
+        </div>
+        <button class="arrow-btn" id="cred-next" type="button" aria-label="Next credential tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
       </div>
     </section>
 
@@ -1334,8 +1331,8 @@
         <div class="cta-row" style="align-items:center;">
           <a class="btn btn-primary" href="./Ankush_Kushwaha_Resume.pdf" download>Download Resume &darr;</a>
           <a class="app-icon-btn" href="mailto:isignbitwisegreedy.co@gmail.com" title="Gmail" aria-label="Email via Gmail"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail"></a>
-          <a class="app-icon-btn" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><img src="https://cdn.simpleicons.org/github/38bdf8" alt="GitHub"></a>
-          <a class="app-icon-btn" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn"></a>
+          <a class="app-icon-btn" href="https://github.com/isignbitwisegreedyco-sys" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><img src="https://cdn.simpleicons.org/github/38bdf8" alt="GitHub"></a>
+          <a class="app-icon-btn" href="https://www.linkedin.com/in/ankushkushwaha-binarylab/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn"></a>
         </div>
       </div>
 
@@ -1366,6 +1363,7 @@
     function applyTheme(t) {
       root.setAttribute('data-theme', t);
       themeState.textContent = t === 'dark' ? 'Turn Off' : 'Turn On';
+      themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
       localStorage.setItem('ak-theme', t);
     }
     applyTheme(localStorage.getItem('ak-theme') || 'dark');
@@ -1458,7 +1456,7 @@
       scrollBar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
       let current = 'top';
       for (const s of sections) {
-        if (window.scrollY >= s.offsetTop - 180) current = s.id;
+        if (window.scrollY >= s.offsetTop - 150) current = s.id;
       }
       catPills.forEach((p) => p.classList.toggle('active', p.getAttribute('href') === '#' + current));
     }, { passive: true });
@@ -1473,22 +1471,24 @@
       });
     });
 
+    let sharedAudioCtx = null;
     document.getElementById('synth-play').addEventListener('click', () => {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      const ac = new AudioCtx();
+      if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+      if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
       const wave = document.getElementById('wave-bars');
       wave.classList.add('playing');
       [261.63, 329.63, 392.0, 493.88].forEach((freq, i) => {
-        const osc = ac.createOscillator();
-        const gain = ac.createGain();
+        const osc = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.06, ac.currentTime + i * 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 1.1);
-        osc.connect(gain).connect(ac.destination);
-        osc.start(ac.currentTime + i * 0.06);
-        osc.stop(ac.currentTime + 1.15);
+        gain.gain.setValueAtTime(0.06, sharedAudioCtx.currentTime + i * 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 1.1);
+        osc.connect(gain).connect(sharedAudioCtx.destination);
+        osc.start(sharedAudioCtx.currentTime + i * 0.06);
+        osc.stop(sharedAudioCtx.currentTime + 1.15);
       });
       setTimeout(() => wave.classList.remove('playing'), 1200);
     });
@@ -1516,7 +1516,7 @@
       e.currentTarget.textContent = expanded ? 'Compact Preview \u2195' : 'Expand Preview \u2195';
     });
 
-    // 7. Credentials 3-Slide Switcher (Tabs + Visible Arrows + Dots)
+    // 7. Credentials 3-Slide Switcher (Tabs + Bottom Arrows + Dots)
     let credIdx = 0;
     const credTabs = document.querySelectorAll('.cred-tab');
     const credPanels = document.querySelectorAll('.cred-panel');
